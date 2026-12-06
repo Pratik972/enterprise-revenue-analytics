@@ -1,0 +1,151 @@
+table FactOpportunity
+	lineageTag: b4ef2018-ca6c-5d71-83a1-275771bbca67
+	description: "Pre-order pipeline grain: stage, probability, outcome and cycle time."
+
+	column OpportunityKey
+		dataType: int64
+		isHidden
+		lineageTag: 51b145b4-a381-5c7f-8deb-7782dd7b2ec7
+		summarizeBy: none
+		sourceColumn: OpportunityKey
+
+	column OpportunityNumber
+		dataType: string
+		isHidden
+		lineageTag: 89fe640b-c379-5f4c-8b73-e6daa0f2f585
+		summarizeBy: none
+		sourceColumn: OpportunityNumber
+
+	column CreatedDateKey
+		dataType: int64
+		isHidden
+		lineageTag: cdf565d5-2aee-5124-a20a-d91aba376b09
+		summarizeBy: none
+		sourceColumn: CreatedDateKey
+
+	column ClosedDateKey
+		dataType: int64
+		isHidden
+		lineageTag: 1f267b99-64b1-5be8-90e9-a6c994cd4939
+		summarizeBy: none
+		sourceColumn: ClosedDateKey
+
+	column ExpectedCloseDateKey
+		dataType: int64
+		isHidden
+		lineageTag: 3fcb1cbe-fda1-5b39-b591-0c3e292e4295
+		summarizeBy: none
+		sourceColumn: ExpectedCloseDateKey
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		lineageTag: 7fbc7c44-671f-54ef-90a3-0ed39abc85eb
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column SalespersonKey
+		dataType: int64
+		isHidden
+		lineageTag: 9c6baa47-80b4-53d5-9a2e-9100d2b6f694
+		summarizeBy: none
+		sourceColumn: SalespersonKey
+
+	column RegionKey
+		dataType: int64
+		isHidden
+		lineageTag: e31fb9b9-3e50-51cd-b7b4-2909cf3ecf01
+		summarizeBy: none
+		sourceColumn: RegionKey
+
+	column ChannelKey
+		dataType: int64
+		isHidden
+		lineageTag: b914ceb4-7de2-5c3a-a11a-494691b03c1c
+		summarizeBy: none
+		sourceColumn: ChannelKey
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		lineageTag: 44121e1c-6dac-58b5-8e92-0eae2e2f477c
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column Stage
+		dataType: string
+		displayFolder: Pipeline
+		lineageTag: aff782d0-1e84-557b-83ac-986fe06ec990
+		summarizeBy: none
+		sourceColumn: Stage
+
+	column StageOrder
+		dataType: int64
+		isHidden
+		displayFolder: Pipeline
+		lineageTag: 9762642c-2869-53b1-acdd-e4e2b5faedb9
+		summarizeBy: none
+		sourceColumn: StageOrder
+
+	column Status
+		dataType: string
+		displayFolder: Pipeline
+		lineageTag: ee0c6fa5-8e54-5d39-800f-baea63771303
+		summarizeBy: none
+		sourceColumn: Status
+
+	column Amount
+		dataType: int64
+		formatString: $#,0
+		displayFolder: Amounts
+		lineageTag: 41dc3db3-5df2-57c3-85c9-ab177a7326b0
+		summarizeBy: none
+		sourceColumn: Amount
+
+	column Probability
+		dataType: double
+		isHidden
+		displayFolder: Pipeline
+		lineageTag: 9b77e2da-0f04-559a-b7b0-1042a1e17207
+		summarizeBy: none
+		sourceColumn: Probability
+
+	column CycleDays
+		dataType: int64
+		formatString: 0
+		displayFolder: Pipeline
+		lineageTag: 0cfa9ba5-a7ee-5143-aca7-dd961027ac69
+		summarizeBy: none
+		sourceColumn: CycleDays
+
+	column LossReason
+		dataType: string
+		displayFolder: Pipeline
+		lineageTag: 5bb064b0-1938-5a4f-8031-ddb421418277
+		summarizeBy: none
+		sourceColumn: LossReason
+
+	column ForecastCategory
+		dataType: string
+		displayFolder: Pipeline
+		lineageTag: 87499549-d401-574f-8551-ecb25303c348
+		summarizeBy: none
+		sourceColumn: ForecastCategory
+
+	column FiscalYear
+		dataType: int64
+		isHidden
+		lineageTag: 36fac9fc-20e7-553a-a88c-ea1fc9963b81
+		summarizeBy: none
+		sourceColumn: FiscalYear
+
+	partition FactOpportunity = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document ( File.Contents ( DataFolder & "\FactOpportunity.csv" ), [ Delimiter = ",", Columns = 19, Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),
+					Promoted = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),
+					Typed = Table.TransformColumnTypes ( Promoted, { { "OpportunityKey", Int64.Type }, { "OpportunityNumber", type text }, { "CreatedDateKey", Int64.Type }, { "ClosedDateKey", Int64.Type }, { "ExpectedCloseDateKey", Int64.Type }, { "CustomerKey", Int64.Type }, { "SalespersonKey", Int64.Type }, { "RegionKey", Int64.Type }, { "ChannelKey", Int64.Type }, { "ProductKey", Int64.Type }, { "Stage", type text }, { "StageOrder", Int64.Type }, { "Status", type text }, { "Amount", Int64.Type }, { "Probability", type number }, { "CycleDays", Int64.Type }, { "LossReason", type text }, { "ForecastCategory", type text }, { "FiscalYear", Int64.Type } } ),
+					Selected = Table.SelectColumns ( Typed, { "OpportunityKey", "OpportunityNumber", "CreatedDateKey", "ClosedDateKey", "ExpectedCloseDateKey", "CustomerKey", "SalespersonKey", "RegionKey", "ChannelKey", "ProductKey", "Stage", "StageOrder", "Status", "Amount", "Probability", "CycleDays", "LossReason", "ForecastCategory", "FiscalYear" } )
+				in
+					Selected

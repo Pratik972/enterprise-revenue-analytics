@@ -1,0 +1,63 @@
+table FactForecast
+	lineageTag: fe663989-b044-56ee-bf0c-a85b85f69825
+	description: "Budget and latest-estimate commitments at territory x channel x fiscal month."
+
+	column ForecastKey
+		dataType: int64
+		isHidden
+		lineageTag: f0b802a5-ebd8-54ac-aa76-9f67f1d62796
+		summarizeBy: none
+		sourceColumn: ForecastKey
+
+	column FiscalMonthKey
+		dataType: int64
+		isHidden
+		lineageTag: 8bb82b0d-0892-5f71-b779-d20588bfe70d
+		summarizeBy: none
+		sourceColumn: FiscalMonthKey
+
+	column FiscalYear
+		dataType: int64
+		isHidden
+		lineageTag: 973332d1-cb3b-5d39-aa72-2b539f10a69f
+		summarizeBy: none
+		sourceColumn: FiscalYear
+
+	column Version
+		dataType: string
+		lineageTag: 75c30fcb-e025-53c9-b8b2-68228cb28dab
+		summarizeBy: none
+		sourceColumn: Version
+
+	column RegionKey
+		dataType: int64
+		isHidden
+		lineageTag: 4a0759b4-6ce0-5c50-b0fd-812a79d552e1
+		summarizeBy: none
+		sourceColumn: RegionKey
+
+	column ChannelKey
+		dataType: int64
+		isHidden
+		lineageTag: 78298768-9eda-527a-8c45-b39db0b8fdd3
+		summarizeBy: none
+		sourceColumn: ChannelKey
+
+	column ForecastAmount
+		dataType: int64
+		formatString: $#,0
+		displayFolder: Amounts
+		lineageTag: 3eb7f152-2da1-5e75-a313-79525d7ad429
+		summarizeBy: none
+		sourceColumn: ForecastAmount
+
+	partition FactForecast = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document ( File.Contents ( DataFolder & "\FactForecast.csv" ), [ Delimiter = ",", Columns = 7, Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),
+					Promoted = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),
+					Typed = Table.TransformColumnTypes ( Promoted, { { "ForecastKey", Int64.Type }, { "FiscalMonthKey", Int64.Type }, { "FiscalYear", Int64.Type }, { "Version", type text }, { "RegionKey", Int64.Type }, { "ChannelKey", Int64.Type }, { "ForecastAmount", Int64.Type } } ),
+					Selected = Table.SelectColumns ( Typed, { "ForecastKey", "FiscalMonthKey", "FiscalYear", "Version", "RegionKey", "ChannelKey", "ForecastAmount" } )
+				in
+					Selected

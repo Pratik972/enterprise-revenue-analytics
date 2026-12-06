@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "p01_executive_overview",
+    "p02_revenue_intelligence",
+    "p03_customer_intelligence",
+    "p04_product_intelligence",
+    "p05_regional_performance",
+    "p06_sales_funnel",
+    "p07_forecast",
+    "p08_decision_center",
+    "p09_customer_detail",
+    "p10_tt_region",
+    "p11_tt_product"
+  ],
+  "activePageName": "p01_executive_overview"
+}

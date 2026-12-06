@@ -1,0 +1,780 @@
+{
+  "generated_from": {
+    "seed": 20261206,
+    "actuals_window": [
+      "2022-02-01",
+      "2026-11-30"
+    ],
+    "calendar_end": "2027-03-31",
+    "currency": "USD"
+  },
+  "row_counts": {
+    "FactSales": 38432,
+    "FactOrders": 21610,
+    "FactOpportunity": 50302,
+    "FactReturns": 1089,
+    "FactForecast": 6624,
+    "FactCustomerActivity": 36492,
+    "DimCustomer": 2890,
+    "DimProduct": 426,
+    "DimSalesperson": 140,
+    "DimDate": 1885,
+    "DimRegion": 18,
+    "DimPromotion": 14
+  },
+  "fiscal_year": {
+    "2023": {
+      "revenue": 96535270,
+      "gross_profit": 39772635,
+      "gm_pct": 41.2,
+      "discount_pct": 8.22,
+      "orders": 3769,
+      "lines": 6672,
+      "aov": 25613,
+      "units": 6679
+    },
+    "2024": {
+      "revenue": 110511886,
+      "gross_profit": 43984179,
+      "gm_pct": 39.8,
+      "discount_pct": 9.2,
+      "orders": 4295,
+      "lines": 7583,
+      "aov": 25730,
+      "units": 7590
+    },
+    "2025": {
+      "revenue": 118751607,
+      "gross_profit": 45006976,
+      "gm_pct": 37.9,
+      "discount_pct": 10.51,
+      "orders": 4688,
+      "lines": 8301,
+      "aov": 25331,
+      "units": 8305
+    },
+    "2026": {
+      "revenue": 122177903,
+      "gross_profit": 44067121,
+      "gm_pct": 36.07,
+      "discount_pct": 11.79,
+      "orders": 4834,
+      "lines": 8617,
+      "aov": 25275,
+      "units": 8620
+    },
+    "2027": {
+      "revenue": 101780051,
+      "gross_profit": 35498303,
+      "gm_pct": 34.88,
+      "discount_pct": 12.74,
+      "orders": 4024,
+      "lines": 7259,
+      "aov": 25293,
+      "units": 7264
+    }
+  },
+  "growth_pct": {
+    "2024": 14.48,
+    "2025": 7.46,
+    "2026": 2.89,
+    "2027": 2.15
+  },
+  "region_fy_revenue": {
+    "North America": {
+      "2023": 44346445,
+      "2024": 50213182,
+      "2025": 53361431,
+      "2026": 54576490,
+      "2027": 45236583
+    },
+    "EMEA": {
+      "2023": 28929865,
+      "2024": 32588748,
+      "2025": 33818746,
+      "2026": 33237698,
+      "2027": 26648939
+    },
+    "APAC": {
+      "2023": 15797882,
+      "2024": 19371317,
+      "2025": 22603348,
+      "2026": 25041168,
+      "2027": 22214442
+    },
+    "LATAM": {
+      "2023": 7461078,
+      "2024": 8338639,
+      "2025": 8968082,
+      "2026": 9322547,
+      "2027": 7680087
+    }
+  },
+  "region_plan_targets": {
+    "North America": {
+      "2023": 44252000,
+      "2024": 50095500,
+      "2025": 53280000,
+      "2026": 54489300,
+      "2027": 37639583
+    },
+    "EMEA": {
+      "2023": 28860000,
+      "2024": 32479500,
+      "2025": 33744000,
+      "2026": 33156800,
+      "2027": 22160833
+    },
+    "APAC": {
+      "2023": 15680600,
+      "2024": 19267500,
+      "2025": 22496000,
+      "2026": 24989500,
+      "2027": 18439167
+    },
+    "LATAM": {
+      "2023": 7407400,
+      "2024": 8257500,
+      "2025": 8880000,
+      "2026": 9264400,
+      "2027": 6343750
+    }
+  },
+  "category_fy": {
+    "Cloud Subscriptions": {
+      "2023": {
+        "revenue": 15801320,
+        "gm_pct": 47.55
+      },
+      "2024": {
+        "revenue": 23604898,
+        "gm_pct": 45.72
+      },
+      "2025": {
+        "revenue": 32608181,
+        "gm_pct": 44.72
+      },
+      "2026": {
+        "revenue": 37799515,
+        "gm_pct": 42.79
+      },
+      "2027": {
+        "revenue": 37631019,
+        "gm_pct": 42.16
+      }
+    },
+    "Enterprise Software": {
+      "2023": {
+        "revenue": 34749411,
+        "gm_pct": 60.55
+      },
+      "2024": {
+        "revenue": 36090421,
+        "gm_pct": 58.72
+      },
+      "2025": {
+        "revenue": 31894360,
+        "gm_pct": 57.71
+      },
+      "2026": {
+        "revenue": 29933468,
+        "gm_pct": 55.79
+      },
+      "2027": {
+        "revenue": 19664749,
+        "gm_pct": 55.16
+      }
+    },
+    "Support & Maintenance": {
+      "2023": {
+        "revenue": 14025447,
+        "gm_pct": 54.55
+      },
+      "2024": {
+        "revenue": 16267740,
+        "gm_pct": 52.72
+      },
+      "2025": {
+        "revenue": 16537406,
+        "gm_pct": 51.71
+      },
+      "2026": {
+        "revenue": 16759771,
+        "gm_pct": 49.79
+      },
+      "2027": {
+        "revenue": 13231762,
+        "gm_pct": 49.16
+      }
+    },
+    "Managed Services": {
+      "2023": {
+        "revenue": 22426068,
+        "gm_pct": 13.55
+      },
+      "2024": {
+        "revenue": 26730693,
+        "gm_pct": 11.72
+      },
+      "2025": {
+        "revenue": 30547505,
+        "gm_pct": 10.71
+      },
+      "2026": {
+        "revenue": 30765042,
+        "gm_pct": 8.8
+      },
+      "2027": {
+        "revenue": 26954794,
+        "gm_pct": 8.15
+      }
+    },
+    "Hardware": {
+      "2023": {
+        "revenue": 9533024,
+        "gm_pct": 5.55
+      },
+      "2024": {
+        "revenue": 7818134,
+        "gm_pct": 3.72
+      },
+      "2025": {
+        "revenue": 7164155,
+        "gm_pct": 2.71
+      },
+      "2026": {
+        "revenue": 6920107,
+        "gm_pct": 2.0
+      },
+      "2027": {
+        "revenue": 4297727,
+        "gm_pct": 2.0
+      }
+    }
+  },
+  "retention_pct": {
+    "2024": 79.54,
+    "2025": 78.38,
+    "2026": 77.11,
+    "2027": 70.34
+  },
+  "forecast_accuracy": {
+    "2024|Budget": {
+      "wape_pct": 7.41,
+      "accuracy_pct": 92.59,
+      "mape_pct": 8.64,
+      "bias_pct": 7.27
+    },
+    "2024|Budget|APAC": {
+      "wape_pct": 4.98,
+      "accuracy_pct": 95.02,
+      "mape_pct": 5.01,
+      "bias_pct": 4.18
+    },
+    "2024|Budget|EMEA": {
+      "wape_pct": 9.95,
+      "accuracy_pct": 90.05,
+      "mape_pct": 9.95,
+      "bias_pct": 9.95
+    },
+    "2024|Budget|LATAM": {
+      "wape_pct": 13.57,
+      "accuracy_pct": 86.43,
+      "mape_pct": 13.85,
+      "bias_pct": 13.57
+    },
+    "2024|Budget|North America": {
+      "wape_pct": 5.68,
+      "accuracy_pct": 94.32,
+      "mape_pct": 5.77,
+      "bias_pct": 5.68
+    },
+    "2024|Latest Estimate": {
+      "wape_pct": 6.42,
+      "accuracy_pct": 93.58,
+      "mape_pct": 6.72,
+      "bias_pct": -5.27
+    },
+    "2024|Latest Estimate|APAC": {
+      "wape_pct": 6.34,
+      "accuracy_pct": 93.66,
+      "mape_pct": 6.31,
+      "bias_pct": -5.61
+    },
+    "2024|Latest Estimate|EMEA": {
+      "wape_pct": 3.93,
+      "accuracy_pct": 96.07,
+      "mape_pct": 3.94,
+      "bias_pct": -3.06
+    },
+    "2024|Latest Estimate|LATAM": {
+      "wape_pct": 8.95,
+      "accuracy_pct": 91.05,
+      "mape_pct": 9.08,
+      "bias_pct": 1.23
+    },
+    "2024|Latest Estimate|North America": {
+      "wape_pct": 7.65,
+      "accuracy_pct": 92.35,
+      "mape_pct": 7.53,
+      "bias_pct": -7.65
+    },
+    "2025|Budget": {
+      "wape_pct": 6.37,
+      "accuracy_pct": 93.63,
+      "mape_pct": 7.18,
+      "bias_pct": 5.71
+    },
+    "2025|Budget|APAC": {
+      "wape_pct": 4.34,
+      "accuracy_pct": 95.66,
+      "mape_pct": 4.33,
+      "bias_pct": 0.86
+    },
+    "2025|Budget|EMEA": {
+      "wape_pct": 11.12,
+      "accuracy_pct": 88.88,
+      "mape_pct": 11.19,
+      "bias_pct": 11.12
+    },
+    "2025|Budget|LATAM": {
+      "wape_pct": 9.25,
+      "accuracy_pct": 90.75,
+      "mape_pct": 9.44,
+      "bias_pct": 9.25
+    },
+    "2025|Budget|North America": {
+      "wape_pct": 3.74,
+      "accuracy_pct": 96.26,
+      "mape_pct": 3.77,
+      "bias_pct": 3.74
+    },
+    "2025|Latest Estimate": {
+      "wape_pct": 4.46,
+      "accuracy_pct": 95.54,
+      "mape_pct": 4.84,
+      "bias_pct": 1.3
+    },
+    "2025|Latest Estimate|APAC": {
+      "wape_pct": 4.58,
+      "accuracy_pct": 95.42,
+      "mape_pct": 4.67,
+      "bias_pct": -0.78
+    },
+    "2025|Latest Estimate|EMEA": {
+      "wape_pct": 5.29,
+      "accuracy_pct": 94.71,
+      "mape_pct": 5.29,
+      "bias_pct": 3.04
+    },
+    "2025|Latest Estimate|LATAM": {
+      "wape_pct": 5.71,
+      "accuracy_pct": 94.29,
+      "mape_pct": 5.74,
+      "bias_pct": 1.65
+    },
+    "2025|Latest Estimate|North America": {
+      "wape_pct": 3.66,
+      "accuracy_pct": 96.34,
+      "mape_pct": 3.66,
+      "bias_pct": 1.02
+    },
+    "2026|Budget": {
+      "wape_pct": 5.93,
+      "accuracy_pct": 94.07,
+      "mape_pct": 6.22,
+      "bias_pct": 5.14
+    },
+    "2026|Budget|APAC": {
+      "wape_pct": 2.68,
+      "accuracy_pct": 97.32,
+      "mape_pct": 2.69,
+      "bias_pct": -1.0
+    },
+    "2026|Budget|EMEA": {
+      "wape_pct": 11.86,
+      "accuracy_pct": 88.14,
+      "mape_pct": 11.98,
+      "bias_pct": 11.86
+    },
+    "2026|Budget|LATAM": {
+      "wape_pct": 6.54,
+      "accuracy_pct": 93.46,
+      "mape_pct": 6.48,
+      "bias_pct": 6.0
+    },
+    "2026|Budget|North America": {
+      "wape_pct": 3.71,
+      "accuracy_pct": 96.29,
+      "mape_pct": 3.73,
+      "bias_pct": 3.71
+    },
+    "2026|Latest Estimate": {
+      "wape_pct": 8.34,
+      "accuracy_pct": 91.66,
+      "mape_pct": 8.7,
+      "bias_pct": 8.05
+    },
+    "2026|Latest Estimate|APAC": {
+      "wape_pct": 6.63,
+      "accuracy_pct": 93.37,
+      "mape_pct": 6.65,
+      "bias_pct": 5.5
+    },
+    "2026|Latest Estimate|EMEA": {
+      "wape_pct": 13.05,
+      "accuracy_pct": 86.95,
+      "mape_pct": 13.11,
+      "bias_pct": 13.05
+    },
+    "2026|Latest Estimate|LATAM": {
+      "wape_pct": 8.9,
+      "accuracy_pct": 91.1,
+      "mape_pct": 8.78,
+      "bias_pct": 8.12
+    },
+    "2026|Latest Estimate|North America": {
+      "wape_pct": 6.15,
+      "accuracy_pct": 93.85,
+      "mape_pct": 6.25,
+      "bias_pct": 6.15
+    },
+    "2027|Budget": {
+      "wape_pct": 6.68,
+      "accuracy_pct": 93.32,
+      "mape_pct": 6.64,
+      "bias_pct": 5.4
+    },
+    "2027|Budget|APAC": {
+      "wape_pct": 3.93,
+      "accuracy_pct": 96.07,
+      "mape_pct": 3.88,
+      "bias_pct": -1.94
+    },
+    "2027|Budget|EMEA": {
+      "wape_pct": 12.72,
+      "accuracy_pct": 87.28,
+      "mape_pct": 12.78,
+      "bias_pct": 12.72
+    },
+    "2027|Budget|LATAM": {
+      "wape_pct": 5.13,
+      "accuracy_pct": 94.87,
+      "mape_pct": 5.15,
+      "bias_pct": 5.13
+    },
+    "2027|Budget|North America": {
+      "wape_pct": 4.73,
+      "accuracy_pct": 95.27,
+      "mape_pct": 4.76,
+      "bias_pct": 4.73
+    },
+    "2027|Latest Estimate": {
+      "wape_pct": 10.85,
+      "accuracy_pct": 89.15,
+      "mape_pct": 11.45,
+      "bias_pct": 10.85
+    },
+    "2027|Latest Estimate|APAC": {
+      "wape_pct": 7.49,
+      "accuracy_pct": 92.51,
+      "mape_pct": 7.47,
+      "bias_pct": 7.49
+    },
+    "2027|Latest Estimate|EMEA": {
+      "wape_pct": 17.04,
+      "accuracy_pct": 82.96,
+      "mape_pct": 17.13,
+      "bias_pct": 17.04
+    },
+    "2027|Latest Estimate|LATAM": {
+      "wape_pct": 12.62,
+      "accuracy_pct": 87.38,
+      "mape_pct": 12.63,
+      "bias_pct": 12.62
+    },
+    "2027|Latest Estimate|North America": {
+      "wape_pct": 8.56,
+      "accuracy_pct": 91.44,
+      "mape_pct": 8.56,
+      "bias_pct": 8.56
+    }
+  },
+  "pipeline": {
+    "open_value": 55834711,
+    "won_value": 379406850,
+    "lost_value": 971098517,
+    "won": 13580,
+    "lost": 34736,
+    "open": 1986,
+    "avg_cycle_won": 90.5,
+    "win_rate_pct": 28.11,
+    "conversion_pct": 27.0
+  },
+  "rfm": {
+    "Champions": {
+      "customers": 418,
+      "revenue": 269963460
+    },
+    "Cannot Lose Them": {
+      "customers": 285,
+      "revenue": 112892968
+    },
+    "Loyal Customers": {
+      "customers": 362,
+      "revenue": 93258285
+    },
+    "At Risk": {
+      "customers": 235,
+      "revenue": 28935089
+    },
+    "Hibernating": {
+      "customers": 608,
+      "revenue": 28304379
+    },
+    "New / Promising": {
+      "customers": 189,
+      "revenue": 10499190
+    },
+    "Need Attention": {
+      "customers": 106,
+      "revenue": 5903346
+    }
+  },
+  "churn_risk": {
+    "Medium": 619,
+    "High": 588,
+    "Low": 641,
+    "Critical": 355
+  },
+  "cost_model": {
+    "inflation_by_category": {
+      "Hardware": 0.03,
+      "Managed Services": 0.03,
+      "Support & Maintenance": 0.015,
+      "Enterprise Software": 0.008,
+      "Cloud Subscriptions": 0.004
+    },
+    "realised_gm_pct": {
+      "2023": 41.2,
+      "2024": 39.8,
+      "2025": 37.9,
+      "2026": 36.07,
+      "2027": 34.88
+    },
+    "plan_gm_pct": {
+      "2023": 41.2,
+      "2024": 39.8,
+      "2025": 37.9,
+      "2026": 36.0,
+      "2027": 34.8
+    }
+  },
+  "pareto": {
+    "top20_customers_revenue_share_pct": 61.4,
+    "top20_products_revenue_share_pct": 89.2
+  },
+  "market_basket_top": [
+    {
+      "pair": "Cloud Subscriptions + Support & Maintenance",
+      "orders": 2430
+    },
+    {
+      "pair": "Cloud Subscriptions + Enterprise Software",
+      "orders": 2203
+    },
+    {
+      "pair": "Enterprise Software + Support & Maintenance",
+      "orders": 2161
+    },
+    {
+      "pair": "Cloud Subscriptions + Managed Services",
+      "orders": 1490
+    },
+    {
+      "pair": "Managed Services + Support & Maintenance",
+      "orders": 1347
+    },
+    {
+      "pair": "Enterprise Software + Managed Services",
+      "orders": 1144
+    },
+    {
+      "pair": "Cloud Subscriptions + Hardware",
+      "orders": 984
+    },
+    {
+      "pair": "Hardware + Support & Maintenance",
+      "orders": 979
+    },
+    {
+      "pair": "Enterprise Software + Hardware",
+      "orders": 945
+    },
+    {
+      "pair": "Hardware + Managed Services",
+      "orders": 604
+    }
+  ],
+  "salespeople_top10": [
+    {
+      "name": "Grace Rossi",
+      "region": "North America",
+      "quota": 840747,
+      "fy2026_revenue": 1848941,
+      "attainment_pct": 219.9,
+      "gm_pct": 37.2
+    },
+    {
+      "name": "Mateo Costa",
+      "region": "North America",
+      "quota": 806220,
+      "fy2026_revenue": 1745063,
+      "attainment_pct": 216.4,
+      "gm_pct": 38.2
+    },
+    {
+      "name": "Mei Reyes",
+      "region": "North America",
+      "quota": 796160,
+      "fy2026_revenue": 1636688,
+      "attainment_pct": 205.6,
+      "gm_pct": 39.0
+    },
+    {
+      "name": "Victor Santos",
+      "region": "North America",
+      "quota": 881375,
+      "fy2026_revenue": 1780034,
+      "attainment_pct": 202.0,
+      "gm_pct": 37.3
+    },
+    {
+      "name": "Liam Andersen",
+      "region": "North America",
+      "quota": 991601,
+      "fy2026_revenue": 1890945,
+      "attainment_pct": 190.7,
+      "gm_pct": 38.5
+    },
+    {
+      "name": "Grace Berger",
+      "region": "North America",
+      "quota": 837700,
+      "fy2026_revenue": 1585633,
+      "attainment_pct": 189.3,
+      "gm_pct": 39.7
+    },
+    {
+      "name": "Sarah Berger",
+      "region": "North America",
+      "quota": 990698,
+      "fy2026_revenue": 1781796,
+      "attainment_pct": 179.9,
+      "gm_pct": 38.9
+    },
+    {
+      "name": "Kwame Andersen",
+      "region": "North America",
+      "quota": 796559,
+      "fy2026_revenue": 1362405,
+      "attainment_pct": 171.0,
+      "gm_pct": 37.9
+    },
+    {
+      "name": "Leila Petrov",
+      "region": "North America",
+      "quota": 914775,
+      "fy2026_revenue": 1542413,
+      "attainment_pct": 168.6,
+      "gm_pct": 38.4
+    },
+    {
+      "name": "Priya Meyer",
+      "region": "North America",
+      "quota": 970330,
+      "fy2026_revenue": 1600128,
+      "attainment_pct": 164.9,
+      "gm_pct": 37.3
+    }
+  ],
+  "salespeople_bottom5": [
+    {
+      "name": "Sofia Haddad",
+      "region": "LATAM",
+      "quota": 1529017,
+      "fy2026_revenue": 219254,
+      "attainment_pct": 14.3,
+      "gm_pct": 38.5
+    },
+    {
+      "name": "Liam Diallo",
+      "region": "LATAM",
+      "quota": 1150282,
+      "fy2026_revenue": 155999,
+      "attainment_pct": 13.6,
+      "gm_pct": 37.0
+    },
+    {
+      "name": "Grace Diallo",
+      "region": "LATAM",
+      "quota": 1613091,
+      "fy2026_revenue": 211819,
+      "attainment_pct": 13.1,
+      "gm_pct": 40.9
+    },
+    {
+      "name": "Elena Reyes",
+      "region": "LATAM",
+      "quota": 858440,
+      "fy2026_revenue": 107747,
+      "attainment_pct": 12.6,
+      "gm_pct": 40.3
+    },
+    {
+      "name": "Ethan Marchetti",
+      "region": "LATAM",
+      "quota": 1603612,
+      "fy2026_revenue": 157611,
+      "attainment_pct": 9.8,
+      "gm_pct": 37.7
+    }
+  ],
+  "csat_by_segment": {
+    "SMB": {
+      "2023": 3.86,
+      "2024": 3.89,
+      "2025": 3.84,
+      "2026": 3.62,
+      "2027": 3.63
+    },
+    "Enterprise": {
+      "2023": 3.95,
+      "2024": 3.92,
+      "2025": 3.91,
+      "2026": 3.92,
+      "2027": 3.89
+    },
+    "Mid-Market": {
+      "2023": 3.87,
+      "2024": 3.88,
+      "2025": 3.73,
+      "2026": 3.69,
+      "2027": 3.66
+    },
+    "Public Sector": {
+      "2023": 3.85,
+      "2024": 3.9,
+      "2025": 3.91,
+      "2026": 3.88,
+      "2027": 3.86
+    }
+  },
+  "returns": {
+    "count": 1089,
+    "value": 11639703,
+    "return_rate_pct": 2.83
+  },
+  "customers_with_revenue": 2203,
+  "avg_deal": 25440
+}

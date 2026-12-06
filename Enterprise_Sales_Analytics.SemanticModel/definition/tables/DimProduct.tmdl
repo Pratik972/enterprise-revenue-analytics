@@ -1,0 +1,122 @@
+table DimProduct
+	lineageTag: 10a366ef-cd94-54dd-bf15-b7a8cf21eb46
+	description: "Product catalogue (SKU grain) with category hierarchy and ABC class."
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		lineageTag: 1facd92e-0e07-566c-acc7-835b92d0ce1f
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column SKU
+		dataType: string
+		isHidden
+		lineageTag: b7b5ca68-f95b-5c47-8be3-651a405c912b
+		summarizeBy: none
+		sourceColumn: SKU
+
+	column ProductName
+		dataType: string
+		lineageTag: def556f7-524a-5f33-8557-b291132ef3f3
+		summarizeBy: none
+		sourceColumn: ProductName
+
+	column Category
+		dataType: string
+		lineageTag: e418213d-fd1d-5b0a-90a9-4713afe37e19
+		summarizeBy: none
+		sourceColumn: Category
+
+	column SubCategory
+		dataType: string
+		lineageTag: c79f30b6-c232-5594-be25-ade184433965
+		summarizeBy: none
+		sourceColumn: SubCategory
+
+	column ProductFamily
+		dataType: string
+		isHidden
+		lineageTag: 5922b6b1-3321-5bb4-88f6-c476c0a34171
+		summarizeBy: none
+		sourceColumn: ProductFamily
+
+	column LifecycleStage
+		dataType: string
+		displayFolder: Lifecycle
+		lineageTag: e9b8462a-ded0-5753-a40a-f87fb7170a68
+		summarizeBy: none
+		sourceColumn: LifecycleStage
+
+	column ABCClass
+		dataType: string
+		displayFolder: Portfolio
+		lineageTag: b4590318-f994-5cec-8d14-6d32a702e0f3
+		summarizeBy: none
+		sourceColumn: ABCClass
+
+	column ListPrice
+		dataType: int64
+		formatString: $#,0
+		displayFolder: Pricing
+		lineageTag: e492c472-c7ca-550b-8df9-9d588c82791c
+		summarizeBy: none
+		sourceColumn: ListPrice
+
+	column StandardCost
+		dataType: int64
+		isHidden
+		displayFolder: Pricing
+		lineageTag: 7cf57b04-d58a-50bd-9dc9-798ee6aef73f
+		summarizeBy: none
+		sourceColumn: StandardCost
+
+	column LaunchDate
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		displayFolder: Lifecycle
+		lineageTag: 69e2b917-8bb9-5851-96bc-c340258e1de6
+		summarizeBy: none
+		sourceColumn: LaunchDate
+
+	column IsActive
+		dataType: int64
+		isHidden
+		lineageTag: 3d99c3ec-449e-5328-8a63-ecbc34711bb9
+		summarizeBy: none
+		sourceColumn: IsActive
+
+	column StrategicFlag
+		dataType: int64
+		formatString: 0
+		displayFolder: Portfolio
+		lineageTag: 910a462d-9d88-5bd0-82c8-b223744ea4f3
+		summarizeBy: none
+		sourceColumn: StrategicFlag
+
+	column LifetimeRevenue
+		dataType: int64
+		isHidden
+		displayFolder: Portfolio
+		lineageTag: 0a0a8aea-e703-54b7-b5fb-3a0b9d858cb4
+		summarizeBy: none
+		sourceColumn: LifetimeRevenue
+
+	column LifetimeGrossProfit
+		dataType: int64
+		isHidden
+		displayFolder: Portfolio
+		lineageTag: f46b8da0-f082-56df-a3fa-7c0d4f983824
+		summarizeBy: none
+		sourceColumn: LifetimeGrossProfit
+
+	partition DimProduct = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document ( File.Contents ( DataFolder & "\DimProduct.csv" ), [ Delimiter = ",", Columns = 15, Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),
+					Promoted = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),
+					Typed = Table.TransformColumnTypes ( Promoted, { { "ProductKey", Int64.Type }, { "SKU", type text }, { "ProductName", type text }, { "Category", type text }, { "SubCategory", type text }, { "ProductFamily", type text }, { "LifecycleStage", type text }, { "ABCClass", type text }, { "ListPrice", Int64.Type }, { "StandardCost", Int64.Type }, { "LaunchDate", type date }, { "IsActive", Int64.Type }, { "StrategicFlag", Int64.Type }, { "LifetimeRevenue", Int64.Type }, { "LifetimeGrossProfit", Int64.Type } } ),
+					Selected = Table.SelectColumns ( Typed, { "ProductKey", "SKU", "ProductName", "Category", "SubCategory", "ProductFamily", "LifecycleStage", "ABCClass", "ListPrice", "StandardCost", "LaunchDate", "IsActive", "StrategicFlag", "LifetimeRevenue", "LifetimeGrossProfit" } )
+				in
+					Selected

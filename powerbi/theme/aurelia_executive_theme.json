@@ -1,0 +1,89 @@
+{
+  "name": "Aurelia Executive",
+  "dataColors": [
+    "#0B2545",
+    "#2563EB",
+    "#0EA5E9",
+    "#047857",
+    "#B45309",
+    "#B91C1C",
+    "#6D28D9",
+    "#6B7280",
+    "#0F766E",
+    "#9A3412"
+  ],
+  "foreground": "#111827",
+  "foregroundNeutralSecondary": "#6B7280",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F2F4F8",
+  "backgroundNeutral": "#E5E7EB",
+  "tableAccent": "#0B2545",
+  "good": "#047857",
+  "neutral": "#B45309",
+  "bad": "#B91C1C",
+  "maximum": "#0B2545",
+  "center": "#6B7280",
+  "minimum": "#E5E7EB",
+  "textClasses": {
+    "callout": { "fontSize": 28, "fontFace": "Segoe UI Semibold", "color": "#0B2545" },
+    "title": { "fontSize": 13, "fontFace": "Segoe UI Semibold", "color": "#0B2545" },
+    "header": { "fontSize": 11, "fontFace": "Segoe UI Semibold", "color": "#111827" },
+    "label": { "fontSize": 9, "fontFace": "Segoe UI", "color": "#6B7280" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#E5E7EB" } }, "radius": 8 }],
+        "title": [
+          {
+            "show": true,
+            "fontColor": { "solid": { "color": "#0B2545" } },
+            "background": { "solid": { "color": "#FFFFFF" } },
+            "alignment": "left",
+            "fontSize": 12,
+            "fontFamily": "Segoe UI Semibold"
+          }
+        ],
+        "labels": [{ "fontSize": 9, "color": { "solid": { "color": "#374151" } } }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#F2F4F8" } }, "transparency": 0 }],
+        "outspace": [{ "color": { "solid": { "color": "#F2F4F8" } }, "transparency": 0 }]
+      }
+    },
+    "slicer": {
+      "*": {
+        "header": [{ "show": false }],
+        "items": [{ "fontColor": { "solid": { "color": "#111827" } }, "fontSize": 9 }]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "grid": [{ "gridVertical": false, "gridVerticalColor": { "solid": { "color": "#E5E7EB" } } }],
+        "columnHeaders": [
+          {
+            "fontColor": { "solid": { "color": "#FFFFFF" } },
+            "backColor": { "solid": { "color": "#0B2545" } },
+            "fontSize": 9
+          }
+        ],
+        "values": [{ "fontSize": 9 }]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "columnHeaders": [
+          {
+            "fontColor": { "solid": { "color": "#FFFFFF" } },
+            "backColor": { "solid": { "color": "#0B2545" } },
+            "fontSize": 9
+          }
+        ],
+        "rowHeaders": [{ "fontColor": { "solid": { "color": "#111827" } }, "fontSize": 9 }]
+      }
+    }
+  }
+}

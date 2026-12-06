@@ -1,0 +1,141 @@
+SalespersonKey,EmployeeID,SalespersonName,Role,ManagerName,HomeTerritory,Region,HireDate,AnnualQuota,UPN,IsActive
+1,AE1001,Hana Nguyen,Account Executive,H. Tanabe,Brazil,LATAM,2024-08-17,1299462,hana.nguyen@aureliaglobal.com,1
+2,AE1002,Grace Santos,Sales Engineer,H. Tanabe,Japan,APAC,2021-07-07,680600,grace.santos@aureliaglobal.com,1
+3,AE1003,Ethan Berger,Account Executive,H. Tanabe,Africa,EMEA,2018-09-01,802391,ethan.berger@aureliaglobal.com,1
+4,AE1004,Liam Rossi,Account Executive,M. Duarte,Brazil,LATAM,2017-05-21,836300,liam.rossi@aureliaglobal.com,1
+5,AE1005,Liam Diallo,Account Executive,M. Duarte,Mexico,LATAM,2018-10-08,1150282,liam.diallo@aureliaglobal.com,1
+6,AE1006,Victor Petrov,Sales Engineer,S. Okafor,Africa,EMEA,2023-03-01,1146156,victor.petrov@aureliaglobal.com,1
+7,AE1007,Hana Haddad,Account Executive,S. Okafor,India,APAC,2024-01-25,980616,hana.haddad@aureliaglobal.com,1
+8,AE1008,Tomas Nguyen,Account Executive,M. Duarte,Northeast,North America,2024-10-05,1788728,tomas.nguyen@aureliaglobal.com,1
+9,AE1009,Anika Costa,Account Executive,H. Tanabe,SEA,APAC,2024-06-03,1366441,anika.costa@aureliaglobal.com,1
+10,AE1010,Grace Rossi,Senior Account Executive,H. Tanabe,Southeast,North America,2024-06-23,840747,grace.rossi@aureliaglobal.com,1
+11,AE1011,Yuki Ibrahim,Account Executive,M. Duarte,India,APAC,2022-05-25,1611542,yuki.ibrahim@aureliaglobal.com,1
+12,AE1012,Alex Nguyen,Account Executive,D. Whitfield,Canada East,North America,2021-07-19,1861165,alex.nguyen@aureliaglobal.com,1
+13,AE1013,Hiro Moreau,Senior Account Executive,D. Whitfield,SEA,APAC,2022-03-06,1550227,hiro.moreau@aureliaglobal.com,1
+14,AE1014,Kwame Dubois,Senior Account Executive,S. Okafor,Canada West,North America,2022-03-03,1729600,kwame.dubois@aureliaglobal.com,1
+15,AE1015,Sofia Fischer,Account Executive,M. Duarte,France,EMEA,2018-09-26,1280530,sofia.fischer@aureliaglobal.com,1
+16,AE1016,Fatima Keller,Account Executive,S. Okafor,DACH,EMEA,2021-12-13,931714,fatima.keller@aureliaglobal.com,1
+17,AE1017,Priya Meyer,Account Executive,H. Tanabe,Canada East,North America,2021-12-05,970330,priya.meyer@aureliaglobal.com,1
+18,AE1018,Anika Tanaka,Sales Engineer,D. Whitfield,Southeast,North America,2017-11-06,1733687,anika.tanaka@aureliaglobal.com,1
+19,AE1019,Aisha Nguyen,Senior Account Executive,H. Tanabe,West,North America,2017-08-27,1533568,aisha.nguyen@aureliaglobal.com,1
+20,AE1020,Elena Moreau,Account Manager,M. Duarte,India,APAC,2017-12-23,1237724,elena.moreau@aureliaglobal.com,1
+21,AE1021,Clara Reyes,Account Manager,S. Okafor,Brazil,LATAM,2016-10-23,1406894,clara.reyes@aureliaglobal.com,1
+22,AE1022,Jonas Rossi,Account Executive,M. Duarte,SEA,APAC,2023-02-26,1316023,jonas.rossi@aureliaglobal.com,1
+23,AE1023,Sofia Haddad,Account Executive,M. Duarte,Mexico,LATAM,2017-10-21,1529017,sofia.haddad@aureliaglobal.com,1
+24,AE1024,Sofia Nakamura,Account Manager,H. Tanabe,Mexico,LATAM,2022-09-05,1205577,sofia.nakamura@aureliaglobal.com,1
+25,AE1025,Aisha Lindqvist,Senior Account Executive,M. Duarte,India,APAC,2021-12-22,1084021,aisha.lindqvist@aureliaglobal.com,1
+26,AE1026,Ethan Reyes,Account Executive,M. Duarte,Brazil,LATAM,2019-08-08,1095666,ethan.reyes@aureliaglobal.com,1
+27,AE1027,Marcus Lindqvist,Account Manager,S. Okafor,Mexico,LATAM,2019-12-05,855987,marcus.lindqvist@aureliaglobal.com,1
+28,AE1028,Kwame Andersen,Account Executive,M. Duarte,Northeast,North America,2024-12-18,796559,kwame.andersen@aureliaglobal.com,1
+29,AE1029,Jonas Okafor,Senior Account Executive,S. Okafor,DACH,EMEA,2023-10-25,785540,jonas.okafor@aureliaglobal.com,1
+30,AE1030,Liam Fischer,Account Manager,D. Whitfield,Canada East,North America,2021-08-19,1647164,liam.fischer@aureliaglobal.com,1
+31,AE1031,Fatima Haddad,Account Executive,D. Whitfield,Mexico,LATAM,2016-12-16,1183873,fatima.haddad@aureliaglobal.com,1
+32,AE1032,Yuki Keller,Senior Account Executive,H. Tanabe,France,EMEA,2016-02-15,1100241,yuki.keller@aureliaglobal.com,1
+33,AE1033,Kwame Marchetti,Account Manager,H. Tanabe,West,North America,2023-12-05,1714095,kwame.marchetti@aureliaglobal.com,1
+34,AE1034,Sarah Tanaka,Senior Account Executive,S. Okafor,DACH,EMEA,2018-06-18,1366512,sarah.tanaka@aureliaglobal.com,1
+35,AE1035,Tomas Nakamura,Sales Engineer,M. Duarte,SEA,APAC,2024-08-01,872981,tomas.nakamura@aureliaglobal.com,1
+36,AE1036,Hiro Okafor,Senior Account Executive,S. Okafor,UKI,EMEA,2016-11-04,1206353,hiro.okafor@aureliaglobal.com,1
+37,AE1037,Sofia Silva,Account Executive,H. Tanabe,Brazil,LATAM,2019-11-29,1592620,sofia.silva@aureliaglobal.com,1
+38,AE1038,Jonas Nakamura,Account Executive,H. Tanabe,Africa,EMEA,2020-12-25,1069549,jonas.nakamura@aureliaglobal.com,1
+39,AE1039,Ethan Diallo,Account Executive,H. Tanabe,Northeast,North America,2018-06-17,1061850,ethan.diallo@aureliaglobal.com,1
+40,AE1040,Ingrid Moreau,Account Executive,M. Duarte,Mexico,LATAM,2021-01-18,733404,ingrid.moreau@aureliaglobal.com,1
+41,AE1041,Grace Diallo,Account Manager,D. Whitfield,Mexico,LATAM,2022-06-16,1613091,grace.diallo@aureliaglobal.com,1
+42,AE1042,Yuki Haddad,Account Executive,S. Okafor,Brazil,LATAM,2019-11-07,1519198,yuki.haddad@aureliaglobal.com,1
+43,AE1043,Victor Santos,Senior Account Executive,D. Whitfield,Canada East,North America,2022-10-23,881375,victor.santos@aureliaglobal.com,1
+44,AE1044,Hiro Ibrahim,Account Executive,S. Okafor,DACH,EMEA,2017-05-04,1480589,hiro.ibrahim@aureliaglobal.com,1
+45,AE1045,Omar Petrov,Account Executive,S. Okafor,India,APAC,2019-10-21,1369340,omar.petrov@aureliaglobal.com,1
+46,AE1046,Mei Reyes,Senior Account Executive,S. Okafor,West,North America,2019-07-23,796160,mei.reyes@aureliaglobal.com,1
+47,AE1047,Marcus Ibrahim,Account Executive,H. Tanabe,West,North America,2016-12-05,1454186,marcus.ibrahim@aureliaglobal.com,1
+48,AE1048,Clara Ibrahim,Account Executive,D. Whitfield,India,APAC,2024-03-13,1380368,clara.ibrahim@aureliaglobal.com,1
+49,AE1049,Leila Kaur,Account Executive,M. Duarte,France,EMEA,2018-12-14,1119154,leila.kaur@aureliaglobal.com,1
+50,AE1050,Elena Reyes,Account Executive,H. Tanabe,Mexico,LATAM,2020-05-04,858440,elena.reyes@aureliaglobal.com,1
+51,AE1051,Sarah Zhang,Account Manager,S. Okafor,Canada West,North America,2023-12-12,1622822,sarah.zhang@aureliaglobal.com,1
+52,AE1052,Anika Nguyen,Senior Account Executive,H. Tanabe,Canada East,North America,2021-12-19,1621089,anika.nguyen@aureliaglobal.com,1
+53,AE1053,Nadia Moreau,Account Executive,H. Tanabe,Brazil,LATAM,2016-12-16,1228569,nadia.moreau@aureliaglobal.com,1
+54,AE1054,Elena Kowalski,Account Executive,H. Tanabe,Brazil,LATAM,2022-05-02,1549109,elena.kowalski@aureliaglobal.com,1
+55,AE1055,Daniel Keller,Account Executive,D. Whitfield,Brazil,LATAM,2022-04-07,1510927,daniel.keller@aureliaglobal.com,1
+56,AE1056,Victor Andersen,Account Executive,D. Whitfield,France,EMEA,2017-10-17,779631,victor.andersen@aureliaglobal.com,1
+57,AE1057,Alex Petrov,Account Executive,S. Okafor,Southeast,North America,2021-10-23,1761383,alex.petrov@aureliaglobal.com,1
+58,AE1058,Diego Petrov,Sales Engineer,S. Okafor,Benelux,EMEA,2016-10-09,1312620,diego.petrov@aureliaglobal.com,1
+59,AE1059,Hana Petrov,Sales Engineer,D. Whitfield,Brazil,LATAM,2019-12-04,1381176,hana.petrov@aureliaglobal.com,1
+60,AE1060,Sofia Zhang,Account Executive,S. Okafor,Canada West,North America,2017-09-16,1347081,sofia.zhang@aureliaglobal.com,1
+61,AE1061,Priya Moreau,Account Manager,M. Duarte,Benelux,EMEA,2023-06-05,942021,priya.moreau@aureliaglobal.com,1
+62,AE1062,Sarah Silva,Sales Engineer,S. Okafor,Japan,APAC,2018-04-03,924271,sarah.silva@aureliaglobal.com,1
+63,AE1063,Nadia Marchetti,Account Executive,H. Tanabe,France,EMEA,2021-06-27,1607689,nadia.marchetti@aureliaglobal.com,1
+64,AE1064,Noah Costa,Account Executive,M. Duarte,India,APAC,2021-02-24,650706,noah.costa@aureliaglobal.com,1
+65,AE1065,Daniel Rossi,Account Executive,H. Tanabe,Brazil,LATAM,2023-06-14,712257,daniel.rossi@aureliaglobal.com,1
+66,AE1066,Ravi Rossi,Senior Account Executive,D. Whitfield,ANZ,APAC,2023-12-05,819146,ravi.rossi@aureliaglobal.com,1
+67,AE1067,Mei Nguyen,Account Executive,H. Tanabe,Southeast,North America,2019-03-11,1239218,mei.nguyen@aureliaglobal.com,1
+68,AE1068,Priya Lindqvist,Account Manager,S. Okafor,Japan,APAC,2022-02-28,1637453,priya.lindqvist@aureliaglobal.com,1
+69,AE1069,Mateo Costa,Account Executive,H. Tanabe,Canada West,North America,2020-09-28,806220,mateo.costa@aureliaglobal.com,1
+70,AE1070,Anika Zhang,Account Executive,H. Tanabe,SEA,APAC,2016-01-11,756586,anika.zhang@aureliaglobal.com,1
+71,AE1071,Sarah Petrov,Account Executive,H. Tanabe,Mexico,LATAM,2018-11-24,750765,sarah.petrov@aureliaglobal.com,1
+72,AE1072,Victor Nakamura,Senior Account Executive,S. Okafor,Canada West,North America,2020-09-20,1769880,victor.nakamura@aureliaglobal.com,1
+73,AE1073,Sarah Ibrahim,Account Executive,S. Okafor,Brazil,LATAM,2022-12-03,1526265,sarah.ibrahim@aureliaglobal.com,1
+74,AE1074,Elena Keller,Account Executive,M. Duarte,Japan,APAC,2024-02-01,1100117,elena.keller@aureliaglobal.com,1
+75,AE1075,Leila Berger,Sales Engineer,H. Tanabe,SEA,APAC,2021-11-20,1165373,leila.berger@aureliaglobal.com,1
+76,AE1076,Grace Okafor,Account Executive,D. Whitfield,Africa,EMEA,2017-04-14,1391243,grace.okafor@aureliaglobal.com,1
+77,AE1077,Noah Nakamura,Account Manager,H. Tanabe,Benelux,EMEA,2023-10-12,863494,noah.nakamura@aureliaglobal.com,1
+78,AE1078,Daniel Tanaka,Account Executive,S. Okafor,DACH,EMEA,2021-05-02,1242134,daniel.tanaka@aureliaglobal.com,1
+79,AE1079,Mei Moreau,Senior Account Executive,M. Duarte,Mexico,LATAM,2022-08-30,820794,mei.moreau@aureliaglobal.com,1
+80,AE1080,Priya Keller,Account Manager,S. Okafor,Africa,EMEA,2024-11-15,842013,priya.keller@aureliaglobal.com,1
+81,AE1081,Aisha Kowalski,Account Manager,D. Whitfield,Brazil,LATAM,2022-12-17,782199,aisha.kowalski@aureliaglobal.com,1
+82,AE1082,Victor Diallo,Sales Engineer,D. Whitfield,SEA,APAC,2020-07-10,1232929,victor.diallo@aureliaglobal.com,1
+83,AE1083,Grace Lindqvist,Account Executive,S. Okafor,Mexico,LATAM,2020-03-30,1507797,grace.lindqvist@aureliaglobal.com,1
+84,AE1084,Jonas Marchetti,Account Manager,S. Okafor,Mexico,LATAM,2020-03-27,674643,jonas.marchetti@aureliaglobal.com,1
+85,AE1085,Aisha Keller,Account Executive,D. Whitfield,SEA,APAC,2018-12-26,1106251,aisha.keller@aureliaglobal.com,1
+86,AE1086,Omar Marchetti,Account Manager,S. Okafor,Brazil,LATAM,2024-09-02,1082043,omar.marchetti@aureliaglobal.com,1
+87,AE1087,Hiro Diallo,Sales Engineer,H. Tanabe,SEA,APAC,2018-10-25,1514176,hiro.diallo@aureliaglobal.com,1
+88,AE1088,Alex Marchetti,Account Executive,M. Duarte,MEA,EMEA,2022-11-22,917999,alex.marchetti@aureliaglobal.com,1
+89,AE1089,Leila Petrov,Account Executive,S. Okafor,Midwest,North America,2017-02-10,914775,leila.petrov@aureliaglobal.com,1
+90,AE1090,Victor Ibrahim,Senior Account Executive,M. Duarte,Mexico,LATAM,2020-08-06,868223,victor.ibrahim@aureliaglobal.com,1
+91,AE1091,Fatima Berger,Sales Engineer,D. Whitfield,France,EMEA,2020-01-28,1591802,fatima.berger@aureliaglobal.com,1
+92,AE1092,Diego Nguyen,Account Manager,M. Duarte,India,APAC,2020-01-13,743947,diego.nguyen@aureliaglobal.com,1
+93,AE1093,Hana Reyes,Account Manager,H. Tanabe,Africa,EMEA,2023-10-14,1178535,hana.reyes@aureliaglobal.com,1
+94,AE1094,Omar Meyer,Account Executive,D. Whitfield,Mexico,LATAM,2022-01-12,658333,omar.meyer@aureliaglobal.com,1
+95,AE1095,Ethan Marchetti,Account Manager,M. Duarte,Mexico,LATAM,2021-12-15,1603612,ethan.marchetti@aureliaglobal.com,1
+96,AE1096,Fatima Meyer,Account Executive,M. Duarte,Mexico,LATAM,2024-07-15,1642505,fatima.meyer@aureliaglobal.com,1
+97,AE1097,Sofia Ibrahim,Account Manager,S. Okafor,Canada East,North America,2022-06-30,1001951,sofia.ibrahim@aureliaglobal.com,1
+98,AE1098,Daniel Meyer,Account Executive,H. Tanabe,Africa,EMEA,2018-09-17,1078474,daniel.meyer@aureliaglobal.com,1
+99,AE1099,Marcus Kowalski,Senior Account Executive,M. Duarte,Japan,APAC,2016-03-02,774930,marcus.kowalski@aureliaglobal.com,1
+100,AE1100,Daniel Nguyen,Account Manager,H. Tanabe,ANZ,APAC,2017-08-03,858248,daniel.nguyen@aureliaglobal.com,1
+101,AE1101,Mateo Nakamura,Senior Account Executive,H. Tanabe,Brazil,LATAM,2020-07-11,1218165,mateo.nakamura@aureliaglobal.com,1
+102,AE1102,Anika Nakamura,Account Executive,M. Duarte,India,APAC,2022-05-08,1646572,anika.nakamura@aureliaglobal.com,1
+103,AE1103,Sarah Nakamura,Account Manager,M. Duarte,Benelux,EMEA,2021-11-24,1028212,sarah.nakamura@aureliaglobal.com,1
+104,AE1104,Anika Petrov,Senior Account Executive,H. Tanabe,MEA,EMEA,2019-10-23,1559541,anika.petrov@aureliaglobal.com,1
+105,AE1105,Omar Dubois,Account Executive,S. Okafor,India,APAC,2019-04-26,1273274,omar.dubois@aureliaglobal.com,1
+106,AE1106,Clara Haddad,Account Executive,H. Tanabe,Mexico,LATAM,2019-03-27,1054283,clara.haddad@aureliaglobal.com,1
+107,AE1107,Clara Meyer,Sales Engineer,H. Tanabe,Canada West,North America,2020-05-29,1528427,clara.meyer@aureliaglobal.com,1
+108,AE1108,Omar Reyes,Senior Account Executive,S. Okafor,Benelux,EMEA,2016-07-14,1562628,omar.reyes@aureliaglobal.com,1
+109,AE1109,Liam Moreau,Senior Account Executive,S. Okafor,Canada East,North America,2024-04-17,1392188,liam.moreau@aureliaglobal.com,1
+110,AE1110,Nadia Nakamura,Account Manager,D. Whitfield,ANZ,APAC,2022-08-18,1446777,nadia.nakamura@aureliaglobal.com,1
+111,AE1111,Anika Keller,Account Executive,H. Tanabe,UKI,EMEA,2023-03-23,1430459,anika.keller@aureliaglobal.com,1
+112,AE1112,Leila Nakamura,Account Executive,S. Okafor,ANZ,APAC,2020-03-14,1447903,leila.nakamura@aureliaglobal.com,1
+113,AE1113,Fatima Kowalski,Account Executive,S. Okafor,UKI,EMEA,2024-12-01,1214788,fatima.kowalski@aureliaglobal.com,1
+114,AE1114,Hiro Andersen,Account Executive,M. Duarte,Japan,APAC,2021-12-24,983105,hiro.andersen@aureliaglobal.com,1
+115,AE1115,Grace Fischer,Account Executive,D. Whitfield,India,APAC,2016-04-02,1564533,grace.fischer@aureliaglobal.com,1
+116,AE1116,Fatima Fischer,Senior Account Executive,H. Tanabe,UKI,EMEA,2022-09-03,855975,fatima.fischer@aureliaglobal.com,1
+117,AE1117,Yuki Santos,Account Executive,S. Okafor,India,APAC,2017-04-23,1444349,yuki.santos@aureliaglobal.com,1
+118,AE1118,Aisha Andersen,Senior Account Executive,D. Whitfield,Canada West,North America,2017-10-06,1096960,aisha.andersen@aureliaglobal.com,1
+119,AE1119,Kwame Fischer,Account Executive,H. Tanabe,Canada West,North America,2022-01-08,1226962,kwame.fischer@aureliaglobal.com,1
+120,AE1120,Sarah Berger,Senior Account Executive,D. Whitfield,Midwest,North America,2023-11-23,990698,sarah.berger@aureliaglobal.com,1
+121,AE1121,Liam Andersen,Account Manager,D. Whitfield,Canada East,North America,2020-02-14,991601,liam.andersen@aureliaglobal.com,1
+122,AE1122,Hiro Nguyen,Account Executive,S. Okafor,Brazil,LATAM,2018-10-17,749959,hiro.nguyen@aureliaglobal.com,1
+123,AE1123,Grace Berger,Account Manager,S. Okafor,Northeast,North America,2022-02-05,837700,grace.berger@aureliaglobal.com,1
+124,AE1124,Elena Tanaka,Account Executive,D. Whitfield,Southeast,North America,2020-12-05,1378370,elena.tanaka@aureliaglobal.com,1
+125,AE1125,Hana Kaur,Account Executive,H. Tanabe,Japan,APAC,2021-09-09,1486968,hana.kaur@aureliaglobal.com,1
+126,AE1126,Daniel Dubois,Senior Account Executive,M. Duarte,ANZ,APAC,2021-07-01,1470082,daniel.dubois@aureliaglobal.com,1
+127,AE1127,Hiro Kaur,Account Manager,H. Tanabe,DACH,EMEA,2023-05-04,1621235,hiro.kaur@aureliaglobal.com,1
+128,AE1128,Marcus Keller,Account Manager,S. Okafor,India,APAC,2022-12-12,1385186,marcus.keller@aureliaglobal.com,1
+129,AE1129,Mateo Diallo,Senior Account Executive,D. Whitfield,Benelux,EMEA,2022-07-04,1582477,mateo.diallo@aureliaglobal.com,1
+130,AE1130,Sofia Nguyen,Sales Engineer,S. Okafor,ANZ,APAC,2020-07-07,771369,sofia.nguyen@aureliaglobal.com,1
+131,AE1131,Tomas Ibrahim,Account Executive,M. Duarte,Mexico,LATAM,2024-11-02,783071,tomas.ibrahim@aureliaglobal.com,1
+132,AE1132,Omar Rossi,Account Executive,S. Okafor,Northeast,North America,2016-12-04,1291586,omar.rossi@aureliaglobal.com,1
+133,AE1133,Hana Marchetti,Senior Account Executive,H. Tanabe,Japan,APAC,2024-10-23,1280346,hana.marchetti@aureliaglobal.com,1
+134,AE1134,Elena Berger,Account Executive,H. Tanabe,Canada West,North America,2019-10-09,1500075,elena.berger@aureliaglobal.com,1
+135,AE1135,Ethan Moreau,Account Executive,D. Whitfield,India,APAC,2019-11-17,1433867,ethan.moreau@aureliaglobal.com,1
+136,AE1136,Alex Kowalski,Account Manager,D. Whitfield,SEA,APAC,2024-07-21,1595949,alex.kowalski@aureliaglobal.com,1
+137,AE1137,Ravi Santos,Account Executive,D. Whitfield,Mexico,LATAM,2024-11-17,922041,ravi.santos@aureliaglobal.com,1
+138,AE1138,Ravi Nguyen,Account Executive,H. Tanabe,ANZ,APAC,2021-07-02,1492103,ravi.nguyen@aureliaglobal.com,1
+139,AE1139,Daniel Andersen,Account Executive,H. Tanabe,Midwest,North America,2019-08-02,1426840,daniel.andersen@aureliaglobal.com,1
+140,AE1140,Anika Haddad,Account Manager,M. Duarte,Mexico,LATAM,2019-02-15,1121669,anika.haddad@aureliaglobal.com,1

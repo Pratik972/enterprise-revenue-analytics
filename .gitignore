@@ -1,0 +1,20 @@
+# Local tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Power BI local artefacts (never commit binary reports into a PBIP repo)
+*.pbix
+*.pbit
+*.pbids
+~$*
+*.tmp
+
+# Deployment secrets
+powerbi/deployment/.env
+powerbi/deployment/parameters.local.yml
+
+# OS
+.DS_Store
+Thumbs.db

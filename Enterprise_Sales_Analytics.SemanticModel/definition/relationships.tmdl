@@ -1,0 +1,162 @@
+relationship e9771bf3-dcd3-5290-9f65-87bfecfa3027
+	fromColumn: FactSales.OrderDateKey
+	toColumn: DimDate.DateKey
+	crossFilteringBehavior: oneDirection
+
+relationship 5ed1a020-d4d4-5c6e-a9bd-d9466199afa5
+	fromColumn: FactOrders.CreatedDateKey
+	toColumn: DimDate.DateKey
+	crossFilteringBehavior: oneDirection
+
+relationship 9a4bc7bf-3bd0-5159-88fc-778670d3c118
+	fromColumn: FactOrders.ClosedDateKey
+	toColumn: DimDate.DateKey
+	isActive: false
+	crossFilteringBehavior: oneDirection
+
+relationship 87d311a7-84a6-5d87-b317-0cf268d79f04
+	fromColumn: FactOpportunity.CreatedDateKey
+	toColumn: DimDate.DateKey
+	crossFilteringBehavior: oneDirection
+
+relationship 9fe26d03-0208-56e3-942b-8be2a70e697c
+	fromColumn: FactOpportunity.ClosedDateKey
+	toColumn: DimDate.DateKey
+	isActive: false
+	crossFilteringBehavior: oneDirection
+
+relationship aa911752-399a-5e4a-b546-307a955dac9e
+	fromColumn: FactOpportunity.ExpectedCloseDateKey
+	toColumn: DimDate.DateKey
+	isActive: false
+	crossFilteringBehavior: oneDirection
+
+relationship 4265da96-fd25-5152-8384-5e229c7ca955
+	fromColumn: FactReturns.ReturnDateKey
+	toColumn: DimDate.DateKey
+	crossFilteringBehavior: oneDirection
+
+relationship a42dd2d1-9479-55cd-b962-e2da1615b668
+	fromColumn: FactForecast.FiscalMonthKey
+	toColumn: DimDate.DateKey
+	crossFilteringBehavior: oneDirection
+
+relationship e1ca7c43-7128-574e-98ec-83a2bfed6dc1
+	fromColumn: FactCustomerActivity.MonthDateKey
+	toColumn: DimDate.DateKey
+	crossFilteringBehavior: oneDirection
+
+relationship ab61eb64-fb76-5579-82dc-b4e76b6e26fa
+	fromColumn: FactSales.CustomerKey
+	toColumn: DimCustomer.CustomerKey
+	crossFilteringBehavior: oneDirection
+
+relationship 735b92e3-d559-5076-b2c3-ecc01265ef83
+	fromColumn: FactOrders.CustomerKey
+	toColumn: DimCustomer.CustomerKey
+	crossFilteringBehavior: oneDirection
+
+relationship b2eb52cf-4fb7-57cf-86f4-2fcf2f04a66b
+	fromColumn: FactOpportunity.CustomerKey
+	toColumn: DimCustomer.CustomerKey
+	crossFilteringBehavior: oneDirection
+
+relationship 6550d125-6593-551e-b409-443b983b629c
+	fromColumn: FactReturns.CustomerKey
+	toColumn: DimCustomer.CustomerKey
+	crossFilteringBehavior: oneDirection
+
+relationship 5da65a04-2368-588b-bd22-549a9e9ed4b4
+	fromColumn: FactCustomerActivity.CustomerKey
+	toColumn: DimCustomer.CustomerKey
+	crossFilteringBehavior: oneDirection
+
+relationship 3dea1b87-9164-58b6-b474-0f15e807f9c6
+	fromColumn: FactSales.ProductKey
+	toColumn: DimProduct.ProductKey
+	crossFilteringBehavior: oneDirection
+
+relationship 51bea14c-6de2-5a9e-a424-883b071f6628
+	fromColumn: FactOpportunity.ProductKey
+	toColumn: DimProduct.ProductKey
+	crossFilteringBehavior: oneDirection
+
+relationship 006f7ce3-60b6-50a9-8867-c5b903f32d18
+	fromColumn: FactReturns.ProductKey
+	toColumn: DimProduct.ProductKey
+	crossFilteringBehavior: oneDirection
+
+relationship 7a89ed87-d2c7-5451-8681-689b085261bb
+	fromColumn: FactSales.SalespersonKey
+	toColumn: DimSalesperson.SalespersonKey
+	crossFilteringBehavior: oneDirection
+
+relationship d1c273a5-2a00-508e-93ad-991b2298a321
+	fromColumn: FactOrders.SalespersonKey
+	toColumn: DimSalesperson.SalespersonKey
+	crossFilteringBehavior: oneDirection
+
+relationship 3720bcde-7e3a-552e-8b3f-30b70b7eaeec
+	fromColumn: FactOpportunity.SalespersonKey
+	toColumn: DimSalesperson.SalespersonKey
+	crossFilteringBehavior: oneDirection
+
+relationship f46f22d0-565b-58d4-ba9f-20985bfe68ee
+	fromColumn: FactSales.RegionKey
+	toColumn: DimRegion.RegionKey
+	crossFilteringBehavior: oneDirection
+
+relationship d31f0db0-b88c-5760-8f15-a58f1fcf147b
+	fromColumn: FactOrders.RegionKey
+	toColumn: DimRegion.RegionKey
+	crossFilteringBehavior: oneDirection
+
+relationship 7c036c8e-c166-5d7d-9d34-4a0c74b0caf8
+	fromColumn: FactOpportunity.RegionKey
+	toColumn: DimRegion.RegionKey
+	crossFilteringBehavior: oneDirection
+
+relationship 82ce4fdd-5649-5771-b582-c7fe4af59180
+	fromColumn: FactReturns.RegionKey
+	toColumn: DimRegion.RegionKey
+	crossFilteringBehavior: oneDirection
+
+relationship e17ffc2f-ca69-5f70-802f-7da29f70b1b7
+	fromColumn: FactForecast.RegionKey
+	toColumn: DimRegion.RegionKey
+	crossFilteringBehavior: oneDirection
+
+relationship 09a8657f-4a96-5fc9-9f10-6a9091180607
+	fromColumn: FactSales.ChannelKey
+	toColumn: DimChannel.ChannelKey
+	crossFilteringBehavior: oneDirection
+
+relationship 2fa57fbe-c3bd-501a-93e3-413c3f71a52a
+	fromColumn: FactOrders.ChannelKey
+	toColumn: DimChannel.ChannelKey
+	crossFilteringBehavior: oneDirection
+
+relationship d0ac53f2-07d7-592a-903b-53923d5c841f
+	fromColumn: FactOpportunity.ChannelKey
+	toColumn: DimChannel.ChannelKey
+	crossFilteringBehavior: oneDirection
+
+relationship b79eaa2e-710b-59d6-a014-0847be978df6
+	fromColumn: FactReturns.ChannelKey
+	toColumn: DimChannel.ChannelKey
+	crossFilteringBehavior: oneDirection
+
+relationship 3a1e7a31-43cc-5124-81e5-b1656c1140e7
+	fromColumn: FactForecast.ChannelKey
+	toColumn: DimChannel.ChannelKey
+	crossFilteringBehavior: oneDirection
+
+relationship 1dca8731-790b-5794-a97d-dc089a39586d
+	fromColumn: FactSales.PromotionKey
+	toColumn: DimPromotion.PromotionKey
+	crossFilteringBehavior: oneDirection
+
+relationship d913d988-240b-5e5c-9797-572e50668628
+	fromColumn: DimCustomer.SegmentKey
+	toColumn: DimSegment.SegmentKey
+	crossFilteringBehavior: oneDirection

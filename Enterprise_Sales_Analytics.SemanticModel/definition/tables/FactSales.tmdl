@@ -1,0 +1,157 @@
+table FactSales
+	lineageTag: f1f0aa96-ca0d-546d-9be8-af0a8a6ed2de
+	description: "Sales order line grain: revenue, discount, cost and promotion investment."
+
+	column SalesLineKey
+		dataType: int64
+		isHidden
+		lineageTag: dcb6ae76-89ef-5c61-b94d-c75144b09b02
+		summarizeBy: none
+		sourceColumn: SalesLineKey
+
+	column OrderKey
+		dataType: int64
+		isHidden
+		lineageTag: 50513074-7467-59cf-908d-0e13fdd59525
+		summarizeBy: none
+		sourceColumn: OrderKey
+
+	column OrderNumber
+		dataType: string
+		isHidden
+		lineageTag: d606772d-2f97-508f-bfb8-35863c1579a0
+		summarizeBy: none
+		sourceColumn: OrderNumber
+
+	column OrderDateKey
+		dataType: int64
+		isHidden
+		lineageTag: b96ed6e3-1fc9-5480-9336-e13e14be352b
+		summarizeBy: none
+		sourceColumn: OrderDateKey
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		lineageTag: 18f3cdc0-d7e0-51a8-af32-2862494998cf
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		lineageTag: 0fb7ea85-2efa-5a64-9a2e-1f4ca5cac1d8
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column SalespersonKey
+		dataType: int64
+		isHidden
+		lineageTag: 8dadb0b3-3a84-50ea-9bad-c78a36139a0a
+		summarizeBy: none
+		sourceColumn: SalespersonKey
+
+	column RegionKey
+		dataType: int64
+		isHidden
+		lineageTag: 9727b6ae-c379-5658-9760-3401a3728d8e
+		summarizeBy: none
+		sourceColumn: RegionKey
+
+	column ChannelKey
+		dataType: int64
+		isHidden
+		lineageTag: 6e9a04d5-36e2-5efe-8d17-c315fcaf4b6f
+		summarizeBy: none
+		sourceColumn: ChannelKey
+
+	column PromotionKey
+		dataType: int64
+		isHidden
+		lineageTag: 12b0d926-049c-5754-86ee-aca1a9e7dfd0
+		summarizeBy: none
+		sourceColumn: PromotionKey
+
+	column Quantity
+		dataType: int64
+		isHidden
+		lineageTag: 6fa6545b-b47c-5321-b3b0-e5f6c30bad27
+		summarizeBy: none
+		sourceColumn: Quantity
+
+	column UnitListPrice
+		dataType: int64
+		isHidden
+		lineageTag: 35e56872-665f-5b08-bb39-5018b286315c
+		summarizeBy: none
+		sourceColumn: UnitListPrice
+
+	column GrossListAmount
+		dataType: int64
+		isHidden
+		lineageTag: 4c978206-b984-5070-bbec-ab1f6032d67e
+		summarizeBy: none
+		sourceColumn: GrossListAmount
+
+	column DiscountAmount
+		dataType: int64
+		isHidden
+		lineageTag: 21f4fe05-cad3-53e0-b1d7-44399338994e
+		summarizeBy: none
+		sourceColumn: DiscountAmount
+
+	column NetRevenue
+		dataType: int64
+		formatString: $#,0
+		displayFolder: Amounts
+		lineageTag: 4bcaaf86-7e63-50e7-b3e1-903bbe0e9974
+		summarizeBy: none
+		sourceColumn: NetRevenue
+
+	column ProductCost
+		dataType: int64
+		formatString: $#,0
+		displayFolder: Amounts
+		lineageTag: 0c16424b-65ef-5998-812c-deac4d3b2369
+		summarizeBy: none
+		sourceColumn: ProductCost
+
+	column FreightCost
+		dataType: int64
+		formatString: $#,0
+		displayFolder: Amounts
+		lineageTag: 480bc89a-e60d-55fd-ad6f-daac94cad367
+		summarizeBy: none
+		sourceColumn: FreightCost
+
+	column PromoInvestment
+		dataType: int64
+		formatString: $#,0
+		displayFolder: Amounts
+		lineageTag: 8fe2a349-5415-5866-9529-0e75bd5c2c64
+		summarizeBy: none
+		sourceColumn: PromoInvestment
+
+	column DealType
+		dataType: string
+		lineageTag: 3590e8b0-77e9-584d-94a5-3262828207bb
+		summarizeBy: none
+		sourceColumn: DealType
+
+	column FiscalYear
+		dataType: int64
+		isHidden
+		lineageTag: 7cc57e3e-d078-579f-bc28-e3f291164a1f
+		summarizeBy: none
+		sourceColumn: FiscalYear
+
+	partition FactSales = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document ( File.Contents ( DataFolder & "\FactSales.csv" ), [ Delimiter = ",", Columns = 20, Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),
+					Promoted = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),
+					Typed = Table.TransformColumnTypes ( Promoted, { { "SalesLineKey", Int64.Type }, { "OrderKey", Int64.Type }, { "OrderNumber", type text }, { "OrderDateKey", Int64.Type }, { "CustomerKey", Int64.Type }, { "ProductKey", Int64.Type }, { "SalespersonKey", Int64.Type }, { "RegionKey", Int64.Type }, { "ChannelKey", Int64.Type }, { "PromotionKey", Int64.Type }, { "Quantity", Int64.Type }, { "UnitListPrice", Int64.Type }, { "GrossListAmount", Int64.Type }, { "DiscountAmount", Int64.Type }, { "NetRevenue", Int64.Type }, { "ProductCost", Int64.Type }, { "FreightCost", Int64.Type }, { "PromoInvestment", Int64.Type }, { "DealType", type text }, { "FiscalYear", Int64.Type } } ),
+					Selected = Table.SelectColumns ( Typed, { "SalesLineKey", "OrderKey", "OrderNumber", "OrderDateKey", "CustomerKey", "ProductKey", "SalespersonKey", "RegionKey", "ChannelKey", "PromotionKey", "Quantity", "UnitListPrice", "GrossListAmount", "DiscountAmount", "NetRevenue", "ProductCost", "FreightCost", "PromoInvestment", "DealType", "FiscalYear" } )
+				in
+					Selected

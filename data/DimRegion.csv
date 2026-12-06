@@ -1,0 +1,19 @@
+RegionKey,Region,RegionSort,Territory,Country,CountryCode,RegionalVp,RlsPrincipal,TerritoryWeight
+1,North America,1,Northeast,United States,US,D. Whitfield,na.vp@aureliaglobal.com,0.27
+2,North America,1,Southeast,United States,US,D. Whitfield,na.vp@aureliaglobal.com,0.21
+3,North America,1,Midwest,United States,US,D. Whitfield,na.vp@aureliaglobal.com,0.19
+4,North America,1,West,United States,US,D. Whitfield,na.vp@aureliaglobal.com,0.21
+5,North America,1,Canada East,Canada,CA,D. Whitfield,na.vp@aureliaglobal.com,0.07
+6,North America,1,Canada West,Canada,CA,D. Whitfield,na.vp@aureliaglobal.com,0.05
+7,EMEA,2,UKI,United Kingdom,GB,S. Okafor,emea.vp@aureliaglobal.com,0.26
+8,EMEA,2,DACH,Germany,DE,S. Okafor,emea.vp@aureliaglobal.com,0.24
+9,EMEA,2,France,France,FR,S. Okafor,emea.vp@aureliaglobal.com,0.17
+10,EMEA,2,Benelux,Netherlands,NL,S. Okafor,emea.vp@aureliaglobal.com,0.12
+11,EMEA,2,MEA,United Arab Emirates,AE,S. Okafor,emea.vp@aureliaglobal.com,0.13
+12,EMEA,2,Africa,South Africa,ZA,S. Okafor,emea.vp@aureliaglobal.com,0.08
+13,APAC,3,Japan,Japan,JP,H. Tanabe,apac.vp@aureliaglobal.com,0.34
+14,APAC,3,ANZ,Australia,AU,H. Tanabe,apac.vp@aureliaglobal.com,0.24
+15,APAC,3,India,India,IN,H. Tanabe,apac.vp@aureliaglobal.com,0.26
+16,APAC,3,SEA,Singapore,SG,H. Tanabe,apac.vp@aureliaglobal.com,0.16
+17,LATAM,4,Brazil,Brazil,BR,M. Duarte,latam.vp@aureliaglobal.com,0.62
+18,LATAM,4,Mexico,Mexico,MX,M. Duarte,latam.vp@aureliaglobal.com,0.38

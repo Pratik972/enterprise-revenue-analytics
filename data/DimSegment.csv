@@ -1,0 +1,5 @@
+SegmentKey,Segment,SegmentTier,TargetMarginPct,SegmentSort
+1,Enterprise,Strategic,0.44,1
+2,Mid-Market,Growth,0.4,2
+3,SMB,Volume,0.33,3
+4,Public Sector,Strategic,0.3,4

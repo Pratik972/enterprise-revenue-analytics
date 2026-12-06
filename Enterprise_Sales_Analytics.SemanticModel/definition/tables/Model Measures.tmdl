@@ -1,0 +1,72 @@
+table 'Model Measures'
+	lineageTag: e69fa2b6-7026-5c98-8b93-93d4cbd0b3c5
+	description: "Data-quality, integrity and model-performance measures."
+
+	measure 'Sales Line Count' = COUNTROWS ( FactSales )
+		formatString: #,0
+		displayFolder: 08 Performance
+		lineageTag: 7c8888d9-8dfb-574f-a0ab-11010bc01161
+
+	measure 'Distinct Orders' = DISTINCTCOUNT ( FactSales[OrderNumber] )
+		formatString: #,0
+		displayFolder: 08 Performance
+		lineageTag: 21af700b-110a-57fc-8163-73bb7bf0d9f9
+
+	measure 'Lines per Order' = DIVIDE ( [Sales Line Count], [Distinct Orders] )
+		formatString: 0.0
+		displayFolder: 08 Performance
+		lineageTag: 019e97ab-0f46-569e-a02b-d40290a3efb1
+
+	measure 'Fact Rows Total' = COUNTROWS ( FactSales ) + COUNTROWS ( FactOrders ) + COUNTROWS ( FactOpportunity ) + COUNTROWS ( FactReturns ) + COUNTROWS ( FactForecast ) + COUNTROWS ( FactCustomerActivity )
+		formatString: #,0
+		displayFolder: 08 Performance
+		lineageTag: baf946da-f72b-520e-b636-caa1a36d3524
+
+	measure 'Orphan Sales Lines' = CALCULATE ( COUNTROWS ( FactSales ), ISBLANK ( RELATED ( DimCustomer[CustomerKey] ) ) )
+		formatString: #,0
+		displayFolder: 07 Data Quality
+		lineageTag: 04253b3a-8daa-51cc-97d7-17affb363ea3
+		description: "Sales lines whose customer key does not resolve - must be zero before publishing."
+
+	measure 'Orphan Product Lines' = CALCULATE ( COUNTROWS ( FactSales ), ISBLANK ( RELATED ( DimProduct[ProductKey] ) ) )
+		formatString: #,0
+		displayFolder: 07 Data Quality
+		lineageTag: bc9437b3-0c6c-54e4-b95e-e404bbc289d7
+
+	measure 'Date Coverage Days' = COUNTROWS ( DimDate )
+		formatString: #,0
+		displayFolder: 07 Data Quality
+		lineageTag: e992e581-0844-5812-a364-a90b2e7b40dc
+
+	measure 'Customers Without Revenue' = COUNTROWS ( FILTER ( DimCustomer, CALCULATE ( [Total Revenue] ) = 0 ) )
+		formatString: #,0
+		displayFolder: 07 Data Quality
+		lineageTag: 3c5f72a1-7bf6-50db-b586-be1f807530de
+
+	measure 'Data Quality Score' =
+			VAR Orphans = [Orphan Sales Lines] + [Orphan Product Lines]
+			VAR TotalLines = MAX ( [Sales Line Count], 1 )
+			VAR MissingCost = CALCULATE ( COUNTROWS ( FactSales ), FactSales[ProductCost] <= 0 )
+			RETURN 1 - DIVIDE ( Orphans + MissingCost, TotalLines )
+		formatString: 0.0%
+		displayFolder: 07 Data Quality
+		lineageTag: 41baee19-971d-5bd7-a723-b47a38e40d49
+		description: "Share of fact rows that pass referential and completeness tests. 100% is the release gate."
+
+	measure 'Missing Cost Lines' = CALCULATE ( COUNTROWS ( FactSales ), FactSales[ProductCost] <= 0 )
+		formatString: #,0
+		displayFolder: 07 Data Quality
+		lineageTag: 009c26bb-371a-5bdb-94ef-fd7fd2115c09
+
+	column _Placeholder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 308070dc-a398-546a-96cb-2071329ec12b
+		summarizeBy: none
+		sourceColumn: _Placeholder
+
+	partition 'Model Measures' = calculated
+		mode: import
+		source =
+				ROW ( "_Placeholder", 1 )

@@ -1,0 +1,54 @@
+table DimPromotion
+	lineageTag: 7428784e-66cf-5f48-ade1-144869460d8f
+	description: "Promotion and discount programme catalogue."
+
+	column PromotionKey
+		dataType: int64
+		isHidden
+		lineageTag: edf09793-2fd4-58e4-adf0-7908d0e6cd6e
+		summarizeBy: none
+		sourceColumn: PromotionKey
+
+	column PromotionCode
+		dataType: string
+		lineageTag: 9ea39e70-64c3-5fc5-88f3-45ed0787eae6
+		summarizeBy: none
+		sourceColumn: PromotionCode
+
+	column PromotionName
+		dataType: string
+		sortByColumn: PromotionSort
+		lineageTag: f775cc13-4bd4-5ee8-9fba-492b769d4f4d
+		summarizeBy: none
+		sourceColumn: PromotionName
+
+	column PromotionType
+		dataType: string
+		lineageTag: d1f6743d-50dd-5303-9399-ea2c9a389b1d
+		summarizeBy: none
+		sourceColumn: PromotionType
+
+	column PromotionDepthPct
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 368caca3-a061-582f-958c-eceea35fd77d
+		summarizeBy: none
+		sourceColumn: PromotionDepthPct
+
+	column PromotionSort
+		dataType: int64
+		isHidden
+		lineageTag: 9f8fb511-5c83-5d6a-943b-633af2f2937a
+		summarizeBy: none
+		sourceColumn: PromotionSort
+
+	partition DimPromotion = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document ( File.Contents ( DataFolder & "\DimPromotion.csv" ), [ Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),
+					Promoted = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),
+					Typed = Table.TransformColumnTypes ( Promoted, { { "PromotionKey", Int64.Type }, { "PromotionCode", type text }, { "PromotionName", type text }, { "PromotionType", type text }, { "PromotionDepthPct", type number }, { "PromotionSort", Int64.Type } } ),
+					Selected = Table.SelectColumns ( Typed, { "PromotionKey", "PromotionCode", "PromotionName", "PromotionType", "PromotionDepthPct", "PromotionSort" } )
+				in
+					Selected

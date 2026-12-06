@@ -1,0 +1,48 @@
+table DimChannel
+	lineageTag: b997f657-f6a7-5bae-92aa-2e7ec0b410c0
+	description: "Route to market (direct / indirect)."
+
+	column ChannelKey
+		dataType: int64
+		isHidden
+		lineageTag: c56d52b6-4fa4-5f1d-a521-ed861cff629b
+		summarizeBy: none
+		sourceColumn: ChannelKey
+
+	column Channel
+		dataType: string
+		sortByColumn: ChannelSort
+		lineageTag: 52860a58-c645-520c-a7b5-93c2a4a385cf
+		summarizeBy: none
+		sourceColumn: Channel
+
+	column ChannelType
+		dataType: string
+		lineageTag: f00ad169-9c69-5ae1-9edd-96f565f7a896
+		summarizeBy: none
+		sourceColumn: ChannelType
+
+	column IsDirect
+		dataType: int64
+		isHidden
+		lineageTag: 69ca907e-0b6c-5ade-9849-2afa4e40cfe2
+		summarizeBy: none
+		sourceColumn: IsDirect
+
+	column ChannelSort
+		dataType: int64
+		isHidden
+		lineageTag: 530f0281-4a96-5414-89ee-6c0f266709bc
+		summarizeBy: none
+		sourceColumn: ChannelSort
+
+	partition DimChannel = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document ( File.Contents ( DataFolder & "\DimChannel.csv" ), [ Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),
+					Promoted = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),
+					Typed = Table.TransformColumnTypes ( Promoted, { { "ChannelKey", Int64.Type }, { "Channel", type text }, { "ChannelType", type text }, { "IsDirect", Int64.Type }, { "ChannelSort", Int64.Type } } ),
+					Selected = Table.SelectColumns ( Typed, { "ChannelKey", "Channel", "ChannelType", "IsDirect", "ChannelSort" } )
+				in
+					Selected

@@ -1,0 +1,427 @@
+ProductKey,SKU,ProductName,Category,SubCategory,ProductFamily,LifecycleStage,ListPrice,StandardCost,LaunchDate,IsActive,StrategicFlag,ABCClass,LifetimeRevenue,LifetimeGrossProfit
+1,CL-PLA-0001,Cipher Appliance 928,Cloud Subscriptions,Platform Licenses,Cloud Subscriptions - Platform Licenses,Launch,66600,24415,2022-11-27,1,1,C,0,0
+2,CL-PLA-0002,Quanta Gateway 577,Cloud Subscriptions,Platform Licenses,Cloud Subscriptions - Platform Licenses,Growth,35800,12746,2024-08-09,1,1,B,717067,315138
+3,CL-PLA-0003,Forge Appliance 955,Cloud Subscriptions,Platform Licenses,Cloud Subscriptions - Platform Licenses,Launch,53200,18373,2022-06-24,1,1,C,47139,22133
+4,CL-PLA-0004,Orion Node 238,Cloud Subscriptions,Platform Licenses,Cloud Subscriptions - Platform Licenses,Growth,36500,12170,2023-05-11,1,1,C,318097,150319
+5,CL-PLA-0005,Atlas Controller 289,Cloud Subscriptions,Platform Licenses,Cloud Subscriptions - Platform Licenses,Mature,55500,21209,2021-12-31,1,1,C,95723,37406
+6,CL-PLA-0006,Vector Controller 972,Cloud Subscriptions,Platform Licenses,Cloud Subscriptions - Platform Licenses,Mature,72800,25672,2022-04-20,1,1,C,0,0
+7,CL-PLA-0007,Orion Controller 588,Cloud Subscriptions,Platform Licenses,Cloud Subscriptions - Platform Licenses,Launch,58100,20452,2019-10-07,1,1,C,102602,46860
+8,CL-PLA-0008,Nova Hub 206,Cloud Subscriptions,Platform Licenses,Cloud Subscriptions - Platform Licenses,Mature,46800,15454,2022-05-05,1,1,C,169920,86114
+9,CL-PLA-0009,Atlas Gateway 255,Cloud Subscriptions,Platform Licenses,Cloud Subscriptions - Platform Licenses,Mature,41600,14139,2025-05-22,1,1,C,181325,84725
+10,CL-PLA-0010,Nova Console 433,Cloud Subscriptions,Platform Licenses,Cloud Subscriptions - Platform Licenses,Mature,10800,3957,2024-04-02,1,1,A,15714269,6588546
+11,CL-PLA-0011,Titan Gateway 941,Cloud Subscriptions,Platform Licenses,Cloud Subscriptions - Platform Licenses,Growth,15900,6026,2020-03-09,1,1,A,24406848,9762698
+12,CL-PLA-0012,Nimbus Suite 523,Cloud Subscriptions,Platform Licenses,Cloud Subscriptions - Platform Licenses,Growth,50200,17907,2021-09-14,1,1,C,88091,38913
+13,CL-PLA-0013,Nova Suite 605,Cloud Subscriptions,Platform Licenses,Cloud Subscriptions - Platform Licenses,Mature,65300,23689,2021-09-08,1,1,C,0,0
+14,CL-PLA-0014,Forge Fabric 914,Cloud Subscriptions,Platform Licenses,Cloud Subscriptions - Platform Licenses,Growth,34800,12871,2023-10-11,1,1,B,630611,260717
+15,CL-PLA-0015,Lattice Suite 225,Cloud Subscriptions,Platform Licenses,Cloud Subscriptions - Platform Licenses,Growth,47400,16704,2019-09-08,1,1,C,82362,36990
+16,CL-PLA-0016,Vega Hub 104,Cloud Subscriptions,Platform Licenses,Cloud Subscriptions - Platform Licenses,Mature,48300,16414,2024-10-28,1,1,C,83415,38678
+17,CL-PLA-0017,Atlas Cluster 480,Cloud Subscriptions,Platform Licenses,Cloud Subscriptions - Platform Licenses,Mature,40900,14739,2022-09-13,1,1,C,216954,95473
+18,CL-PLA-0018,Vector Appliance 467,Cloud Subscriptions,Platform Licenses,Cloud Subscriptions - Platform Licenses,Mature,29700,10787,2024-05-12,1,1,B,700633,302688
+19,CL-PLA-0019,Lattice Suite 534,Cloud Subscriptions,Platform Licenses,Cloud Subscriptions - Platform Licenses,Mature,39300,13857,2019-08-24,1,1,C,134246,58471
+20,CL-PLA-0020,Matrix Hub 930,Cloud Subscriptions,Platform Licenses,Cloud Subscriptions - Platform Licenses,Mature,45100,14946,2021-05-10,1,1,C,120627,59609
+21,CL-PLA-0021,Core Engine 402,Cloud Subscriptions,Platform Licenses,Cloud Subscriptions - Platform Licenses,Growth,16800,6071,2021-09-28,1,1,A,25693387,10999270
+22,CL-PLA-0022,Core Controller 433,Cloud Subscriptions,Platform Licenses,Cloud Subscriptions - Platform Licenses,Growth,18400,5979,2019-08-13,1,1,A,1802122,868230
+23,CL-PLA-0023,Pulse Console 571,Cloud Subscriptions,Platform Licenses,Cloud Subscriptions - Platform Licenses,Mature,17900,6519,2025-05-28,1,1,B,1618193,681056
+24,CL-PLA-0024,Atlas Suite 610,Cloud Subscriptions,Platform Licenses,Cloud Subscriptions - Platform Licenses,Mature,17500,6223,2019-08-13,1,1,A,3586170,1566039
+25,CL-PLA-0025,Aegis Node 751,Cloud Subscriptions,Platform Licenses,Cloud Subscriptions - Platform Licenses,Launch,20600,6872,2020-09-27,1,1,A,1932361,913291
+26,CL-PLA-0026,Prism Engine 379,Cloud Subscriptions,Platform Licenses,Cloud Subscriptions - Platform Licenses,Mature,67900,23445,2022-08-11,1,1,C,0,0
+27,CL-PLA-0027,Lattice Engine 886,Cloud Subscriptions,Platform Licenses,Cloud Subscriptions - Platform Licenses,Growth,33700,12226,2020-04-08,1,1,B,563726,245279
+28,CL-PLA-0028,Nimbus Appliance 885,Cloud Subscriptions,Platform Licenses,Cloud Subscriptions - Platform Licenses,Mature,75700,28505,2021-06-01,1,1,C,0,0
+29,CL-ADD-0029,Cipher Hub 137,Cloud Subscriptions,Add-on Modules,Cloud Subscriptions - Add-on Modules,Mature,32600,11316,2019-09-26,1,1,C,450239,202273
+30,CL-ADD-0030,Vega Engine 783,Cloud Subscriptions,Add-on Modules,Cloud Subscriptions - Add-on Modules,Mature,71300,24209,2022-01-28,1,1,C,0,0
+31,CL-ADD-0031,Nimbus Node 462,Cloud Subscriptions,Add-on Modules,Cloud Subscriptions - Add-on Modules,Mature,47100,16334,2021-10-06,1,1,C,84427,39910
+32,CL-ADD-0032,Lattice Controller 154,Cloud Subscriptions,Add-on Modules,Cloud Subscriptions - Add-on Modules,Growth,24900,9018,2025-04-17,1,1,B,1403428,587625
+33,CL-ADD-0033,Core Appliance 640,Cloud Subscriptions,Add-on Modules,Cloud Subscriptions - Add-on Modules,Mature,20200,6800,2025-04-02,1,1,A,1879053,873812
+34,CL-ADD-0034,Nimbus Engine 745,Cloud Subscriptions,Add-on Modules,Cloud Subscriptions - Add-on Modules,Mature,72900,25702,2021-01-08,1,1,C,0,0
+35,CL-ADD-0035,Matrix Appliance 310,Cloud Subscriptions,Add-on Modules,Cloud Subscriptions - Add-on Modules,Mature,28500,10026,2020-03-11,1,1,B,814500,361166
+36,CL-ADD-0036,Nimbus Node 841,Cloud Subscriptions,Add-on Modules,Cloud Subscriptions - Add-on Modules,Mature,17700,5768,2020-10-12,1,1,A,2894378,1391755
+37,CL-ADD-0037,Titan Node 643,Cloud Subscriptions,Add-on Modules,Cloud Subscriptions - Add-on Modules,Growth,29900,10361,2020-04-05,1,1,B,910203,413467
+38,CL-ADD-0038,Pulse Gateway 755,Cloud Subscriptions,Add-on Modules,Cloud Subscriptions - Add-on Modules,Growth,73200,26310,2021-10-15,1,1,C,0,0
+39,CL-ADD-0039,Quanta Hub 832,Cloud Subscriptions,Add-on Modules,Cloud Subscriptions - Add-on Modules,Mature,42400,15121,2024-09-22,1,1,C,149086,66569
+40,CL-ADD-0040,Vega Cluster 582,Cloud Subscriptions,Add-on Modules,Cloud Subscriptions - Add-on Modules,Launch,32200,11801,2024-03-06,1,1,C,361910,151527
+41,CL-ADD-0041,Orion Engine 495,Cloud Subscriptions,Add-on Modules,Cloud Subscriptions - Add-on Modules,Growth,65000,24457,2022-07-05,1,1,C,55153,21404
+42,CL-ADD-0042,Orion Node 457,Cloud Subscriptions,Add-on Modules,Cloud Subscriptions - Add-on Modules,Mature,49600,16515,2025-05-25,1,1,C,87629,42275
+43,CL-ADD-0043,Nova Hub 364,Cloud Subscriptions,Add-on Modules,Cloud Subscriptions - Add-on Modules,Mature,63600,21148,2021-07-23,1,1,C,0,0
+44,CL-ADD-0044,Forge Engine 724,Cloud Subscriptions,Add-on Modules,Cloud Subscriptions - Add-on Modules,Mature,44800,16335,2020-04-19,1,1,C,112922,45521
+45,CL-ADD-0045,Helix Node 984,Cloud Subscriptions,Add-on Modules,Cloud Subscriptions - Add-on Modules,Launch,17400,5712,2019-12-15,1,1,A,27358697,13148106
+46,CL-ADD-0046,Helix Engine 218,Cloud Subscriptions,Add-on Modules,Cloud Subscriptions - Add-on Modules,Growth,52100,17112,2020-10-11,1,1,C,89503,42510
+47,CL-ADD-0047,Cipher Controller 819,Cloud Subscriptions,Add-on Modules,Cloud Subscriptions - Add-on Modules,Growth,70900,23356,2022-09-26,1,1,C,0,0
+48,CL-ADD-0048,Nova Cluster 819,Cloud Subscriptions,Add-on Modules,Cloud Subscriptions - Add-on Modules,Launch,23000,8766,2019-05-31,1,1,A,1934839,769343
+49,CL-ADD-0049,Vector Controller 468,Cloud Subscriptions,Add-on Modules,Cloud Subscriptions - Add-on Modules,Launch,53000,19867,2020-08-21,1,1,C,44912,17805
+50,CL-ADD-0050,Helix Cluster 167,Cloud Subscriptions,Add-on Modules,Cloud Subscriptions - Add-on Modules,Mature,74000,25707,2025-07-18,1,1,C,68805,34452
+51,CL-ADD-0051,Vector Engine 765,Cloud Subscriptions,Add-on Modules,Cloud Subscriptions - Add-on Modules,Launch,68800,25756,2024-07-28,1,1,C,0,0
+52,CL-ADD-0052,Vega Controller 911,Cloud Subscriptions,Add-on Modules,Cloud Subscriptions - Add-on Modules,Growth,41300,13497,2021-08-07,1,1,C,141104,67303
+53,CL-USA-0053,Nimbus Controller 611,Cloud Subscriptions,Usage Overage,Cloud Subscriptions - Usage Overage,Mature,24000,7865,2021-09-28,1,1,B,1300395,620399
+54,CL-USA-0054,Matrix Node 311,Cloud Subscriptions,Usage Overage,Cloud Subscriptions - Usage Overage,Mature,25000,9296,2024-08-19,1,1,B,1236804,510441
+55,CL-USA-0055,Aegis Gateway 753,Cloud Subscriptions,Usage Overage,Cloud Subscriptions - Usage Overage,Mature,29000,10368,2024-11-09,1,1,B,930804,404208
+56,CL-USA-0056,Zenith Console 486,Cloud Subscriptions,Usage Overage,Cloud Subscriptions - Usage Overage,Mature,62400,22074,2025-01-06,1,1,C,98994,38074
+57,CL-USA-0057,Signal Node 494,Cloud Subscriptions,Usage Overage,Cloud Subscriptions - Usage Overage,Mature,41400,13896,2024-06-19,1,1,C,252344,118760
+58,CL-USA-0058,Quanta Hub 291,Cloud Subscriptions,Usage Overage,Cloud Subscriptions - Usage Overage,Growth,37500,12798,2022-07-05,1,1,C,391978,182288
+59,CL-USA-0059,Bridge Console 780,Cloud Subscriptions,Usage Overage,Cloud Subscriptions - Usage Overage,Mature,53600,20203,2022-03-05,1,1,C,0,0
+60,CL-USA-0060,Signal Node 787,Cloud Subscriptions,Usage Overage,Cloud Subscriptions - Usage Overage,Mature,55500,20305,2019-06-09,1,1,C,48276,20640
+61,CL-USA-0061,Vega Console 269,Cloud Subscriptions,Usage Overage,Cloud Subscriptions - Usage Overage,Mature,74500,24917,2021-09-29,1,1,C,0,0
+62,CL-USA-0062,Pulse Controller 880,Cloud Subscriptions,Usage Overage,Cloud Subscriptions - Usage Overage,Mature,25100,8507,2021-01-22,1,1,B,716878,331957
+63,CL-USA-0063,Orion Node 558,Cloud Subscriptions,Usage Overage,Cloud Subscriptions - Usage Overage,Mature,22800,7455,2019-11-06,1,1,A,1697858,819696
+64,CL-USA-0064,Vega Gateway 916,Cloud Subscriptions,Usage Overage,Cloud Subscriptions - Usage Overage,Launch,41000,13825,2020-06-21,1,1,C,179406,84546
+65,CL-USA-0065,Helix Hub 365,Cloud Subscriptions,Usage Overage,Cloud Subscriptions - Usage Overage,Mature,29400,9904,2024-03-21,1,1,B,787438,366694
+66,CL-USA-0066,Zenith Fabric 520,Cloud Subscriptions,Usage Overage,Cloud Subscriptions - Usage Overage,Mature,32700,11372,2023-05-06,1,1,B,727262,321089
+67,CL-USA-0067,Nova Engine 699,Cloud Subscriptions,Usage Overage,Cloud Subscriptions - Usage Overage,Mature,63000,23308,2020-06-20,1,1,C,53706,21543
+68,CL-USA-0068,Forge Fabric 556,Cloud Subscriptions,Usage Overage,Cloud Subscriptions - Usage Overage,Mature,37100,12218,2020-06-27,1,1,C,320964,153651
+69,CL-USA-0069,Helix Gateway 548,Cloud Subscriptions,Usage Overage,Cloud Subscriptions - Usage Overage,Launch,27600,9210,2022-07-02,1,1,B,624423,295457
+70,CL-USA-0070,Cipher Hub 407,Cloud Subscriptions,Usage Overage,Cloud Subscriptions - Usage Overage,Mature,26100,8541,2023-04-14,1,1,B,1084864,523898
+71,CL-USA-0071,Forge Node 546,Cloud Subscriptions,Usage Overage,Cloud Subscriptions - Usage Overage,Mature,68600,26079,2021-02-19,1,1,C,61904,26410
+72,CL-USA-0072,Lattice Console 575,Cloud Subscriptions,Usage Overage,Cloud Subscriptions - Usage Overage,Mature,12200,4236,2025-06-27,1,1,A,17272111,7786296
+73,CL-USA-0073,Atlas Gateway 500,Cloud Subscriptions,Usage Overage,Cloud Subscriptions - Usage Overage,Mature,44700,14956,2020-12-05,1,1,C,111487,49776
+74,CL-USA-0074,Titan Cluster 100,Cloud Subscriptions,Usage Overage,Cloud Subscriptions - Usage Overage,Mature,63600,21601,2024-10-21,1,1,C,0,0
+75,CL-USA-0075,Aegis Controller 231,Cloud Subscriptions,Usage Overage,Cloud Subscriptions - Usage Overage,Mature,43900,16099,2022-09-29,1,1,C,0,0
+76,CL-USA-0076,Forge Appliance 111,Cloud Subscriptions,Usage Overage,Cloud Subscriptions - Usage Overage,Launch,21500,7833,2022-01-02,1,1,B,1568608,655704
+77,CL-USA-0077,Forge Gateway 968,Cloud Subscriptions,Usage Overage,Cloud Subscriptions - Usage Overage,Mature,67800,23177,2022-07-23,1,1,C,0,0
+78,CL-USA-0078,Vega Appliance 586,Cloud Subscriptions,Usage Overage,Cloud Subscriptions - Usage Overage,Mature,77900,29136,2020-08-06,1,1,C,71073,31318
+79,CL-USA-0079,Core Gateway 749,Cloud Subscriptions,Usage Overage,Cloud Subscriptions - Usage Overage,Launch,71100,23829,2019-02-28,1,1,C,60680,27798
+80,EN-PER-0080,Atlas Controller 645,Enterprise Software,Perpetual Licenses,Enterprise Software - Perpetual Licenses,Mature,23100,5527,2020-06-25,1,0,A,2171577,1251968
+81,EN-PER-0081,Titan Suite 813,Enterprise Software,Perpetual Licenses,Enterprise Software - Perpetual Licenses,Growth,102200,25682,2021-01-03,1,0,C,0,0
+82,EN-PER-0082,Nova Engine 225,Enterprise Software,Perpetual Licenses,Enterprise Software - Perpetual Licenses,Mature,47000,11060,2021-05-22,1,0,B,475360,271361
+83,EN-PER-0083,Nimbus Controller 556,Enterprise Software,Perpetual Licenses,Enterprise Software - Perpetual Licenses,Mature,86100,22399,2021-01-11,1,0,C,0,0
+84,EN-PER-0084,Pulse Suite 493,Enterprise Software,Perpetual Licenses,Enterprise Software - Perpetual Licenses,Growth,34800,8593,2020-03-27,1,0,C,450160,251965
+85,EN-PER-0085,Zenith Node 884,Enterprise Software,Perpetual Licenses,Enterprise Software - Perpetual Licenses,Mature,69500,17432,2019-07-08,1,0,C,0,0
+86,EN-PER-0086,Zenith Controller 567,Enterprise Software,Perpetual Licenses,Enterprise Software - Perpetual Licenses,Growth,81500,18628,2020-01-07,1,0,C,0,0
+87,EN-PER-0087,Vector Node 601,Enterprise Software,Perpetual Licenses,Enterprise Software - Perpetual Licenses,Growth,100900,24982,2020-05-21,1,0,C,0,0
+88,EN-PER-0088,Atlas Fabric 328,Enterprise Software,Perpetual Licenses,Enterprise Software - Perpetual Licenses,Growth,80700,18960,2020-07-05,1,0,C,73013,44837
+89,EN-PER-0089,Quanta Suite 556,Enterprise Software,Perpetual Licenses,Enterprise Software - Perpetual Licenses,Mature,23700,5751,2021-06-09,1,0,B,1531998,877709
+90,EN-PER-0090,Vector Hub 652,Enterprise Software,Perpetual Licenses,Enterprise Software - Perpetual Licenses,Mature,103000,27648,2025-05-15,1,0,C,0,0
+91,EN-PER-0091,Pulse Engine 209,Enterprise Software,Perpetual Licenses,Enterprise Software - Perpetual Licenses,Mature,37500,9102,2020-07-11,1,0,C,336144,197616
+92,EN-PER-0092,Vector Engine 412,Enterprise Software,Perpetual Licenses,Enterprise Software - Perpetual Licenses,Launch,96500,20211,2025-07-14,1,0,C,0,0
+93,EN-PER-0093,Helix Gateway 700,Enterprise Software,Perpetual Licenses,Enterprise Software - Perpetual Licenses,Mature,119000,31246,2024-01-22,1,0,C,0,0
+94,EN-PER-0094,Nova Fabric 164,Enterprise Software,Perpetual Licenses,Enterprise Software - Perpetual Licenses,Launch,37200,8765,2020-02-23,1,0,C,163611,96717
+95,EN-PER-0095,Lattice Suite 696,Enterprise Software,Perpetual Licenses,Enterprise Software - Perpetual Licenses,Mature,115300,30207,2024-11-06,1,0,C,0,0
+96,EN-PER-0096,Quanta Fabric 335,Enterprise Software,Perpetual Licenses,Enterprise Software - Perpetual Licenses,Mature,22800,5565,2025-04-04,1,0,A,2846114,1633861
+97,EN-PER-0097,Forge Engine 832,Enterprise Software,Perpetual Licenses,Enterprise Software - Perpetual Licenses,Launch,30600,7504,2021-10-23,1,0,B,1260999,716376
+98,EN-PER-0098,Cipher Cluster 855,Enterprise Software,Perpetual Licenses,Enterprise Software - Perpetual Licenses,Launch,65500,17853,2024-01-20,1,0,C,0,0
+99,EN-PER-0099,Nimbus Appliance 836,Enterprise Software,Perpetual Licenses,Enterprise Software - Perpetual Licenses,Growth,28600,6574,2021-09-11,1,0,B,1119701,663567
+100,EN-PER-0100,Pulse Hub 110,Enterprise Software,Perpetual Licenses,Enterprise Software - Perpetual Licenses,Growth,14100,3575,2024-01-15,1,0,A,20517295,11366541
+101,EN-PER-0101,Vector Gateway 479,Enterprise Software,Perpetual Licenses,Enterprise Software - Perpetual Licenses,Mature,89500,21694,2020-02-06,1,0,C,0,0
+102,EN-PER-0102,Titan Cluster 333,Enterprise Software,Perpetual Licenses,Enterprise Software - Perpetual Licenses,Growth,28100,6747,2021-02-24,1,0,B,1231760,715271
+103,EN-PER-0103,Aegis Gateway 945,Enterprise Software,Perpetual Licenses,Enterprise Software - Perpetual Licenses,Mature,107700,27052,2024-02-17,1,0,C,0,0
+104,EN-PER-0104,Bridge Node 922,Enterprise Software,Perpetual Licenses,Enterprise Software - Perpetual Licenses,Mature,63600,15185,2025-03-12,1,0,C,0,0
+105,EN-PER-0105,Signal Gateway 399,Enterprise Software,Perpetual Licenses,Enterprise Software - Perpetual Licenses,Mature,88600,22073,2025-03-07,1,0,C,0,0
+106,EN-DEV-0106,Nimbus Console 752,Enterprise Software,Development Tools,Enterprise Software - Development Tools,Growth,24100,6290,2019-03-05,1,0,B,765253,415884
+107,EN-DEV-0107,Aegis Controller 543,Enterprise Software,Development Tools,Enterprise Software - Development Tools,Mature,25000,6455,2020-07-15,1,0,B,1083576,584982
+108,EN-DEV-0108,Pulse Cluster 981,Enterprise Software,Development Tools,Enterprise Software - Development Tools,Mature,57400,13172,2024-07-26,1,0,C,95657,55318
+109,EN-DEV-0109,Bridge Engine 544,Enterprise Software,Development Tools,Enterprise Software - Development Tools,Mature,105200,22841,2019-01-11,1,0,C,0,0
+110,EN-DEV-0110,Signal Cluster 878,Enterprise Software,Development Tools,Enterprise Software - Development Tools,Mature,45400,11538,2021-09-07,1,0,C,248881,143991
+111,EN-DEV-0111,Prism Suite 216,Enterprise Software,Development Tools,Enterprise Software - Development Tools,Growth,115200,30155,2022-10-21,1,0,C,0,0
+112,EN-DEV-0112,Signal Fabric 246,Enterprise Software,Development Tools,Enterprise Software - Development Tools,Launch,58200,13022,2023-12-12,1,0,C,152844,91858
+113,EN-DEV-0113,Vector Fabric 914,Enterprise Software,Development Tools,Enterprise Software - Development Tools,Mature,106200,26527,2021-07-04,1,0,C,0,0
+114,EN-DEV-0114,Nova Controller 963,Enterprise Software,Development Tools,Enterprise Software - Development Tools,Growth,112100,27420,2023-01-04,1,0,C,0,0
+115,EN-DEV-0115,Pulse Appliance 650,Enterprise Software,Development Tools,Enterprise Software - Development Tools,Launch,49700,12696,2021-07-04,1,0,C,86928,47493
+116,EN-DEV-0116,Vector Appliance 556,Enterprise Software,Development Tools,Enterprise Software - Development Tools,Mature,98800,21974,2025-05-16,1,0,C,0,0
+117,EN-DEV-0117,Lattice Cluster 108,Enterprise Software,Development Tools,Enterprise Software - Development Tools,Mature,95200,23616,2022-09-18,1,0,C,0,0
+118,EN-DEV-0118,Signal Console 641,Enterprise Software,Development Tools,Enterprise Software - Development Tools,Mature,44500,9851,2024-03-07,1,0,C,241418,151604
+119,EN-DEV-0119,Orion Console 858,Enterprise Software,Development Tools,Enterprise Software - Development Tools,Mature,93900,25468,2019-06-09,1,0,C,0,0
+120,EN-DEV-0120,Signal Appliance 471,Enterprise Software,Development Tools,Enterprise Software - Development Tools,Mature,63300,14750,2022-12-03,1,0,C,53337,31417
+121,EN-DEV-0121,Prism Console 251,Enterprise Software,Development Tools,Enterprise Software - Development Tools,Mature,32200,8376,2024-05-12,1,0,B,623912,338779
+122,EN-DEV-0122,Helix Suite 168,Enterprise Software,Development Tools,Enterprise Software - Development Tools,Growth,22700,5263,2019-03-02,1,0,A,35052801,20732034
+123,EN-DEV-0123,Helix Hub 381,Enterprise Software,Development Tools,Enterprise Software - Development Tools,Growth,108200,28645,2020-04-12,1,0,C,0,0
+124,EN-DEV-0124,Prism Engine 366,Enterprise Software,Development Tools,Enterprise Software - Development Tools,Mature,78400,20721,2023-01-07,1,0,C,68637,36700
+125,EN-DEV-0125,Matrix Gateway 699,Enterprise Software,Development Tools,Enterprise Software - Development Tools,Growth,64700,16207,2019-03-24,1,0,C,0,0
+126,EN-DEV-0126,Signal Cluster 948,Enterprise Software,Development Tools,Enterprise Software - Development Tools,Growth,36900,7930,2022-09-22,1,0,B,499114,318082
+127,EN-DEV-0127,Quanta Hub 817,Enterprise Software,Development Tools,Enterprise Software - Development Tools,Launch,38600,9197,2023-03-31,1,0,C,433745,247595
+128,EN-DEV-0128,Matrix Hub 626,Enterprise Software,Development Tools,Enterprise Software - Development Tools,Mature,15400,3635,2024-02-18,1,0,A,23090507,13521805
+129,EN-DEV-0129,Quanta Suite 571,Enterprise Software,Development Tools,Enterprise Software - Development Tools,Growth,55400,13388,2019-08-02,1,0,C,44342,23226
+130,EN-DEV-0130,Atlas Fabric 138,Enterprise Software,Development Tools,Enterprise Software - Development Tools,Mature,87000,22128,2024-01-12,1,0,C,0,0
+131,EN-DEV-0131,Quanta Controller 846,Enterprise Software,Development Tools,Enterprise Software - Development Tools,Mature,98000,23336,2019-08-21,1,0,C,0,0
+132,EN-DEV-0132,Lattice Suite 208,Enterprise Software,Development Tools,Enterprise Software - Development Tools,Growth,98600,22397,2021-07-17,1,0,C,0,0
+133,EN-DEV-0133,Aegis Suite 420,Enterprise Software,Development Tools,Enterprise Software - Development Tools,Growth,36500,8512,2021-09-06,1,0,C,407825,239109
+134,EN-SEC-0134,Zenith Hub 383,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Mature,106900,29118,2024-08-11,1,0,C,0,0
+135,EN-SEC-0135,Nimbus Hub 215,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Mature,87100,23322,2020-02-13,1,0,C,0,0
+136,EN-SEC-0136,Titan Console 742,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Launch,26100,6564,2019-01-15,1,0,B,1053233,588805
+137,EN-SEC-0137,Nimbus Engine 857,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Mature,78600,17730,2020-03-03,1,0,C,0,0
+138,EN-SEC-0138,Nova Console 475,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Mature,85100,18741,2024-03-23,1,0,C,0,0
+139,EN-SEC-0139,Matrix Console 709,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Growth,102100,22767,2021-08-10,1,0,C,0,0
+140,EN-SEC-0140,Zenith Console 511,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Mature,36000,8185,2020-11-26,1,0,C,402607,238602
+141,EN-SEC-0141,Vega Gateway 602,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Mature,116100,31025,2023-05-05,1,0,C,0,0
+142,EN-SEC-0142,Helix Appliance 789,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Mature,22800,5827,2020-04-11,1,0,A,2009576,1103336
+143,EN-SEC-0143,Prism Fabric 227,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Growth,31000,7623,2022-06-04,1,0,B,897475,511493
+144,EN-SEC-0144,Zenith Suite 396,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Growth,14700,3134,2021-09-08,1,0,A,21111198,13214136
+145,EN-SEC-0145,Bridge Hub 815,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Mature,59200,13398,2021-02-13,1,0,C,260962,157669
+146,EN-SEC-0146,Quanta Appliance 776,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Mature,87500,20633,2023-02-02,1,0,C,0,0
+147,EN-SEC-0147,Nova Gateway 514,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Mature,18900,4872,2021-11-25,1,0,A,29225058,15995125
+148,EN-SEC-0148,Forge Appliance 715,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Launch,45300,12389,2022-06-10,1,0,C,154993,78572
+149,EN-SEC-0149,Cipher Cluster 959,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Mature,36400,9226,2021-11-27,1,0,C,257058,143609
+150,EN-SEC-0150,Vector Fabric 422,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Growth,36600,7796,2024-01-15,1,0,C,371142,226551
+151,EN-SEC-0151,Nova Engine 489,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Mature,102100,22486,2023-10-04,1,0,C,0,0
+152,EN-SEC-0152,Nova Controller 924,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Mature,104400,27102,2020-06-14,1,0,C,0,0
+153,EN-SEC-0153,Bridge Hub 459,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Mature,27200,6264,2021-10-07,1,0,B,1139090,676651
+154,EN-SEC-0154,Nimbus Hub 461,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Mature,55300,12863,2023-08-14,1,0,C,146546,87328
+155,EN-SEC-0155,Atlas Hub 273,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Launch,96700,26482,2025-05-16,1,0,C,0,0
+156,EN-SEC-0156,Core Gateway 872,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Mature,75600,18412,2024-11-13,1,0,C,0,0
+157,EN-SEC-0157,Core Suite 242,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Mature,90300,22800,2021-01-19,1,0,C,0,0
+158,EN-SEC-0158,Pulse Engine 226,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Launch,100500,22916,2024-08-10,1,0,C,0,0
+159,EN-SEC-0159,Bridge Console 289,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Launch,47500,13022,2020-12-15,1,0,C,79984,38930
+160,EN-SEC-0160,Zenith Node 964,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Launch,72100,15985,2021-12-12,1,0,C,0,0
+161,EN-SEC-0161,Vector Gateway 497,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Launch,54200,12240,2022-12-02,1,0,C,96978,59484
+162,EN-SEC-0162,Prism Cluster 405,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Mature,79000,18289,2019-04-19,1,0,C,0,0
+163,EN-SEC-0163,Atlas Gateway 618,Enterprise Software,Security Suite,Enterprise Software - Security Suite,Launch,104300,24380,2023-12-12,1,0,C,0,0
+164,SU-PRE-0164,Orion Controller 752,Support & Maintenance,Premium Support,Support & Maintenance - Premium Support,Mature,26900,8409,2025-05-27,1,0,C,301217,143941
+165,SU-PRE-0165,Forge Appliance 595,Support & Maintenance,Premium Support,Support & Maintenance - Premium Support,Growth,5100,1360,2022-04-16,1,0,A,3128719,1747627
+166,SU-PRE-0166,Vector Suite 634,Support & Maintenance,Premium Support,Support & Maintenance - Premium Support,Launch,24200,6825,2023-07-05,1,0,B,746650,394499
+167,SU-PRE-0167,Vector Gateway 150,Support & Maintenance,Premium Support,Support & Maintenance - Premium Support,Growth,8400,2528,2020-08-04,1,0,B,1424616,713277
+168,SU-PRE-0168,Vega Appliance 671,Support & Maintenance,Premium Support,Support & Maintenance - Premium Support,Launch,32100,9268,2025-02-12,1,0,B,544809,284756
+169,SU-PRE-0169,Atlas Suite 731,Support & Maintenance,Premium Support,Support & Maintenance - Premium Support,Mature,5200,1498,2023-08-11,1,0,A,3274089,1707552
+170,SU-PRE-0170,Titan Engine 478,Support & Maintenance,Premium Support,Support & Maintenance - Premium Support,Mature,16900,4932,2022-01-30,1,0,B,1363427,704789
+171,SU-PRE-0171,Zenith Fabric 305,Support & Maintenance,Premium Support,Support & Maintenance - Premium Support,Growth,44300,13134,2019-04-21,1,0,C,210226,109478
+172,SU-PRE-0172,Prism Hub 668,Support & Maintenance,Premium Support,Support & Maintenance - Premium Support,Growth,21900,5976,2019-06-14,1,0,B,1146537,623958
+173,SU-PRE-0173,Atlas Gateway 801,Support & Maintenance,Premium Support,Support & Maintenance - Premium Support,Mature,41000,11281,2020-08-14,1,0,C,115432,63503
+174,SU-PRE-0174,Quanta Gateway 617,Support & Maintenance,Premium Support,Support & Maintenance - Premium Support,Mature,17900,5306,2019-09-05,1,0,B,921696,465383
+175,SU-PRE-0175,Bridge Node 514,Support & Maintenance,Premium Support,Support & Maintenance - Premium Support,Mature,6800,2106,2019-07-15,1,0,B,1342619,654667
+176,SU-PRE-0176,Titan Controller 929,Support & Maintenance,Premium Support,Support & Maintenance - Premium Support,Launch,28400,9189,2019-01-24,1,0,B,607486,273981
+177,SU-PRE-0177,Prism Hub 749,Support & Maintenance,Premium Support,Support & Maintenance - Premium Support,Mature,12400,3493,2019-01-18,1,0,A,2462862,1305227
+178,SU-PRE-0178,Aegis Suite 937,Support & Maintenance,Premium Support,Support & Maintenance - Premium Support,Launch,17100,4982,2022-03-07,1,0,B,1443719,743022
+179,SU-PRE-0179,Matrix Gateway 534,Support & Maintenance,Premium Support,Support & Maintenance - Premium Support,Mature,6800,2067,2019-03-10,1,0,B,1259585,623536
+180,SU-PRE-0180,Pulse Fabric 868,Support & Maintenance,Premium Support,Support & Maintenance - Premium Support,Growth,8700,2827,2022-01-27,1,0,B,1435153,657947
+181,SU-PRE-0181,Vector Cluster 643,Support & Maintenance,Premium Support,Support & Maintenance - Premium Support,Launch,21000,5951,2022-02-14,1,0,B,1118260,584967
+182,SU-PRE-0182,Zenith Console 722,Support & Maintenance,Premium Support,Support & Maintenance - Premium Support,Growth,4900,1480,2020-02-04,1,0,A,2883294,1444300
+183,SU-PRE-0183,Nova Console 482,Support & Maintenance,Premium Support,Support & Maintenance - Premium Support,Mature,16300,4684,2020-07-27,1,0,B,1590218,830120
+184,SU-PRE-0184,Cipher Controller 361,Support & Maintenance,Premium Support,Support & Maintenance - Premium Support,Mature,19900,5578,2024-12-22,1,0,B,1453004,774504
+185,SU-PRE-0185,Cipher Engine 298,Support & Maintenance,Premium Support,Support & Maintenance - Premium Support,Mature,8800,2547,2022-05-15,1,0,B,1312771,681644
+186,SU-PRE-0186,Nimbus Suite 862,Support & Maintenance,Premium Support,Support & Maintenance - Premium Support,Mature,26400,7494,2024-04-14,1,0,C,323646,173477
+187,SU-PRE-0187,Prism Suite 550,Support & Maintenance,Premium Support,Support & Maintenance - Premium Support,Mature,9000,2463,2022-06-21,1,0,A,1868277,1019577
+188,SU-PRE-0188,Titan Suite 333,Support & Maintenance,Premium Support,Support & Maintenance - Premium Support,Mature,15900,4999,2024-04-17,1,0,A,1707734,808307
+189,SU-PRE-0189,Aegis Fabric 416,Support & Maintenance,Premium Support,Support & Maintenance - Premium Support,Mature,13900,4055,2020-04-27,1,0,A,1836210,943695
+190,SU-STA-0190,Titan Console 741,Support & Maintenance,Standard Support,Support & Maintenance - Standard Support,Mature,25900,7911,2020-02-27,1,0,C,293887,146910
+191,SU-STA-0191,Core Console 199,Support & Maintenance,Standard Support,Support & Maintenance - Standard Support,Growth,38100,11128,2024-12-31,1,0,C,107460,56237
+192,SU-STA-0192,Aegis Console 109,Support & Maintenance,Standard Support,Support & Maintenance - Standard Support,Growth,27000,8775,2022-08-17,1,0,C,406861,188151
+193,SU-STA-0193,Vector Engine 310,Support & Maintenance,Standard Support,Support & Maintenance - Standard Support,Growth,42600,11830,2020-05-03,1,0,B,479529,258430
+194,SU-STA-0194,Core Hub 395,Support & Maintenance,Standard Support,Support & Maintenance - Standard Support,Growth,27300,8270,2020-01-23,1,0,B,508802,249977
+195,SU-STA-0195,Vega Gateway 126,Support & Maintenance,Standard Support,Support & Maintenance - Standard Support,Growth,41600,12266,2024-01-28,1,0,C,115752,58102
+196,SU-STA-0196,Nimbus Node 727,Support & Maintenance,Standard Support,Support & Maintenance - Standard Support,Mature,27200,8098,2021-03-25,1,0,C,408292,207556
+197,SU-STA-0197,Titan Fabric 650,Support & Maintenance,Standard Support,Support & Maintenance - Standard Support,Mature,34100,9729,2023-12-28,1,0,C,443847,231267
+198,SU-STA-0198,Vector Fabric 105,Support & Maintenance,Standard Support,Support & Maintenance - Standard Support,Mature,26500,8162,2019-04-20,1,0,C,149597,73053
+199,SU-STA-0199,Signal Node 947,Support & Maintenance,Standard Support,Support & Maintenance - Standard Support,Launch,17300,4747,2021-06-22,1,0,B,1053219,569689
+200,SU-STA-0200,Orion Suite 554,Support & Maintenance,Standard Support,Support & Maintenance - Standard Support,Mature,9600,3084,2021-01-26,1,0,B,1628366,757027
+201,SU-STA-0201,Orion Node 632,Support & Maintenance,Standard Support,Support & Maintenance - Standard Support,Mature,28400,8808,2019-10-27,1,0,B,585797,283289
+202,SU-STA-0202,Prism Suite 142,Support & Maintenance,Standard Support,Support & Maintenance - Standard Support,Mature,38900,12383,2024-09-28,1,0,C,34982,15139
+203,SU-STA-0203,Bridge Suite 938,Support & Maintenance,Standard Support,Support & Maintenance - Standard Support,Growth,32900,8931,2025-04-27,1,0,C,428450,232690
+204,SU-STA-0204,Bridge Console 747,Support & Maintenance,Standard Support,Support & Maintenance - Standard Support,Mature,42400,13129,2019-09-05,1,0,C,120271,60078
+205,SU-STA-0205,Aegis Cluster 475,Support & Maintenance,Standard Support,Support & Maintenance - Standard Support,Launch,5400,1541,2021-06-20,1,0,A,3817365,2012963
+206,SU-STA-0206,Cipher Suite 377,Support & Maintenance,Standard Support,Support & Maintenance - Standard Support,Launch,20000,6225,2025-03-19,1,0,B,1456867,699037
+207,SU-STA-0207,Prism Appliance 638,Support & Maintenance,Standard Support,Support & Maintenance - Standard Support,Mature,26900,8123,2023-08-09,1,0,C,201979,101064
+208,SU-STA-0208,Nova Controller 532,Support & Maintenance,Standard Support,Support & Maintenance - Standard Support,Mature,7200,2078,2021-10-29,1,0,B,1207077,624715
+209,SU-STA-0209,Vector Engine 261,Support & Maintenance,Standard Support,Support & Maintenance - Standard Support,Growth,26800,7886,2025-06-03,1,0,C,98322,47929
+210,SU-STA-0210,Vega Fabric 895,Support & Maintenance,Standard Support,Support & Maintenance - Standard Support,Mature,32600,10363,2021-10-18,1,0,B,671792,318619
+211,SU-STA-0211,Atlas Gateway 388,Support & Maintenance,Standard Support,Support & Maintenance - Standard Support,Growth,37500,11229,2022-09-06,1,0,C,141507,71602
+212,SU-STA-0212,Signal Suite 962,Support & Maintenance,Standard Support,Support & Maintenance - Standard Support,Launch,11000,3445,2021-02-10,1,0,A,1820610,867141
+213,SU-STA-0213,Atlas Fabric 243,Support & Maintenance,Standard Support,Support & Maintenance - Standard Support,Mature,25800,7017,2020-02-29,1,0,B,604132,331545
+214,SU-STA-0214,Zenith Appliance 590,Support & Maintenance,Standard Support,Support & Maintenance - Standard Support,Mature,41900,12795,2024-12-06,1,0,C,116603,57344
+215,SU-STA-0215,Forge Controller 925,Support & Maintenance,Standard Support,Support & Maintenance - Standard Support,Growth,35300,11453,2020-08-28,1,0,C,165711,75426
+216,SU-EXT-0216,Lattice Controller 774,Support & Maintenance,Extended Warranty,Support & Maintenance - Extended Warranty,Mature,36400,10248,2023-09-28,1,0,C,136569,72520
+217,SU-EXT-0217,Orion Node 216,Support & Maintenance,Extended Warranty,Support & Maintenance - Extended Warranty,Mature,18300,5146,2023-01-24,1,0,B,1181129,629044
+218,SU-EXT-0218,Nimbus Node 579,Support & Maintenance,Extended Warranty,Support & Maintenance - Extended Warranty,Mature,35400,10771,2022-03-25,1,0,C,199603,99066
+219,SU-EXT-0219,Zenith Node 128,Support & Maintenance,Extended Warranty,Support & Maintenance - Extended Warranty,Mature,23800,7128,2024-10-08,1,0,B,1403020,701554
+220,SU-EXT-0220,Helix Appliance 853,Support & Maintenance,Extended Warranty,Support & Maintenance - Extended Warranty,Mature,41600,12560,2021-03-14,1,0,C,77257,37867
+221,SU-EXT-0221,Bridge Controller 942,Support & Maintenance,Extended Warranty,Support & Maintenance - Extended Warranty,Mature,42000,12136,2025-02-17,1,0,C,79770,43110
+222,SU-EXT-0222,Quanta Cluster 828,Support & Maintenance,Extended Warranty,Support & Maintenance - Extended Warranty,Launch,19100,5616,2023-02-24,1,0,B,1255277,644643
+223,SU-EXT-0223,Vega Suite 169,Support & Maintenance,Extended Warranty,Support & Maintenance - Extended Warranty,Launch,45300,14236,2021-11-17,1,0,C,211376,100757
+224,SU-EXT-0224,Helix Hub 762,Support & Maintenance,Extended Warranty,Support & Maintenance - Extended Warranty,Mature,37500,11391,2019-05-30,1,0,C,70900,35710
+225,SU-EXT-0225,Helix Cluster 473,Support & Maintenance,Extended Warranty,Support & Maintenance - Extended Warranty,Mature,24900,6888,2024-09-18,1,0,B,561604,306161
+226,SU-EXT-0226,Helix Engine 827,Support & Maintenance,Extended Warranty,Support & Maintenance - Extended Warranty,Mature,11200,3391,2023-04-20,1,0,A,2257464,1121473
+227,SU-EXT-0227,Vector Fabric 717,Support & Maintenance,Extended Warranty,Support & Maintenance - Extended Warranty,Mature,4800,1310,2021-08-27,1,0,A,2605099,1428353
+228,SU-EXT-0228,Vector Engine 396,Support & Maintenance,Extended Warranty,Support & Maintenance - Extended Warranty,Growth,36500,11789,2022-04-11,1,0,C,68391,30609
+229,SU-EXT-0229,Prism Hub 490,Support & Maintenance,Extended Warranty,Support & Maintenance - Extended Warranty,Mature,26100,8517,2021-03-24,1,0,C,421064,196314
+230,SU-EXT-0230,Titan Console 461,Support & Maintenance,Extended Warranty,Support & Maintenance - Extended Warranty,Mature,13300,3605,2021-07-10,1,0,A,2392397,1310186
+231,SU-EXT-0231,Zenith Fabric 142,Support & Maintenance,Extended Warranty,Support & Maintenance - Extended Warranty,Mature,37800,11815,2024-12-17,1,0,C,71162,34920
+232,SU-EXT-0232,Titan Hub 175,Support & Maintenance,Extended Warranty,Support & Maintenance - Extended Warranty,Mature,42900,13341,2023-12-19,1,0,B,479237,230711
+233,SU-EXT-0233,Pulse Hub 172,Support & Maintenance,Extended Warranty,Support & Maintenance - Extended Warranty,Launch,33500,9120,2022-06-10,1,0,B,691576,384438
+234,SU-EXT-0234,Nova Gateway 976,Support & Maintenance,Extended Warranty,Support & Maintenance - Extended Warranty,Mature,10500,2829,2023-10-14,1,0,B,1626418,902175
+235,SU-EXT-0235,Lattice Hub 532,Support & Maintenance,Extended Warranty,Support & Maintenance - Extended Warranty,Mature,43900,13707,2019-05-27,1,0,C,410266,199180
+236,SU-EXT-0236,Nimbus Appliance 430,Support & Maintenance,Extended Warranty,Support & Maintenance - Extended Warranty,Mature,13400,3604,2020-07-18,1,0,A,1723999,955941
+237,SU-EXT-0237,Cipher Hub 439,Support & Maintenance,Extended Warranty,Support & Maintenance - Extended Warranty,Growth,35000,10247,2021-05-27,1,0,C,162336,79897
+238,SU-EXT-0238,Titan Hub 388,Support & Maintenance,Extended Warranty,Support & Maintenance - Extended Warranty,Mature,21900,6409,2023-11-19,1,0,B,1065732,545904
+239,SU-EXT-0239,Helix Gateway 380,Support & Maintenance,Extended Warranty,Support & Maintenance - Extended Warranty,Mature,8900,2720,2021-12-04,1,0,B,1322556,652915
+240,SU-EXT-0240,Vega Console 546,Support & Maintenance,Extended Warranty,Support & Maintenance - Extended Warranty,Growth,6100,1665,2022-02-21,1,0,B,1149297,626683
+241,SU-EXT-0241,Forge Controller 166,Support & Maintenance,Extended Warranty,Support & Maintenance - Extended Warranty,Mature,40400,11675,2020-01-06,1,0,C,151746,80126
+242,SU-EXT-0242,Lattice Appliance 577,Support & Maintenance,Extended Warranty,Support & Maintenance - Extended Warranty,Mature,24100,7180,2020-08-03,1,0,B,899963,449897
+243,SU-EXT-0243,Lattice Controller 562,Support & Maintenance,Extended Warranty,Support & Maintenance - Extended Warranty,Launch,16900,4811,2021-04-13,1,0,B,1183115,616920
+244,SU-EXT-0244,Quanta Cluster 479,Support & Maintenance,Extended Warranty,Support & Maintenance - Extended Warranty,Mature,39600,11281,2020-11-26,1,0,C,74470,38817
+245,MA-IMP-0245,Nimbus Fabric 959,Managed Services,Implementation,Managed Services - Implementation,Mature,124100,81786,2022-01-19,1,0,C,0,0
+246,MA-IMP-0246,Bridge Hub 224,Managed Services,Implementation,Managed Services - Implementation,Mature,139200,91397,2023-06-08,1,0,C,0,0
+247,MA-IMP-0247,Core Engine 292,Managed Services,Implementation,Managed Services - Implementation,Mature,18700,12019,2023-03-07,1,0,A,22850044,2674879
+248,MA-IMP-0248,Nimbus Fabric 885,Managed Services,Implementation,Managed Services - Implementation,Mature,83900,53681,2022-02-22,1,0,C,0,0
+249,MA-IMP-0249,Nova Suite 566,Managed Services,Implementation,Managed Services - Implementation,Mature,50400,32483,2021-06-22,1,0,C,140547,15328
+250,MA-IMP-0250,Pulse Console 637,Managed Services,Implementation,Managed Services - Implementation,Mature,43800,28438,2021-11-30,1,0,C,369508,40497
+251,MA-IMP-0251,Vega Engine 615,Managed Services,Implementation,Managed Services - Implementation,Mature,99400,65948,2021-06-12,1,0,C,0,0
+252,MA-IMP-0252,Nimbus Console 627,Managed Services,Implementation,Managed Services - Implementation,Mature,40600,25972,2024-03-21,1,0,C,188812,21372
+253,MA-IMP-0253,Core Fabric 523,Managed Services,Implementation,Managed Services - Implementation,Mature,41800,27764,2022-04-06,1,0,C,117415,9170
+254,MA-IMP-0254,Nimbus Engine 533,Managed Services,Implementation,Managed Services - Implementation,Mature,21900,14367,2023-01-04,1,0,A,26976469,2638354
+255,MA-IMP-0255,Zenith Hub 126,Managed Services,Implementation,Managed Services - Implementation,Mature,67200,44032,2023-08-05,1,0,C,64073,7393
+256,MA-IMP-0256,Signal Appliance 216,Managed Services,Implementation,Managed Services - Implementation,Mature,86000,55161,2022-12-16,1,0,C,0,0
+257,MA-IMP-0257,Orion Engine 678,Managed Services,Implementation,Managed Services - Implementation,Growth,104700,67525,2022-01-06,1,0,C,0,0
+258,MA-IMP-0258,Vega Engine 910,Managed Services,Implementation,Managed Services - Implementation,Mature,39500,25389,2019-03-31,1,0,C,257896,28409
+259,MA-IMP-0259,Forge Hub 557,Managed Services,Implementation,Managed Services - Implementation,Mature,138400,91935,2020-10-08,1,0,C,0,0
+260,MA-IMP-0260,Quanta Hub 153,Managed Services,Implementation,Managed Services - Implementation,Mature,113300,75019,2023-12-07,1,0,C,0,0
+261,MA-IMP-0261,Vector Controller 293,Managed Services,Implementation,Managed Services - Implementation,Mature,69400,45314,2020-05-14,1,0,C,0,0
+262,MA-IMP-0262,Vega Engine 310,Managed Services,Implementation,Managed Services - Implementation,Growth,59000,38420,2020-07-08,1,0,C,56516,7061
+263,MA-IMP-0263,Forge Engine 873,Managed Services,Implementation,Managed Services - Implementation,Mature,95000,61579,2025-03-27,1,0,C,0,0
+264,MA-IMP-0264,Helix Console 264,Managed Services,Implementation,Managed Services - Implementation,Growth,72400,47138,2024-03-02,1,0,C,0,0
+265,MA-IMP-0265,Pulse Node 556,Managed Services,Implementation,Managed Services - Implementation,Mature,120900,78718,2023-11-08,1,0,C,0,0
+266,MA-IMP-0266,Aegis Cluster 657,Managed Services,Implementation,Managed Services - Implementation,Mature,52300,33570,2023-06-11,1,0,C,97024,10090
+267,MA-IMP-0267,Vega Appliance 117,Managed Services,Implementation,Managed Services - Implementation,Mature,69900,45324,2024-04-20,1,0,C,0,0
+268,MA-IMP-0268,Quanta Gateway 237,Managed Services,Implementation,Managed Services - Implementation,Launch,136400,89446,2021-01-02,1,0,C,0,0
+269,MA-MAN-0269,Quanta Node 621,Managed Services,Managed Hosting,Managed Services - Managed Hosting,Growth,50200,33227,2024-06-15,1,0,C,188548,18452
+270,MA-MAN-0270,Matrix Controller 749,Managed Services,Managed Hosting,Managed Services - Managed Hosting,Growth,112000,73840,2021-10-21,1,0,C,0,0
+271,MA-MAN-0271,Prism Cluster 779,Managed Services,Managed Hosting,Managed Services - Managed Hosting,Launch,20500,13430,2021-02-01,1,0,A,25999005,2571395
+272,MA-MAN-0272,Pulse Hub 970,Managed Services,Managed Hosting,Managed Services - Managed Hosting,Growth,104000,67976,2025-06-06,1,0,C,0,0
+273,MA-MAN-0273,Titan Controller 635,Managed Services,Managed Hosting,Managed Services - Managed Hosting,Mature,83700,54484,2023-07-24,1,0,C,0,0
+274,MA-MAN-0274,Titan Hub 227,Managed Services,Managed Hosting,Managed Services - Managed Hosting,Growth,123800,81129,2023-07-17,1,0,C,0,0
+275,MA-MAN-0275,Pulse Node 697,Managed Services,Managed Hosting,Managed Services - Managed Hosting,Mature,60500,40085,2023-02-24,1,0,C,56863,4564
+276,MA-MAN-0276,Forge Fabric 178,Managed Services,Managed Hosting,Managed Services - Managed Hosting,Growth,42800,27876,2023-10-21,1,0,C,162153,17587
+277,MA-MAN-0277,Core Suite 720,Managed Services,Managed Hosting,Managed Services - Managed Hosting,Growth,136800,88421,2021-12-26,1,0,C,0,0
+278,MA-MAN-0278,Cipher Hub 908,Managed Services,Managed Hosting,Managed Services - Managed Hosting,Launch,45700,30177,2019-10-26,1,0,C,386566,34569
+279,MA-MAN-0279,Forge Fabric 814,Managed Services,Managed Hosting,Managed Services - Managed Hosting,Mature,37800,24314,2024-12-15,1,0,C,279983,29422
+280,MA-MAN-0280,Signal Engine 900,Managed Services,Managed Hosting,Managed Services - Managed Hosting,Mature,122200,77894,2019-07-26,1,0,C,0,0
+281,MA-MAN-0281,Vector Suite 432,Managed Services,Managed Hosting,Managed Services - Managed Hosting,Growth,82700,53050,2025-03-14,1,0,C,0,0
+282,MA-MAN-0282,Orion Gateway 846,Managed Services,Managed Hosting,Managed Services - Managed Hosting,Growth,75000,48886,2025-04-05,1,0,C,0,0
+283,MA-MAN-0283,Vega Hub 762,Managed Services,Managed Hosting,Managed Services - Managed Hosting,Mature,98700,63724,2019-01-22,1,0,C,0,0
+284,MA-MAN-0284,Core Hub 863,Managed Services,Managed Hosting,Managed Services - Managed Hosting,Mature,69500,44286,2024-09-11,1,0,C,0,0
+285,MA-MAN-0285,Cipher Console 632,Managed Services,Managed Hosting,Managed Services - Managed Hosting,Mature,105800,68236,2023-01-19,1,0,C,0,0
+286,MA-MAN-0286,Helix Suite 789,Managed Services,Managed Hosting,Managed Services - Managed Hosting,Mature,83000,55162,2021-12-03,1,0,C,0,0
+287,MA-MAN-0287,Cipher Gateway 411,Managed Services,Managed Hosting,Managed Services - Managed Hosting,Mature,37300,24695,2019-08-06,1,0,B,662697,55147
+288,MA-MAN-0288,Pulse Fabric 808,Managed Services,Managed Hosting,Managed Services - Managed Hosting,Mature,33500,22026,2022-02-03,1,0,B,1097041,103345
+289,MA-MAN-0289,Signal Console 965,Managed Services,Managed Hosting,Managed Services - Managed Hosting,Mature,129800,85477,2021-06-20,1,0,C,0,0
+290,MA-MAN-0290,Orion Cluster 398,Managed Services,Managed Hosting,Managed Services - Managed Hosting,Mature,112400,74264,2021-05-18,1,0,C,0,0
+291,MA-MAN-0291,Vega Cluster 189,Managed Services,Managed Hosting,Managed Services - Managed Hosting,Mature,122500,78150,2020-07-14,1,0,C,0,0
+292,MA-MAN-0292,Orion Engine 660,Managed Services,Managed Hosting,Managed Services - Managed Hosting,Growth,69600,45052,2023-01-12,1,0,C,0,0
+293,MA-MAN-0293,Prism Engine 368,Managed Services,Managed Hosting,Managed Services - Managed Hosting,Mature,25000,16567,2021-12-10,1,0,B,1383861,124063
+294,MA-TRA-0294,Prism Controller 818,Managed Services,Training,Managed Services - Training,Growth,67700,44162,2023-04-07,1,0,C,0,0
+295,MA-TRA-0295,Core Controller 893,Managed Services,Training,Managed Services - Training,Growth,126800,84211,2020-06-10,1,0,C,0,0
+296,MA-TRA-0296,Core Console 475,Managed Services,Training,Managed Services - Training,Mature,26800,17557,2021-09-09,1,0,B,1352703,129069
+297,MA-TRA-0297,Prism Controller 287,Managed Services,Training,Managed Services - Training,Mature,110100,72901,2025-01-29,1,0,C,0,0
+298,MA-TRA-0298,Vega Fabric 106,Managed Services,Training,Managed Services - Training,Growth,71800,46176,2019-12-19,1,0,C,0,0
+299,MA-TRA-0299,Helix Appliance 403,Managed Services,Training,Managed Services - Training,Growth,24900,16077,2019-04-16,1,0,A,1801666,204472
+300,MA-TRA-0300,Pulse Cluster 253,Managed Services,Training,Managed Services - Training,Mature,75600,48262,2022-05-21,1,0,C,0,0
+301,MA-TRA-0301,Bridge Controller 478,Managed Services,Training,Managed Services - Training,Growth,83200,55126,2024-01-29,1,0,C,0,0
+302,MA-TRA-0302,Quanta Controller 573,Managed Services,Training,Managed Services - Training,Mature,20100,13240,2022-11-07,1,0,A,24731229,2305095
+303,MA-TRA-0303,Vector Fabric 202,Managed Services,Training,Managed Services - Training,Mature,129200,85702,2024-02-13,1,0,C,0,0
+304,MA-TRA-0304,Bridge Gateway 471,Managed Services,Training,Managed Services - Training,Launch,35600,22848,2023-09-05,1,0,B,535163,64380
+305,MA-TRA-0305,Prism Cluster 308,Managed Services,Training,Managed Services - Training,Mature,79300,50762,2020-06-21,1,0,C,0,0
+306,MA-TRA-0306,Vector Cluster 228,Managed Services,Training,Managed Services - Training,Growth,37100,23763,2023-11-23,1,0,B,903138,105823
+307,MA-TRA-0307,Nova Node 846,Managed Services,Training,Managed Services - Training,Mature,89900,57641,2019-10-04,1,0,C,0,0
+308,MA-TRA-0308,Nimbus Cluster 195,Managed Services,Training,Managed Services - Training,Launch,116400,75124,2025-04-23,1,0,C,0,0
+309,MA-TRA-0309,Helix Cluster 667,Managed Services,Training,Managed Services - Training,Launch,92200,60190,2020-03-13,1,0,C,0,0
+310,MA-TRA-0310,Bridge Fabric 860,Managed Services,Training,Managed Services - Training,Growth,123600,80377,2023-01-04,1,0,C,0,0
+311,MA-TRA-0311,Vega Engine 655,Managed Services,Training,Managed Services - Training,Growth,33300,21516,2023-08-25,1,0,B,937464,104351
+312,MA-TRA-0312,Matrix Console 433,Managed Services,Training,Managed Services - Training,Mature,130100,83333,2019-04-04,1,0,C,0,0
+313,MA-TRA-0313,Pulse Engine 534,Managed Services,Training,Managed Services - Training,Growth,117100,75932,2022-08-19,1,0,C,0,0
+314,MA-TRA-0314,Cipher Controller 897,Managed Services,Training,Managed Services - Training,Mature,91100,58754,2025-05-26,1,0,C,0,0
+315,MA-TRA-0315,Zenith Engine 137,Managed Services,Training,Managed Services - Training,Growth,101600,66113,2020-07-26,1,0,C,0,0
+316,MA-TRA-0316,Pulse Fabric 755,Managed Services,Training,Managed Services - Training,Launch,75000,47882,2024-02-10,1,0,C,0,0
+317,MA-TRA-0317,Lattice Fabric 385,Managed Services,Training,Managed Services - Training,Mature,128300,81993,2020-04-06,1,0,C,0,0
+318,MA-TRA-0318,Aegis Appliance 153,Managed Services,Training,Managed Services - Training,Mature,20900,13391,2019-02-04,1,0,A,25523218,2997468
+319,MA-TRA-0319,Helix Cluster 524,Managed Services,Training,Managed Services - Training,Mature,88400,58569,2023-10-28,1,0,C,82738,6259
+320,MA-TRA-0320,Core Suite 582,Managed Services,Training,Managed Services - Training,Launch,47500,31000,2024-10-06,1,0,C,221762,20006
+321,HA-EDG-0321,Signal Fabric 599,Hardware,Edge Appliances,Hardware - Edge Appliances,Mature,59400,43083,2022-12-04,1,0,C,0,0
+322,HA-EDG-0322,Matrix Fabric 741,Hardware,Edge Appliances,Hardware - Edge Appliances,Mature,44700,32824,2022-06-12,1,0,C,0,0
+323,HA-EDG-0323,Helix Engine 608,Hardware,Edge Appliances,Hardware - Edge Appliances,Launch,12800,9182,2019-12-25,1,0,B,529236,47598
+324,HA-EDG-0324,Core Controller 151,Hardware,Edge Appliances,Hardware - Edge Appliances,Launch,18600,13339,2020-09-05,1,0,C,214131,24075
+325,HA-EDG-0325,Cipher Cluster 954,Hardware,Edge Appliances,Hardware - Edge Appliances,Launch,19400,14248,2024-02-24,1,0,C,252154,18434
+326,HA-EDG-0326,Pulse Gateway 448,Hardware,Edge Appliances,Hardware - Edge Appliances,Mature,55800,40524,2019-11-28,1,0,C,0,0
+327,HA-EDG-0327,Atlas Suite 487,Hardware,Edge Appliances,Hardware - Edge Appliances,Launch,20300,14716,2025-03-24,1,0,C,215404,22201
+328,HA-EDG-0328,Atlas Controller 163,Hardware,Edge Appliances,Hardware - Edge Appliances,Mature,18300,13153,2021-02-05,1,0,C,448997,45631
+329,HA-EDG-0329,Lattice Gateway 245,Hardware,Edge Appliances,Hardware - Edge Appliances,Mature,49700,35692,2025-06-04,1,0,C,46064,6894
+330,HA-EDG-0330,Lattice Cluster 844,Hardware,Edge Appliances,Hardware - Edge Appliances,Growth,22700,16665,2023-04-26,1,0,C,232015,12877
+331,HA-EDG-0331,Orion Suite 516,Hardware,Edge Appliances,Hardware - Edge Appliances,Mature,12200,8872,2022-02-03,1,0,B,683454,71224
+332,HA-EDG-0332,Atlas Cluster 557,Hardware,Edge Appliances,Hardware - Edge Appliances,Growth,36600,26567,2022-09-05,1,0,C,36237,6853
+333,HA-EDG-0333,Cipher Fabric 566,Hardware,Edge Appliances,Hardware - Edge Appliances,Mature,31000,22413,2021-12-21,1,0,C,52371,3376
+334,HA-EDG-0334,Nimbus Suite 118,Hardware,Edge Appliances,Hardware - Edge Appliances,Mature,25900,18590,2019-02-25,1,0,C,271513,28571
+335,HA-EDG-0335,Zenith Hub 277,Hardware,Edge Appliances,Hardware - Edge Appliances,Growth,56300,40680,2021-06-13,1,0,C,0,0
+336,HA-EDG-0336,Forge Appliance 139,Hardware,Edge Appliances,Hardware - Edge Appliances,Mature,20000,14365,2025-06-09,1,0,C,204435,16461
+337,HA-EDG-0337,Core Controller 587,Hardware,Edge Appliances,Hardware - Edge Appliances,Growth,57400,42120,2024-05-24,1,0,C,46334,-252
+338,HA-EDG-0338,Pulse Controller 189,Hardware,Edge Appliances,Hardware - Edge Appliances,Mature,56600,40535,2020-05-26,1,0,C,48025,4513
+339,HA-EDG-0339,Orion Console 421,Hardware,Edge Appliances,Hardware - Edge Appliances,Growth,22800,16572,2020-03-05,1,0,C,314262,24174
+340,HA-EDG-0340,Vega Controller 578,Hardware,Edge Appliances,Hardware - Edge Appliances,Growth,54800,40127,2023-10-13,1,0,C,0,0
+341,HA-EDG-0341,Cipher Controller 933,Hardware,Edge Appliances,Hardware - Edge Appliances,Mature,15800,11530,2020-10-22,1,0,B,537377,45770
+342,HA-EDG-0342,Zenith Appliance 885,Hardware,Edge Appliances,Hardware - Edge Appliances,Mature,18300,13297,2021-07-16,1,0,C,351597,31616
+343,HA-EDG-0343,Prism Engine 899,Hardware,Edge Appliances,Hardware - Edge Appliances,Mature,18300,13438,2022-03-24,1,0,C,336283,27136
+344,HA-EDG-0344,Cipher Gateway 966,Hardware,Edge Appliances,Hardware - Edge Appliances,Mature,32800,23904,2022-04-30,1,0,C,90188,11297
+345,HA-EDG-0345,Aegis Console 962,Hardware,Edge Appliances,Hardware - Edge Appliances,Growth,10100,7349,2021-12-13,1,0,C,398522,36438
+346,HA-EDG-0346,Aegis Appliance 327,Hardware,Edge Appliances,Hardware - Edge Appliances,Growth,10400,7505,2023-06-23,1,0,C,339883,36341
+347,HA-NET-0347,Aegis Cluster 741,Hardware,Networking,Hardware - Networking,Growth,36700,26283,2023-01-31,1,0,C,32869,3955
+348,HA-NET-0348,Bridge Appliance 182,Hardware,Networking,Hardware - Networking,Mature,37500,27118,2023-12-28,1,0,C,0,0
+349,HA-NET-0349,Vector Controller 968,Hardware,Networking,Hardware - Networking,Growth,15400,11169,2022-11-02,1,0,C,401043,34758
+350,HA-NET-0350,Quanta Suite 942,Hardware,Networking,Hardware - Networking,Mature,48900,35568,2019-07-10,1,0,C,0,0
+351,HA-NET-0351,Quanta Cluster 937,Hardware,Networking,Hardware - Networking,Launch,45700,32770,2020-02-22,1,0,C,41716,5666
+352,HA-NET-0352,Pulse Node 576,Hardware,Networking,Hardware - Networking,Mature,6700,4825,2020-10-09,1,0,B,1637318,164107
+353,HA-NET-0353,Orion Cluster 647,Hardware,Networking,Hardware - Networking,Mature,49900,36129,2025-02-19,1,0,C,39165,-68
+354,HA-NET-0354,Zenith Node 317,Hardware,Networking,Hardware - Networking,Launch,50700,36341,2020-03-03,1,0,C,0,0
+355,HA-NET-0355,Zenith Engine 614,Hardware,Networking,Hardware - Networking,Growth,36500,26306,2023-11-21,1,0,C,33685,4590
+356,HA-NET-0356,Titan Engine 239,Hardware,Networking,Hardware - Networking,Growth,18200,13024,2020-12-16,1,0,C,395595,39448
+357,HA-NET-0357,Forge Console 417,Hardware,Networking,Hardware - Networking,Mature,25400,18287,2025-02-18,1,0,C,277301,18332
+358,HA-NET-0358,Orion Engine 683,Hardware,Networking,Hardware - Networking,Growth,37100,26578,2019-05-24,1,0,C,63725,5162
+359,HA-NET-0359,Zenith Node 844,Hardware,Networking,Hardware - Networking,Mature,9100,6647,2024-11-11,1,0,B,469644,39984
+360,HA-NET-0360,Bridge Fabric 757,Hardware,Networking,Hardware - Networking,Launch,29600,21743,2025-03-20,1,0,C,27274,3226
+361,HA-NET-0361,Bridge Appliance 346,Hardware,Networking,Hardware - Networking,Launch,41000,29487,2024-06-18,1,0,C,72219,8205
+362,HA-NET-0362,Matrix Console 111,Hardware,Networking,Hardware - Networking,Launch,29700,21808,2021-10-15,1,0,C,78324,6969
+363,HA-NET-0363,Nova Suite 352,Hardware,Networking,Hardware - Networking,Mature,15500,11390,2021-06-17,1,0,B,472345,35489
+364,HA-NET-0364,Vector Engine 735,Hardware,Networking,Hardware - Networking,Growth,42100,30197,2020-02-17,1,0,C,75286,9096
+365,HA-NET-0365,Helix Console 380,Hardware,Networking,Hardware - Networking,Mature,20200,14453,2019-04-06,1,0,C,196281,22076
+366,HA-NET-0366,Nimbus Fabric 871,Hardware,Networking,Hardware - Networking,Growth,24100,17693,2021-01-14,1,0,C,449459,41950
+367,HA-NET-0367,Signal Appliance 389,Hardware,Networking,Hardware - Networking,Launch,54800,40263,2020-02-06,1,0,C,0,0
+368,HA-NET-0368,Matrix Cluster 771,Hardware,Networking,Hardware - Networking,Mature,40400,29459,2022-02-27,1,0,C,34535,2912
+369,HA-NET-0369,Bridge Controller 967,Hardware,Networking,Hardware - Networking,Growth,31800,23150,2021-10-14,1,0,C,84197,7720
+370,HA-NET-0370,Forge Gateway 683,Hardware,Networking,Hardware - Networking,Growth,32300,23623,2024-06-06,1,0,C,57349,6004
+371,HA-NET-0371,Prism Suite 971,Hardware,Networking,Hardware - Networking,Mature,59600,43026,2022-07-01,1,0,C,0,0
+372,HA-NET-0372,Aegis Gateway 343,Hardware,Networking,Hardware - Networking,Launch,36900,26515,2024-04-12,1,0,C,0,0
+373,HA-NET-0373,Orion Controller 538,Hardware,Networking,Hardware - Networking,Growth,36000,26440,2022-02-10,1,0,C,31661,2418
+374,HA-NET-0374,Nimbus Fabric 190,Hardware,Networking,Hardware - Networking,Mature,14100,10324,2022-07-19,1,0,B,565263,44674
+375,HA-NET-0375,Titan Hub 220,Hardware,Networking,Hardware - Networking,Mature,7600,5446,2025-02-04,1,0,A,1822198,194215
+376,HA-NET-0376,Nova Suite 666,Hardware,Networking,Hardware - Networking,Mature,51500,37383,2022-10-20,1,0,C,0,0
+377,HA-END-0377,Signal Fabric 285,Hardware,Endpoint Devices,Hardware - Endpoint Devices,Launch,27600,20171,2020-04-24,1,0,C,119381,9899
+378,HA-END-0378,Core Fabric 112,Hardware,Endpoint Devices,Hardware - Endpoint Devices,Growth,50900,37217,2023-05-23,1,0,C,0,0
+379,HA-END-0379,Titan Suite 245,Hardware,Endpoint Devices,Hardware - Endpoint Devices,Mature,47000,34570,2024-11-08,1,0,C,0,0
+380,HA-END-0380,Bridge Node 631,Hardware,Endpoint Devices,Hardware - Endpoint Devices,Mature,30500,22106,2024-07-23,1,0,C,187377,18035
+381,HA-END-0381,Prism Console 860,Hardware,Endpoint Devices,Hardware - Endpoint Devices,Mature,24000,17409,2019-10-25,1,0,C,331504,27913
+382,HA-END-0382,Core Cluster 114,Hardware,Endpoint Devices,Hardware - Endpoint Devices,Launch,53800,39087,2022-01-31,1,0,C,0,0
+383,HA-END-0383,Vega Controller 500,Hardware,Endpoint Devices,Hardware - Endpoint Devices,Growth,48900,35906,2025-06-14,1,0,C,0,0
+384,HA-END-0384,Aegis Suite 357,Hardware,Endpoint Devices,Hardware - Endpoint Devices,Mature,21300,15627,2021-05-28,1,0,C,130631,10015
+385,HA-END-0385,Zenith Hub 152,Hardware,Endpoint Devices,Hardware - Endpoint Devices,Mature,40100,29032,2022-09-23,1,0,C,36547,4686
+386,HA-END-0386,Nova Controller 474,Hardware,Endpoint Devices,Hardware - Endpoint Devices,Mature,20000,14434,2021-01-05,1,0,C,156648,14869
+387,HA-END-0387,Atlas Controller 761,Hardware,Endpoint Devices,Hardware - Endpoint Devices,Growth,43100,31637,2025-03-11,1,0,C,151053,12306
+388,HA-END-0388,Bridge Fabric 847,Hardware,Endpoint Devices,Hardware - Endpoint Devices,Mature,10700,7671,2020-06-23,1,0,B,522874,51788
+389,HA-END-0389,Titan Gateway 683,Hardware,Endpoint Devices,Hardware - Endpoint Devices,Growth,50600,36605,2023-07-03,1,0,C,0,0
+390,HA-END-0390,Bridge Appliance 560,Hardware,Endpoint Devices,Hardware - Endpoint Devices,Mature,20700,14874,2025-04-11,1,0,C,218880,23741
+391,HA-END-0391,Core Controller 502,Hardware,Endpoint Devices,Hardware - Endpoint Devices,Growth,30900,22297,2021-07-15,1,0,C,28232,3571
+392,HA-END-0392,Aegis Suite 922,Hardware,Endpoint Devices,Hardware - Endpoint Devices,Mature,42000,30061,2023-02-22,1,0,C,36757,4113
+393,HA-END-0393,Matrix Node 645,Hardware,Endpoint Devices,Hardware - Endpoint Devices,Mature,55500,40118,2024-10-30,1,0,C,50469,6097
+394,HA-END-0394,Bridge Console 446,Hardware,Endpoint Devices,Hardware - Endpoint Devices,Mature,19400,14063,2021-05-04,1,0,C,152901,14614
+395,HA-END-0395,Orion Cluster 234,Hardware,Endpoint Devices,Hardware - Endpoint Devices,Growth,32500,23501,2021-10-09,1,0,C,114693,12030
+396,HA-END-0396,Quanta Gateway 566,Hardware,Endpoint Devices,Hardware - Endpoint Devices,Mature,8000,5843,2022-12-11,1,0,A,2090633,196887
+397,HA-END-0397,Zenith Cluster 543,Hardware,Endpoint Devices,Hardware - Endpoint Devices,Growth,54900,40076,2022-07-30,1,0,C,0,0
+398,HA-END-0398,Aegis Hub 912,Hardware,Endpoint Devices,Hardware - Endpoint Devices,Mature,27900,20221,2023-06-05,1,0,C,198934,21294
+399,HA-END-0399,Prism Controller 146,Hardware,Endpoint Devices,Hardware - Endpoint Devices,Launch,14200,10247,2023-07-08,1,0,B,600043,60267
+400,HA-END-0400,Aegis Cluster 580,Hardware,Endpoint Devices,Hardware - Endpoint Devices,Mature,7200,5157,2023-10-28,1,0,A,1640034,172550
+401,HA-END-0401,Orion Suite 161,Hardware,Endpoint Devices,Hardware - Endpoint Devices,Launch,12100,8859,2025-02-08,1,0,B,586360,43154
+402,HA-END-0402,Bridge Suite 624,Hardware,Endpoint Devices,Hardware - Endpoint Devices,Mature,34200,24507,2024-09-11,1,0,C,64994,11074
+403,HA-END-0403,Quanta Console 737,Hardware,Endpoint Devices,Hardware - Endpoint Devices,Mature,43500,31896,2025-07-06,1,0,C,37787,3150
+404,HA-END-0404,Bridge Controller 653,Hardware,Endpoint Devices,Hardware - Endpoint Devices,Launch,36700,26904,2022-07-21,1,0,C,65271,6530
+405,HA-LEG-0405,Orion Hub 622,Hardware,Legacy Controllers,Hardware - Legacy Controllers,End of Life,7500,5929,2025-03-11,1,0,A,2878274,-142672
+406,HA-LEG-0406,Vector Fabric 140,Hardware,Legacy Controllers,Hardware - Legacy Controllers,End of Life,43700,34545,2023-03-26,1,0,C,36604,-1399
+407,HA-LEG-0407,Titan Appliance 317,Hardware,Legacy Controllers,Hardware - Legacy Controllers,End of Life,29000,22924,2020-03-16,1,0,B,473788,-27418
+408,HA-LEG-0408,Cipher Hub 507,Hardware,Legacy Controllers,Hardware - Legacy Controllers,End of Life,12100,9565,2020-07-23,1,0,A,2266396,-110551
+409,HA-LEG-0409,Lattice Engine 304,Hardware,Legacy Controllers,Hardware - Legacy Controllers,End of Life,41900,33122,2022-08-02,1,0,C,71747,-1521
+410,HA-LEG-0410,Quanta Hub 718,Hardware,Legacy Controllers,Hardware - Legacy Controllers,End of Life,56400,44584,2020-09-13,1,0,C,91065,-5840
+411,HA-LEG-0411,Orion Hub 192,Hardware,Legacy Controllers,Hardware - Legacy Controllers,End of Life,34400,27193,2019-07-21,1,0,C,118010,-1265
+412,HA-LEG-0412,Quanta Suite 704,Hardware,Legacy Controllers,Hardware - Legacy Controllers,End of Life,27600,21818,2020-10-21,1,0,B,854540,-30263
+413,HA-LEG-0413,Titan Gateway 812,Hardware,Legacy Controllers,Hardware - Legacy Controllers,End of Life,19800,15652,2023-09-20,1,0,A,3595154,-174677
+414,HA-LEG-0414,Atlas Console 839,Hardware,Legacy Controllers,Hardware - Legacy Controllers,End of Life,29100,23004,2024-12-25,1,0,B,562480,-16118
+415,HA-LEG-0415,Pulse Suite 119,Hardware,Legacy Controllers,Hardware - Legacy Controllers,End of Life,62100,49090,2022-02-04,1,0,C,0,0
+416,HA-LEG-0416,Orion Console 968,Hardware,Legacy Controllers,Hardware - Legacy Controllers,End of Life,62700,49564,2020-08-30,1,0,C,0,0
+417,HA-LEG-0417,Helix Cluster 356,Hardware,Legacy Controllers,Hardware - Legacy Controllers,End of Life,38600,30513,2023-11-14,1,0,C,160538,-6883
+418,HA-LEG-0418,Matrix Console 934,Hardware,Legacy Controllers,Hardware - Legacy Controllers,End of Life,8800,6956,2020-03-29,1,0,A,1793090,-80991
+419,HA-LEG-0419,Nimbus Cluster 546,Hardware,Legacy Controllers,Hardware - Legacy Controllers,End of Life,57200,45217,2022-01-02,1,0,C,0,0
+420,HA-LEG-0420,Zenith Appliance 569,Hardware,Legacy Controllers,Hardware - Legacy Controllers,End of Life,49000,38734,2023-01-03,1,0,C,41189,-1651
+421,HA-LEG-0421,Helix Node 865,Hardware,Legacy Controllers,Hardware - Legacy Controllers,End of Life,8800,6956,2021-05-25,1,0,A,1771674,-80657
+422,HA-LEG-0422,Vega Node 405,Hardware,Legacy Controllers,Hardware - Legacy Controllers,End of Life,37700,29802,2020-12-03,1,0,C,61032,-4714
+423,HA-LEG-0423,Lattice Engine 459,Hardware,Legacy Controllers,Hardware - Legacy Controllers,End of Life,29700,23478,2019-06-24,1,0,C,347073,-13473
+424,HA-LEG-0424,Vector Cluster 828,Hardware,Legacy Controllers,Hardware - Legacy Controllers,End of Life,56000,44268,2021-10-19,1,0,C,46524,-2437
+425,HA-LEG-0425,Vector Gateway 389,Hardware,Legacy Controllers,Hardware - Legacy Controllers,End of Life,54900,43398,2022-05-31,1,0,C,0,0
+426,HA-LEG-0426,Atlas Hub 210,Hardware,Legacy Controllers,Hardware - Legacy Controllers,End of Life,51500,40711,2019-03-17,1,0,C,35032,-9646

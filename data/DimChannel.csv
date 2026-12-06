@@ -1,0 +1,5 @@
+ChannelKey,Channel,ChannelType,IsDirect,ChannelSort
+1,Direct Enterprise,Direct,1,1
+2,Partner Reseller,Indirect,0,2
+3,Inside Sales,Direct,1,3
+4,Digital Self-Serve,Indirect,0,4

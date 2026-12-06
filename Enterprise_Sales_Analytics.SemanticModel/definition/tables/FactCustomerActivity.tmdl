@@ -1,0 +1,90 @@
+table FactCustomerActivity
+	lineageTag: bad09b54-8da5-5276-953d-14d62dc0c53f
+	description: "Monthly customer engagement, service quality and churn events."
+
+	column ActivityKey
+		dataType: int64
+		isHidden
+		lineageTag: 6ee25933-1164-54bd-887c-4622cb6c56f1
+		summarizeBy: none
+		sourceColumn: ActivityKey
+
+	column MonthDateKey
+		dataType: int64
+		isHidden
+		lineageTag: 84bc442a-a8f3-5ddc-9cce-0fe9b70115b7
+		summarizeBy: none
+		sourceColumn: MonthDateKey
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		lineageTag: e07c3ffc-6f1c-5c3b-9928-ec27fbe2511a
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column WebSessions
+		dataType: int64
+		formatString: #,0
+		displayFolder: Engagement
+		lineageTag: 638daaf9-dfc6-57b2-84d3-f4f651d31ce1
+		summarizeBy: none
+		sourceColumn: WebSessions
+
+	column SupportTickets
+		dataType: int64
+		formatString: #,0
+		displayFolder: Service
+		lineageTag: 0bc0d6e2-42a9-599e-adc1-82edc872f59f
+		summarizeBy: none
+		sourceColumn: SupportTickets
+
+	column AvgResolutionHours
+		dataType: double
+		formatString: 0.0
+		displayFolder: Service
+		lineageTag: b9bfa927-2787-5d08-b8a8-f32b504d0e19
+		summarizeBy: none
+		sourceColumn: AvgResolutionHours
+
+	column CSATScore
+		dataType: double
+		formatString: 0.00
+		displayFolder: Service
+		lineageTag: 4b484994-e685-5869-9e2a-cc26a8125985
+		summarizeBy: none
+		sourceColumn: CSATScore
+
+	column DaysSinceLastOrder
+		dataType: int64
+		formatString: #,0
+		displayFolder: Engagement
+		lineageTag: dafe4ef5-52db-5fa9-8395-2154d7b3236c
+		summarizeBy: none
+		sourceColumn: DaysSinceLastOrder
+
+	column IsChurnEvent
+		dataType: int64
+		formatString: 0
+		displayFolder: Engagement
+		lineageTag: feda1a19-422d-5503-b778-5f0aa513d933
+		summarizeBy: none
+		sourceColumn: IsChurnEvent
+
+	column FiscalYear
+		dataType: int64
+		isHidden
+		lineageTag: ff1d00a9-1345-5f06-a601-ff56d9db2b9c
+		summarizeBy: none
+		sourceColumn: FiscalYear
+
+	partition FactCustomerActivity = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document ( File.Contents ( DataFolder & "\FactCustomerActivity.csv" ), [ Delimiter = ",", Columns = 10, Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),
+					Promoted = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),
+					Typed = Table.TransformColumnTypes ( Promoted, { { "ActivityKey", Int64.Type }, { "MonthDateKey", Int64.Type }, { "CustomerKey", Int64.Type }, { "WebSessions", Int64.Type }, { "SupportTickets", Int64.Type }, { "AvgResolutionHours", type number }, { "CSATScore", type number }, { "DaysSinceLastOrder", Int64.Type }, { "IsChurnEvent", Int64.Type }, { "FiscalYear", Int64.Type } } ),
+					Selected = Table.SelectColumns ( Typed, { "ActivityKey", "MonthDateKey", "CustomerKey", "WebSessions", "SupportTickets", "AvgResolutionHours", "CSATScore", "DaysSinceLastOrder", "IsChurnEvent", "FiscalYear" } )
+				in
+					Selected

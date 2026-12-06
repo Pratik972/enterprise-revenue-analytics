@@ -1,0 +1,15 @@
+PromotionKey,PromotionCode,PromotionName,PromotionType,PromotionDepthPct,PromotionSort
+1,None,No Promotion,None,0.0,1
+2,PCT10,Percentage Discount 10%,Discount,0.1,2
+3,PCT15,Percentage Discount 15%,Discount,0.15,3
+4,PCT20,Percentage Discount 20%,Discount,0.2,4
+5,VOLREB,Volume Rebate Program,Rebate,0.08,5
+6,BUNDLE,Bundle Offer,Bundle,0.12,6
+7,SEASON,Seasonal Campaign,Campaign,0.09,7
+8,NEWLOGO,New Logo Incentive,Incentive,0.16,8
+9,RENEWC,Renewal Credit,Credit,0.07,9
+10,CHANSUP,Channel Margin Support,Channel Support,0.11,10
+11,ENDSALE,End-of-Life Clearance,Clearance,0.28,11
+12,QTRPUSH,Quarter-End Push,Campaign,0.13,12
+13,EXPANSION,Expansion Credit,Credit,0.1,13
+14,MULTIYR,Multi-Year Prepay,Prepay,0.14,14

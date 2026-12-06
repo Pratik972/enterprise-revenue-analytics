@@ -1,0 +1,46 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/fabric-cicd/main/schemas/environments.json",
+  "version": "1.0",
+  "project": "Enterprise Revenue & Sales Analytics Platform",
+  "artefacts": {
+    "semanticModel": "Enterprise_Sales_Analytics.SemanticModel",
+    "report": "Enterprise_Sales_Analytics.Report",
+    "entryPoint": "Enterprise_Sales_Analytics.pbip"
+  },
+  "environments": {
+    "Dev": {
+      "workspace": "Sales Analytics - Dev",
+      "workspaceId": "00000000-0000-0000-0000-000000000001",
+      "dataset": "Enterprise Sales Analytics",
+      "dataSource": "data/",
+      "refresh": "manual",
+      "theme": "powerbi/theme/aurelia_executive_theme.json",
+      "rls": { "enabled": true, "roles": ["Executive", "RegionalVP", "Salesperson"] }
+    },
+    "Test": {
+      "workspace": "Sales Analytics - Test",
+      "workspaceId": "00000000-0000-0000-0000-000000000002",
+      "dataset": "Enterprise Sales Analytics",
+      "dataSource": "warehouse://salesanalytics-test",
+      "refresh": "daily 06:00 UTC",
+      "theme": "powerbi/theme/aurelia_executive_theme.json",
+      "rls": { "enabled": true, "roles": ["Executive", "RegionalVP", "Salesperson"] }
+    },
+    "Prod": {
+      "workspace": "Sales Analytics - Prod",
+      "workspaceId": "00000000-0000-0000-0000-000000000003",
+      "dataset": "Enterprise Sales Analytics",
+      "dataSource": "warehouse://salesanalytics-prod",
+      "refresh": "daily 06:00 UTC",
+      "theme": "powerbi/theme/aurelia_executive_theme.json",
+      "rls": { "enabled": true, "roles": ["Executive", "RegionalVP", "Salesperson"] },
+      "approvals": ["analytics-lead", "executive-sponsor"]
+    }
+  },
+  "deploymentPipeline": {
+    "name": "Sales Analytics",
+    "stages": ["Dev", "Test", "Prod"],
+    "gate": "tools/validate_project.py",
+    "requireGatePass": true
+  }
+}

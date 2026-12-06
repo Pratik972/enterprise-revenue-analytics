@@ -1,0 +1,271 @@
+table DimCustomer
+	lineageTag: bcf0fc3b-83c0-5c43-b884-99dec77289ea
+	description: "Customer master with refresh-time RFM, CLV and churn-risk snapshots."
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		lineageTag: d0b3e7fb-98da-5f6b-af8c-760ea987fd6f
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column CustomerID
+		dataType: string
+		isHidden
+		lineageTag: c50e8c7f-69e4-55dc-8d7b-41fa71e94efb
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+	column CustomerName
+		dataType: string
+		lineageTag: 578022d3-52a6-51ac-8f0c-c1c10481e133
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+	column SegmentKey
+		dataType: int64
+		isHidden
+		lineageTag: 2e6fa62d-3d04-5484-88a2-d1bbbb0fd2d0
+		summarizeBy: none
+		sourceColumn: SegmentKey
+
+	column Industry
+		dataType: string
+		lineageTag: a97e981a-13d9-5e06-810a-c678a7468767
+		summarizeBy: none
+		sourceColumn: Industry
+
+	column AcquisitionDate
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		displayFolder: Lifecycle
+		lineageTag: cf2a241d-90f4-5b94-b7d4-4a098df7fd43
+		summarizeBy: none
+		sourceColumn: AcquisitionDate
+
+	column CohortMonth
+		dataType: string
+		displayFolder: Lifecycle
+		lineageTag: df908045-7c9e-5b0c-b093-17facee1fbf4
+		summarizeBy: none
+		sourceColumn: CohortMonth
+
+	column CustomerType
+		dataType: string
+		displayFolder: Lifecycle
+		lineageTag: 3436d587-88c3-5aad-866f-01f57906c452
+		summarizeBy: none
+		sourceColumn: CustomerType
+
+	column AcquisitionChannel
+		dataType: string
+		displayFolder: Lifecycle
+		lineageTag: 25b7c4c3-c22d-5c6a-869e-d0bc4986bc57
+		summarizeBy: none
+		sourceColumn: AcquisitionChannel
+
+	column EmployeeBand
+		dataType: string
+		displayFolder: Firmographics
+		lineageTag: d610fba2-5cfd-5189-863e-fb46bdabcccc
+		summarizeBy: none
+		sourceColumn: EmployeeBand
+
+	column IsStrategic
+		dataType: int64
+		formatString: 0
+		displayFolder: Firmographics
+		lineageTag: 9f31f5b3-8673-5305-9335-89615de1f433
+		summarizeBy: none
+		sourceColumn: IsStrategic
+
+	column HomeCountry
+		dataType: string
+		displayFolder: Firmographics
+		lineageTag: 2b6e5ee4-06e8-5557-8ca1-e70cb2bf279b
+		summarizeBy: none
+		sourceColumn: HomeCountry
+
+	column HomeRegion
+		dataType: string
+		isHidden
+		displayFolder: Firmographics
+		lineageTag: 6345ccaf-94c9-5cd6-9d6e-db81f93c5597
+		summarizeBy: none
+		sourceColumn: HomeRegion
+
+	column HomeTerritory
+		dataType: string
+		isHidden
+		displayFolder: Firmographics
+		lineageTag: 9b31fafa-a7ea-5fb3-8ced-6e84ac79f131
+		summarizeBy: none
+		sourceColumn: HomeTerritory
+
+	column AccountOwner
+		dataType: string
+		displayFolder: Ownership
+		lineageTag: d2ade4be-8056-551f-858e-0ae18f10ee0d
+		summarizeBy: none
+		sourceColumn: AccountOwner
+
+	column SnapshotRevenue
+		dataType: int64
+		isHidden
+		displayFolder: Snapshot
+		lineageTag: 614fa487-5a94-5711-ba6f-6489776b875d
+		summarizeBy: none
+		sourceColumn: SnapshotRevenue
+
+	column SnapshotOrders
+		dataType: int64
+		isHidden
+		displayFolder: Snapshot
+		lineageTag: 50573f50-babd-559a-a2e9-aed728e2c4aa
+		summarizeBy: none
+		sourceColumn: SnapshotOrders
+
+	column SnapshotGrossProfit
+		dataType: int64
+		isHidden
+		displayFolder: Snapshot
+		lineageTag: c4ef8f0e-5357-5ed9-b274-f93e1259a059
+		summarizeBy: none
+		sourceColumn: SnapshotGrossProfit
+
+	column SnapshotAOV
+		dataType: int64
+		isHidden
+		displayFolder: Snapshot
+		lineageTag: ee0943c4-b8c1-53b2-a929-76e132dd3e52
+		summarizeBy: none
+		sourceColumn: SnapshotAOV
+
+	column SnapshotRecencyDays
+		dataType: int64
+		isHidden
+		displayFolder: Snapshot
+		lineageTag: 8a648b2e-f3eb-5181-b520-0d179a0e0c51
+		summarizeBy: none
+		sourceColumn: SnapshotRecencyDays
+
+	column SnapshotTenureMonths
+		dataType: double
+		isHidden
+		displayFolder: Snapshot
+		lineageTag: dbe96218-a799-592b-84dd-035c9ac9bc02
+		summarizeBy: none
+		sourceColumn: SnapshotTenureMonths
+
+	column SnapshotSessions
+		dataType: int64
+		isHidden
+		displayFolder: Snapshot
+		lineageTag: bf5d7ef0-9eba-5c2a-b5b5-9b6414fa3da0
+		summarizeBy: none
+		sourceColumn: SnapshotSessions
+
+	column SnapshotTickets
+		dataType: int64
+		isHidden
+		displayFolder: Snapshot
+		lineageTag: debc1a74-b002-5c51-ba09-d7979683cbd3
+		summarizeBy: none
+		sourceColumn: SnapshotTickets
+
+	column SnapshotCSAT
+		dataType: double
+		formatString: 0.00
+		displayFolder: Snapshot
+		lineageTag: 26dd09ae-bd40-507a-8188-42985e3ed98a
+		summarizeBy: none
+		sourceColumn: SnapshotCSAT
+
+	column RecencyScore
+		dataType: int64
+		formatString: 0
+		displayFolder: RFM
+		lineageTag: ae3fdf12-8bcb-5d59-bb40-13c6cdce45b4
+		summarizeBy: none
+		sourceColumn: RecencyScore
+
+	column FrequencyScore
+		dataType: int64
+		formatString: 0
+		displayFolder: RFM
+		lineageTag: 4cbe51c4-4543-51a9-b47d-601a8ed7ccc6
+		summarizeBy: none
+		sourceColumn: FrequencyScore
+
+	column MonetaryScore
+		dataType: int64
+		formatString: 0
+		displayFolder: RFM
+		lineageTag: b29e8ddc-87e8-5e69-aa94-254a5f5b99ee
+		summarizeBy: none
+		sourceColumn: MonetaryScore
+
+	column RFMScore
+		dataType: string
+		isHidden
+		displayFolder: RFM
+		lineageTag: 43ee2bbb-1dcf-5c1f-9157-ef73c9567ede
+		summarizeBy: none
+		sourceColumn: RFMScore
+
+	column RFMSegment
+		dataType: string
+		displayFolder: RFM
+		lineageTag: 80736869-fccb-5f64-ac84-c70eebf2765b
+		summarizeBy: none
+		sourceColumn: RFMSegment
+
+	column CLVHistoric
+		dataType: int64
+		formatString: $#,0
+		displayFolder: Value
+		lineageTag: bf3dd5c0-5ea9-5627-b97b-01295710d5a3
+		summarizeBy: none
+		sourceColumn: CLVHistoric
+
+	column CLVForecast
+		dataType: int64
+		formatString: $#,0
+		displayFolder: Value
+		lineageTag: 9b989f61-1fc1-58d8-82af-38a5e1353961
+		summarizeBy: none
+		sourceColumn: CLVForecast
+
+	column ChurnRiskScore
+		dataType: double
+		formatString: 0.0
+		displayFolder: Risk
+		lineageTag: 1c121a82-8b14-5cc4-aae6-64d4abed028b
+		summarizeBy: none
+		sourceColumn: ChurnRiskScore
+
+	column ChurnRiskBand
+		dataType: string
+		displayFolder: Risk
+		lineageTag: 5227e951-a46e-5c3d-9dfe-5d6924cbaad9
+		summarizeBy: none
+		sourceColumn: ChurnRiskBand
+
+	column IsActiveAccount
+		dataType: int64
+		formatString: 0
+		displayFolder: Risk
+		lineageTag: a1dde491-cb1f-56ad-aa98-df191dd3f8b1
+		summarizeBy: none
+		sourceColumn: IsActiveAccount
+
+	partition DimCustomer = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document ( File.Contents ( DataFolder & "\DimCustomer.csv" ), [ Delimiter = ",", Columns = 34, Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),
+					Promoted = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),
+					Typed = Table.TransformColumnTypes ( Promoted, { { "CustomerKey", Int64.Type }, { "CustomerID", type text }, { "CustomerName", type text }, { "SegmentKey", Int64.Type }, { "Industry", type text }, { "AcquisitionDate", type date }, { "CohortMonth", type text }, { "CustomerType", type text }, { "AcquisitionChannel", type text }, { "EmployeeBand", type text }, { "IsStrategic", Int64.Type }, { "HomeCountry", type text }, { "HomeRegion", type text }, { "HomeTerritory", type text }, { "AccountOwner", type text }, { "SnapshotRevenue", Int64.Type }, { "SnapshotOrders", Int64.Type }, { "SnapshotGrossProfit", Int64.Type }, { "SnapshotAOV", Int64.Type }, { "SnapshotRecencyDays", Int64.Type }, { "SnapshotTenureMonths", type number }, { "SnapshotSessions", Int64.Type }, { "SnapshotTickets", Int64.Type }, { "SnapshotCSAT", type number }, { "RecencyScore", Int64.Type }, { "FrequencyScore", Int64.Type }, { "MonetaryScore", Int64.Type }, { "RFMScore", type text }, { "RFMSegment", type text }, { "CLVHistoric", Int64.Type }, { "CLVForecast", Int64.Type }, { "ChurnRiskScore", type number }, { "ChurnRiskBand", type text }, { "IsActiveAccount", Int64.Type } } ),
+					Selected = Table.SelectColumns ( Typed, { "CustomerKey", "CustomerID", "CustomerName", "SegmentKey", "Industry", "AcquisitionDate", "CohortMonth", "CustomerType", "AcquisitionChannel", "EmployeeBand", "IsStrategic", "HomeCountry", "HomeRegion", "HomeTerritory", "AccountOwner", "SnapshotRevenue", "SnapshotOrders", "SnapshotGrossProfit", "SnapshotAOV", "SnapshotRecencyDays", "SnapshotTenureMonths", "SnapshotSessions", "SnapshotTickets", "SnapshotCSAT", "RecencyScore", "FrequencyScore", "MonetaryScore", "RFMScore", "RFMSegment", "CLVHistoric", "CLVForecast", "ChurnRiskScore", "ChurnRiskBand", "IsActiveAccount" } )
+				in
+					Selected

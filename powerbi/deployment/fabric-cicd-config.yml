@@ -1,0 +1,41 @@
+# fabric-cicd configuration
+# Docs: https://microsoft.github.io/fabric-cicd/
+#
+# Deploys the semantic model and report from this PBIP repository.
+# Bindings are resolved per environment by environments.json.
+
+core:
+  repository_directory: "."          # overridden by --repository_directory at runtime
+  item_types_in_scope:
+    - SemanticModel
+    - Report
+
+publish:
+  skip_deployment_if_unchanged: true # idempotent promotions
+  folder_path_to_include:
+    - "Enterprise_Sales_Analytics.SemanticModel"
+    - "Enterprise_Sales_Analytics.Report"
+  exclude:
+    - "**/.pbi/**"
+    - "**/*.pbix"
+    - "**/*.pbip.local"
+    - "**/__pycache__/**"
+
+features:
+  enable_shortcut_publish: false
+  enable_experimental_requirements: false
+
+parameters:
+  # The model exposes these in expressions.tmdl; the value is set per environment.
+  - name: DataPath
+    type: Text
+    value: "../../data/"
+    apply_to:
+      - SemanticModel
+
+  - name: Environment
+    type: Text
+    value: "Dev"
+    apply_to:
+      - SemanticModel
+      - Report

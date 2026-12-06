@@ -1,0 +1,90 @@
+table DimSalesperson
+	lineageTag: 4bb23894-5024-56f2-9ad3-cb7bebee062b
+	description: "Quota-carrying sellers with role, manager and home territory."
+
+	column SalespersonKey
+		dataType: int64
+		isHidden
+		lineageTag: 1da50a00-e062-5e62-bda7-477096ba0b98
+		summarizeBy: none
+		sourceColumn: SalespersonKey
+
+	column EmployeeID
+		dataType: string
+		isHidden
+		lineageTag: f46ec1bc-7b55-5537-a243-b15149bcad8b
+		summarizeBy: none
+		sourceColumn: EmployeeID
+
+	column SalespersonName
+		dataType: string
+		lineageTag: 2428a4c9-9de2-5dd5-840c-41b0030d3fac
+		summarizeBy: none
+		sourceColumn: SalespersonName
+
+	column Role
+		dataType: string
+		lineageTag: d7211c14-61d7-5a65-80ea-13db2607429f
+		summarizeBy: none
+		sourceColumn: Role
+
+	column ManagerName
+		dataType: string
+		displayFolder: Ownership
+		lineageTag: 5206bc35-ed11-5937-9f61-618ec6699c8c
+		summarizeBy: none
+		sourceColumn: ManagerName
+
+	column HomeTerritory
+		dataType: string
+		lineageTag: 1390a3e3-3bdc-5be3-939a-00370e2548ff
+		summarizeBy: none
+		sourceColumn: HomeTerritory
+
+	column Region
+		dataType: string
+		lineageTag: 38fc8761-d8be-5130-978a-63de67a6b886
+		summarizeBy: none
+		sourceColumn: Region
+
+	column HireDate
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		displayFolder: Lifecycle
+		lineageTag: dfb8ec6c-c665-5201-b949-49f6b214b8e1
+		summarizeBy: none
+		sourceColumn: HireDate
+
+	column AnnualQuota
+		dataType: int64
+		formatString: $#,0
+		displayFolder: Quota
+		lineageTag: 5e0933f5-45ed-5b09-bdf1-64f4a503d42a
+		summarizeBy: none
+		sourceColumn: AnnualQuota
+
+	column UPN
+		dataType: string
+		isHidden
+		displayFolder: Security
+		lineageTag: 557a14d3-0db8-50a5-9ae5-a2eb2609010c
+		summarizeBy: none
+		sourceColumn: UPN
+
+	column IsActive
+		dataType: int64
+		isHidden
+		lineageTag: 8931669b-613e-506e-9994-fecb54ebd46f
+		summarizeBy: none
+		sourceColumn: IsActive
+
+	partition DimSalesperson = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document ( File.Contents ( DataFolder & "\DimSalesperson.csv" ), [ Delimiter = ",", Columns = 11, Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),
+					Promoted = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),
+					Typed = Table.TransformColumnTypes ( Promoted, { { "SalespersonKey", Int64.Type }, { "EmployeeID", type text }, { "SalespersonName", type text }, { "Role", type text }, { "ManagerName", type text }, { "HomeTerritory", type text }, { "Region", type text }, { "HireDate", type date }, { "AnnualQuota", Int64.Type }, { "UPN", type text }, { "IsActive", Int64.Type } } ),
+					Selected = Table.SelectColumns ( Typed, { "SalespersonKey", "EmployeeID", "SalespersonName", "Role", "ManagerName", "HomeTerritory", "Region", "HireDate", "AnnualQuota", "UPN", "IsActive" } )
+				in
+					Selected

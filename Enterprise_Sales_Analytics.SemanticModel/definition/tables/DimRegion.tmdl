@@ -1,0 +1,75 @@
+table DimRegion
+	lineageTag: c9481390-6d4f-5c05-b119-cb838adf1054
+	description: "Sales territory and geography hierarchy (Region > Territory > Country)."
+
+	column RegionKey
+		dataType: int64
+		isHidden
+		lineageTag: 1605ccb1-5dac-5d8d-8cc6-4f6a17b95caa
+		summarizeBy: none
+		sourceColumn: RegionKey
+
+	column Region
+		dataType: string
+		sortByColumn: RegionSort
+		lineageTag: d62c1c8a-14a0-5096-b368-bd31dbc06e19
+		summarizeBy: none
+		sourceColumn: Region
+
+	column RegionSort
+		dataType: int64
+		isHidden
+		lineageTag: 70846cb2-12fd-5fd7-bc5e-b622f25419a6
+		summarizeBy: none
+		sourceColumn: RegionSort
+
+	column Territory
+		dataType: string
+		lineageTag: 2593aa2e-ee7e-5056-ae6f-401e532c811e
+		summarizeBy: none
+		sourceColumn: Territory
+
+	column Country
+		dataType: string
+		lineageTag: db234061-80ea-5ee3-a4c0-3a459c2ceece
+		summarizeBy: none
+		sourceColumn: Country
+
+	column CountryCode
+		dataType: string
+		lineageTag: ba6f051d-44e7-51c5-b298-b5710ce2bd58
+		summarizeBy: none
+		sourceColumn: CountryCode
+
+	column RegionalVp
+		dataType: string
+		displayFolder: Ownership
+		lineageTag: 8519201e-cdde-56dc-99ad-afce5416d15a
+		summarizeBy: none
+		sourceColumn: RegionalVp
+
+	column TerritoryWeight
+		dataType: double
+		isHidden
+		lineageTag: f035e215-b56f-5af9-9b96-75fdbc107054
+		summarizeBy: none
+		sourceColumn: TerritoryWeight
+
+	column RlsPrincipal
+		dataType: string
+		isHidden
+		displayFolder: Security
+		lineageTag: 04c4872b-d74e-5d5c-948c-c8ae717a2ee8
+		summarizeBy: none
+		sourceColumn: RlsPrincipal
+
+	partition DimRegion = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document ( File.Contents ( DataFolder & "\DimRegion.csv" ), [ Delimiter = ",", Columns = 9, Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),
+					Promoted = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),
+					Typed = Table.TransformColumnTypes ( Promoted, { { "RegionKey", Int64.Type }, { "Region", type text }, { "RegionSort", Int64.Type }, { "Territory", type text }, { "Country", type text }, { "CountryCode", type text }, { "RegionalVp", type text }, { "TerritoryWeight", type number }, { "RlsPrincipal", type text } } ),
+					Selected = Table.SelectColumns ( Typed, { "RegionKey", "Region", "RegionSort", "Territory", "Country", "CountryCode", "RegionalVp", "TerritoryWeight", "RlsPrincipal" } )
+				in
+					Selected

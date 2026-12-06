@@ -1,0 +1,105 @@
+table FactReturns
+	lineageTag: 3948dd74-4126-55fc-8534-806e2bc33410
+	description: "Returned revenue by credit-note line (no fact-to-fact joins)."
+
+	column ReturnKey
+		dataType: int64
+		isHidden
+		lineageTag: d964017c-9691-5153-abec-022d031e6911
+		summarizeBy: none
+		sourceColumn: ReturnKey
+
+	column ReturnDateKey
+		dataType: int64
+		isHidden
+		lineageTag: 612397f0-71a4-5efe-9269-9c8c333c1944
+		summarizeBy: none
+		sourceColumn: ReturnDateKey
+
+	column SalesLineKey
+		dataType: int64
+		isHidden
+		lineageTag: 2d5af594-718a-53a6-bc22-cadd3266cc32
+		summarizeBy: none
+		sourceColumn: SalesLineKey
+
+	column OrderNumber
+		dataType: string
+		isHidden
+		lineageTag: b0d8e346-7bad-5bda-9117-8dee980ac86f
+		summarizeBy: none
+		sourceColumn: OrderNumber
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		lineageTag: bfa6f394-0c05-5d02-a4e5-33ee5f451652
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		lineageTag: 2d72e904-99f5-56c8-bb98-f365b5453b6e
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column RegionKey
+		dataType: int64
+		isHidden
+		lineageTag: 36337e93-05e8-5709-894c-dda59b7624c2
+		summarizeBy: none
+		sourceColumn: RegionKey
+
+	column ChannelKey
+		dataType: int64
+		isHidden
+		lineageTag: 3bfb4391-2848-5bff-a95d-103889a657f6
+		summarizeBy: none
+		sourceColumn: ChannelKey
+
+	column ReturnQuantity
+		dataType: int64
+		isHidden
+		lineageTag: 2b99a56d-5a04-5396-b90b-192c3c24328c
+		summarizeBy: none
+		sourceColumn: ReturnQuantity
+
+	column ReturnAmount
+		dataType: int64
+		formatString: $#,0
+		displayFolder: Amounts
+		lineageTag: 5ee8f65e-5a73-565c-adea-7192e2424bcd
+		summarizeBy: none
+		sourceColumn: ReturnAmount
+
+	column ReturnReason
+		dataType: string
+		lineageTag: e574e6c2-82d9-5946-a0d2-e23bfff7a70b
+		summarizeBy: none
+		sourceColumn: ReturnReason
+
+	column IsWarrantyClaim
+		dataType: int64
+		isHidden
+		lineageTag: 53473316-0d3b-5839-a003-a04bd5848441
+		summarizeBy: none
+		sourceColumn: IsWarrantyClaim
+
+	column FiscalYear
+		dataType: int64
+		isHidden
+		lineageTag: 88754762-7567-59b8-8181-5f4d143f7ecd
+		summarizeBy: none
+		sourceColumn: FiscalYear
+
+	partition FactReturns = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document ( File.Contents ( DataFolder & "\FactReturns.csv" ), [ Delimiter = ",", Columns = 13, Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),
+					Promoted = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),
+					Typed = Table.TransformColumnTypes ( Promoted, { { "ReturnKey", Int64.Type }, { "ReturnDateKey", Int64.Type }, { "SalesLineKey", Int64.Type }, { "OrderNumber", type text }, { "CustomerKey", Int64.Type }, { "ProductKey", Int64.Type }, { "RegionKey", Int64.Type }, { "ChannelKey", Int64.Type }, { "ReturnQuantity", Int64.Type }, { "ReturnAmount", Int64.Type }, { "ReturnReason", type text }, { "IsWarrantyClaim", Int64.Type }, { "FiscalYear", Int64.Type } } ),
+					Selected = Table.SelectColumns ( Typed, { "ReturnKey", "ReturnDateKey", "SalesLineKey", "OrderNumber", "CustomerKey", "ProductKey", "RegionKey", "ChannelKey", "ReturnQuantity", "ReturnAmount", "ReturnReason", "IsWarrantyClaim", "FiscalYear" } )
+				in
+					Selected

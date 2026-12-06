@@ -1,0 +1,48 @@
+table DimSegment
+	lineageTag: 332c372c-4572-50fe-a274-62347c8ed1a4
+	description: "Customer segment with strategic tier and target margin."
+
+	column SegmentKey
+		dataType: int64
+		isHidden
+		lineageTag: 5dc08ee7-6718-5d35-94d5-7b3a6991b227
+		summarizeBy: none
+		sourceColumn: SegmentKey
+
+	column Segment
+		dataType: string
+		sortByColumn: SegmentSort
+		lineageTag: 52af4ca6-90c4-5185-b7c5-9c3cfdf2304f
+		summarizeBy: none
+		sourceColumn: Segment
+
+	column SegmentTier
+		dataType: string
+		lineageTag: 0006a2e3-8920-5734-9bf2-e5d72e706ec1
+		summarizeBy: none
+		sourceColumn: SegmentTier
+
+	column TargetMarginPct
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 8d5fef3d-00ae-5554-b176-3dbebb12ac05
+		summarizeBy: none
+		sourceColumn: TargetMarginPct
+
+	column SegmentSort
+		dataType: int64
+		isHidden
+		lineageTag: ebc9c603-6631-5d3c-a8b2-64d9efa7ba24
+		summarizeBy: none
+		sourceColumn: SegmentSort
+
+	partition DimSegment = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document ( File.Contents ( DataFolder & "\DimSegment.csv" ), [ Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),
+					Promoted = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),
+					Typed = Table.TransformColumnTypes ( Promoted, { { "SegmentKey", Int64.Type }, { "Segment", type text }, { "SegmentTier", type text }, { "TargetMarginPct", type number }, { "SegmentSort", Int64.Type } } ),
+					Selected = Table.SelectColumns ( Typed, { "SegmentKey", "Segment", "SegmentTier", "TargetMarginPct", "SegmentSort" } )
+				in
+					Selected

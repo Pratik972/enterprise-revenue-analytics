@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""
+Builds the PBIP semantic model (TMDL) from tools/model_spec.py.
+
+Emits:
+  data-model/Enterprise_Sales_Analytics.SemanticModel/
+    definition.pbism, .platform
+    definition/database.tmdl, model.tmdl, relationships.tmdl, expressions.tmdl
+    definition/tables/*.tmdl
+    definition/roles/*.tmdl
+
+Design notes enforced by the generator:
+  * surrogate keys and technical columns are hidden, business names are visible
+  * every partition types its columns explicitly and projects only modelled columns
+  * measure tables are calculated tables with no visible data
+"""
+from __future__ import annotations
+
+import os
+import sys
+import uuid
+import json
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from model_spec import (TABLES, MEASURE_TABLES, RELATIONSHIPS, ROLES,  # noqa: E402
+                        MEASURES, CALC_TABLES)
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MODEL_DIR = os.path.join(ROOT, "Enterprise_Sales_Analytics.SemanticModel")
+DEF_DIR = os.path.join(MODEL_DIR, "definition")
+TABLES_DIR = os.path.join(DEF_DIR, "tables")
+ROLES_DIR = os.path.join(DEF_DIR, "roles")
+
+NS = uuid.UUID("6f1b4d2e-3a44-4c8e-9a5e-1d2f7c9b0a11")
+M_TYPE = {"int64": "Int64.Type", "double": "type number", "string": "type text",
+          "dateTime": "type date", "boolean": "type logical"}
+TMDL_TYPE = {"int64": "int64", "double": "double", "string": "string",
+             "dateTime": "dateTime", "boolean": "boolean"}
+
+
+def tag(*parts):
+    return str(uuid.uuid5(NS, "|".join(parts)))
+
+
+def q(name: str) -> str:
+    return f"'{name}'" if (" " in name or "-" in name) else name
+
+
+def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+
+
+def fmt_string(value):
+    """Normalise display formats to TMDL-safe strings (no embedded quotes)."""
+    if value.startswith("$#,0,,"):
+        return "$#,0"
+    return value
+
+
+def m_expr(fname: str, cols) -> str:
+    """Power Query expression for a CSV extract, indented to sit under `source =`."""
+    types = ", ".join(f'{{ "{c[0]}", {M_TYPE[c[1]]} }}' for c in cols)
+    projected = ", ".join(f'"{c[0]}"' for c in cols)
+    base = "\t" * 4
+    body = "\t" * 5
+    return "\n".join([
+        f"{base}let",
+        f'{body}Source = Csv.Document ( File.Contents ( DataFolder & "\\{fname}" ), '
+        f'[ Delimiter = ",", Columns = {len(cols)}, Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),',
+        f"{body}Promoted = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),",
+        f"{body}Typed = Table.TransformColumnTypes ( Promoted, {{ {types} }} ),",
+        f"{body}Selected = Table.SelectColumns ( Typed, {{ {projected} }} )",
+        f"{base}in",
+        f"{body}Selected",
+    ])
+
+
+def build_table(name, description, columns):
+    out = [f"table {q(name)}", f"\tlineageTag: {tag('table', name)}"]
+    if description:
+        out.append(f"\tdescription: {json.dumps(description)}")
+    if name == "DimDate":
+        out.append("\tdataCategory: Time")
+
+    for (col, ctype, source, fmt, hidden, folder, sort_by) in columns:
+        out.append("")
+        out.append(f"\tcolumn {q(col)}")
+        out.append(f"\t\tdataType: {TMDL_TYPE[ctype]}")
+        if hidden:
+            out.append("\t\tisHidden")
+        if fmt and not hidden:
+            out.append(f"\t\tformatString: {fmt_string(fmt)}")
+        if sort_by:
+            out.append(f"\t\tsortByColumn: {q(sort_by)}")
+        if folder:
+            out.append(f"\t\tdisplayFolder: {folder}")
+        out.append(f"\t\tlineageTag: {tag('column', name, col)}")
+        out.append("\t\tsummarizeBy: none")
+        out.append(f"\t\tsourceColumn: {col}")
+
+    out.append("")
+    out.append(f"\tpartition {q(name)} = m")
+    out.append("\t\tmode: import")
+    out.append("\t\tsource =")
+    out.append(m_expr(f"{name}.csv", columns))
+    return "\n".join(out) + "\n"
+
+
+def build_measure_table(name, description, measures):
+    out = [f"table {q(name)}", f"\tlineageTag: {tag('table', name)}"]
+    if description:
+        out.append(f"\tdescription: {json.dumps(description)}")
+    for ms in measures:
+        out.append("")
+        expr = ms["expr"]
+        if "\n" in expr:
+            out.append(f"\tmeasure '{ms['name']}' =")
+            for line in expr.split("\n"):
+                out.append("\t\t\t" + line)
+        else:
+            out.append(f"\tmeasure '{ms['name']}' = {expr}")
+        out.append(f"\t\tformatString: {fmt_string(ms['fmt'])}")
+        out.append(f"\t\tdisplayFolder: {ms['folder']}")
+        out.append(f"\t\tlineageTag: {tag('measure', ms['name'])}")
+        if ms["desc"]:
+            out.append(f"\t\tdescription: {json.dumps(ms['desc'])}")
+
+    out += ["", "\tcolumn _Placeholder", "\t\tdataType: int64", "\t\tisHidden",
+            "\t\tformatString: 0", f"\t\tlineageTag: {tag('column', name, '_Placeholder')}",
+            "\t\tsummarizeBy: none", "\t\tsourceColumn: _Placeholder",
+            "", f"\tpartition {q(name)} = calculated", "\t\tmode: import",
+            "\t\tsource =", '\t\t\t\tROW ( "_Placeholder", 1 )']
+    return "\n".join(out) + "\n"
+
+
+def main():
+    for d in (DEF_DIR, TABLES_DIR, ROLES_DIR):
+        os.makedirs(d, exist_ok=True)
+
+    write(os.path.join(DEF_DIR, "database.tmdl"),
+          "database\n\tcompatibilityLevel: 1604\n")
+
+    write(os.path.join(DEF_DIR, "model.tmdl"), "\n".join([
+        "model Model",
+        "\tculture: en-US",
+        "\tdefaultPowerBIDataSourceVersion: powerBI_V3",
+        "\tdiscourageImplicitMeasures",
+        "\tsourceQueryCulture: en-US",
+        "\tdataAccessOptions",
+        "\t\tlegacyRedirects",
+        "\t\treturnErrorValuesAsNull",
+        "",
+    ]) + "\n")
+
+    write(os.path.join(DEF_DIR, "expressions.tmdl"), "\n".join([
+        'expression DataFolder = "C:\\Projects\\Enterprise Sales Analytics Platform\\data"',
+        "\tlineageTag: " + tag("expression", "DataFolder"),
+        "\tannotation PBI_ResultType = Text",
+        "",
+    ]) + "\n")
+
+    rel_lines = []
+    for (from_table, from_col, to_table, to_col, active, desc) in RELATIONSHIPS:
+        rel_lines.append(f"relationship {tag('rel', from_table, from_col, to_table, to_col)}")
+        rel_lines.append(f"\tfromColumn: {q(from_table)}.{from_col}")
+        rel_lines.append(f"\ttoColumn: {q(to_table)}.{to_col}")
+        if not active:
+            rel_lines.append("\tisActive: false")
+        # integer date keys: no datePartOnly behaviour, and every relationship is single-direction
+        rel_lines.append("\tcrossFilteringBehavior: oneDirection")
+        rel_lines.append("")
+    write(os.path.join(DEF_DIR, "relationships.tmdl"), "\n".join(rel_lines))
+
+    for name, (desc, cols) in TABLES.items():
+        write(os.path.join(TABLES_DIR, f"{name}.tmdl"), build_table(name, desc, cols))
+
+    for name, desc in MEASURE_TABLES.items():
+        ms = [x for x in MEASURES if x["table"] == name]
+        write(os.path.join(TABLES_DIR, f"{name}.tmdl"), build_measure_table(name, desc, ms))
+
+    for name, spec in CALC_TABLES.items():
+        lines = [f"table {q(name)}", f"\tlineageTag: {tag('table', name)}",
+                 f"\tdescription: {json.dumps(spec['description'])}"]
+        for (col, ctype, source) in spec["columns"]:
+            lines += ["", f"\tcolumn {q(col)}", f"\t\tdataType: {TMDL_TYPE[ctype]}",
+                      f"\t\tlineageTag: {tag('column', name, col)}",
+                      "\t\tsummarizeBy: none", f"\t\tsourceColumn: {source}"]
+        lines += ["", f"\tpartition {q(name)} = calculated", "\t\tmode: import",
+                  "\t\tsource =", f"\t\t\t\t{spec['dax']}"]
+        write(os.path.join(TABLES_DIR, f"{name}.tmdl"), "\n".join(lines) + "\n")
+
+    for role, filters in ROLES.items():
+        lines = [f"role {q(role)}", "\tmodelPermission: read", ""]
+        for table, expression in filters:
+            lines.append(f"\ttablePermission {q(table)} = {expression}")
+            lines.append("")
+        write(os.path.join(ROLES_DIR, f"{role}.tmdl"), "\n".join(lines))
+
+    write(os.path.join(MODEL_DIR, "definition.pbism"), json.dumps({"version": "4.0", "settings": {}}, indent=2) + "\n")
+    write(os.path.join(MODEL_DIR, ".platform"), json.dumps({
+        "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+        "metadata": {"type": "SemanticModel", "displayName": "Enterprise_Sales_Analytics"},
+        "config": {"version": "2.0", "logicalId": tag("platform", "model")},
+    }, indent=2) + "\n")
+
+    print(f"Wrote {len(TABLES) + len(MEASURE_TABLES)} tables, {len(RELATIONSHIPS)} relationships, "
+          f"{len(ROLES)} roles, {len(MEASURES)} measures to {MODEL_DIR}")
+
+
+if __name__ == "__main__":
+    main()

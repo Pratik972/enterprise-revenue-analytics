@@ -1,0 +1,196 @@
+table DimDate
+	lineageTag: ea608ab5-db7a-5583-b9b3-c88feb51569a
+	description: "Conformed fiscal + calendar date dimension. Fiscal year starts 1 February."
+	dataCategory: Time
+
+	column DateKey
+		dataType: int64
+		isHidden
+		lineageTag: ee4a8ec1-ebfd-5ca5-bcd2-1c4fdd4357bd
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 84451b96-3062-5294-ab4b-fe8336cec66f
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		displayFolder: Calendar
+		lineageTag: c8cec85a-2af2-5964-9fcb-2726ae56b9bd
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Quarter
+		dataType: string
+		displayFolder: Calendar
+		lineageTag: da3ab34d-9ba4-5082-a7a2-df6a7773ebfd
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	column MonthNumber
+		dataType: int64
+		isHidden
+		displayFolder: Calendar
+		lineageTag: 48a582ce-d853-564c-af12-6035349f1f4e
+		summarizeBy: none
+		sourceColumn: MonthNumber
+
+	column MonthName
+		dataType: string
+		sortByColumn: MonthNumber
+		displayFolder: Calendar
+		lineageTag: 390cace0-5059-58d9-bc14-aea872e2c01c
+		summarizeBy: none
+		sourceColumn: MonthName
+
+	column MonthShort
+		dataType: string
+		sortByColumn: MonthNumber
+		displayFolder: Calendar
+		lineageTag: 8041eedb-04f4-5c3e-8d95-98e103562224
+		summarizeBy: none
+		sourceColumn: MonthShort
+
+	column MonthYear
+		dataType: string
+		sortByColumn: YearMonthSort
+		displayFolder: Calendar
+		lineageTag: 1a62c766-d219-5db7-8fd4-b7c14ca8cda9
+		summarizeBy: none
+		sourceColumn: MonthYear
+
+	column YearMonthSort
+		dataType: int64
+		isHidden
+		displayFolder: Calendar
+		lineageTag: 7e521e99-219a-56d0-a056-e996e967ab3a
+		summarizeBy: none
+		sourceColumn: YearMonthSort
+
+	column DayOfWeek
+		dataType: int64
+		isHidden
+		displayFolder: Calendar
+		lineageTag: fa9d9fde-c956-52cd-bd0d-3d87224b25a0
+		summarizeBy: none
+		sourceColumn: DayOfWeek
+
+	column DayName
+		dataType: string
+		sortByColumn: DayOfWeek
+		displayFolder: Calendar
+		lineageTag: fdea45b1-edcf-5535-9f12-dfb059a0e359
+		summarizeBy: none
+		sourceColumn: DayName
+
+	column IsWeekend
+		dataType: int64
+		isHidden
+		displayFolder: Calendar
+		lineageTag: 75f8a7be-c258-5b36-a1f9-29fee8a1a5ee
+		summarizeBy: none
+		sourceColumn: IsWeekend
+
+	column FiscalYear
+		dataType: int64
+		formatString: 0
+		displayFolder: Fiscal
+		lineageTag: 259e81cf-6647-5387-ad5c-42ed05ae2320
+		summarizeBy: none
+		sourceColumn: FiscalYear
+
+	column FiscalYearLabel
+		dataType: string
+		sortByColumn: FiscalYear
+		displayFolder: Fiscal
+		lineageTag: c7eb6c00-4a31-57f4-b0e1-c428d9745af7
+		summarizeBy: none
+		sourceColumn: FiscalYearLabel
+
+	column FiscalQuarter
+		dataType: int64
+		isHidden
+		displayFolder: Fiscal
+		lineageTag: 4b76ba13-e451-55d2-bfd6-d1297caf5f12
+		summarizeBy: none
+		sourceColumn: FiscalQuarter
+
+	column FiscalQuarterLabel
+		dataType: string
+		sortByColumn: FiscalQuarter
+		displayFolder: Fiscal
+		lineageTag: dfc5541b-77f9-5315-a39e-0a9dca721ba9
+		summarizeBy: none
+		sourceColumn: FiscalQuarterLabel
+
+	column FiscalMonthNumber
+		dataType: int64
+		isHidden
+		displayFolder: Fiscal
+		lineageTag: 6d3f6331-64bb-5192-97c2-4d6448aaae73
+		summarizeBy: none
+		sourceColumn: FiscalMonthNumber
+
+	column FiscalMonthLabel
+		dataType: string
+		sortByColumn: FiscalMonthNumber
+		displayFolder: Fiscal
+		lineageTag: 2ee0cdbf-b2e3-5b71-b127-521424e553c8
+		summarizeBy: none
+		sourceColumn: FiscalMonthLabel
+
+	column FiscalWeek
+		dataType: int64
+		isHidden
+		displayFolder: Fiscal
+		lineageTag: 3600ed93-2c12-563e-bcba-158faea96fa1
+		summarizeBy: none
+		sourceColumn: FiscalWeek
+
+	column IsInActualsScope
+		dataType: int64
+		isHidden
+		displayFolder: Flags
+		lineageTag: 7241ce66-1bf0-5b6c-8023-22d71ffa54ce
+		summarizeBy: none
+		sourceColumn: IsInActualsScope
+
+	column IsForecastPeriod
+		dataType: int64
+		isHidden
+		displayFolder: Flags
+		lineageTag: a9d46ee2-6b9e-5a55-9ef6-9601ac4074e6
+		summarizeBy: none
+		sourceColumn: IsForecastPeriod
+
+	column IsCurrentFiscalYear
+		dataType: int64
+		isHidden
+		displayFolder: Flags
+		lineageTag: f1fdf3ad-a8a1-55f1-a20a-a0a76afd01bc
+		summarizeBy: none
+		sourceColumn: IsCurrentFiscalYear
+
+	column IsLastCompleteFiscalYear
+		dataType: int64
+		isHidden
+		displayFolder: Flags
+		lineageTag: 8adc221e-252f-5160-8e96-0267e88ada7a
+		summarizeBy: none
+		sourceColumn: IsLastCompleteFiscalYear
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document ( File.Contents ( DataFolder & "\DimDate.csv" ), [ Delimiter = ",", Columns = 23, Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),
+					Promoted = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),
+					Typed = Table.TransformColumnTypes ( Promoted, { { "DateKey", Int64.Type }, { "Date", type date }, { "Year", Int64.Type }, { "Quarter", type text }, { "MonthNumber", Int64.Type }, { "MonthName", type text }, { "MonthShort", type text }, { "MonthYear", type text }, { "YearMonthSort", Int64.Type }, { "DayOfWeek", Int64.Type }, { "DayName", type text }, { "IsWeekend", Int64.Type }, { "FiscalYear", Int64.Type }, { "FiscalYearLabel", type text }, { "FiscalQuarter", Int64.Type }, { "FiscalQuarterLabel", type text }, { "FiscalMonthNumber", Int64.Type }, { "FiscalMonthLabel", type text }, { "FiscalWeek", Int64.Type }, { "IsInActualsScope", Int64.Type }, { "IsForecastPeriod", Int64.Type }, { "IsCurrentFiscalYear", Int64.Type }, { "IsLastCompleteFiscalYear", Int64.Type } } ),
+					Selected = Table.SelectColumns ( Typed, { "DateKey", "Date", "Year", "Quarter", "MonthNumber", "MonthName", "MonthShort", "MonthYear", "YearMonthSort", "DayOfWeek", "DayName", "IsWeekend", "FiscalYear", "FiscalYearLabel", "FiscalQuarter", "FiscalQuarterLabel", "FiscalMonthNumber", "FiscalMonthLabel", "FiscalWeek", "IsInActualsScope", "IsForecastPeriod", "IsCurrentFiscalYear", "IsLastCompleteFiscalYear" } )
+				in
+					Selected

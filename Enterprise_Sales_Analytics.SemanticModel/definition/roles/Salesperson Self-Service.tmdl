@@ -1,0 +1,4 @@
+role 'Salesperson Self-Service'
+	modelPermission: read
+
+	tablePermission DimSalesperson = [UPN] = USERPRINCIPALNAME()
