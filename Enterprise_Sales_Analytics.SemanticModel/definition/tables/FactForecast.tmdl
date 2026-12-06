@@ -55,9 +55,10 @@ table FactForecast
 		mode: import
 		source =
 				let
-					Source = Csv.Document ( File.Contents ( DataFolder & "\FactForecast.csv" ), [ Delimiter = ",", Columns = 7, Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),
+					Source = Csv.Document ( File.Contents ( DataFolder & "\FactForecast.csv" ), [ Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),
 					Promoted = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),
-					Typed = Table.TransformColumnTypes ( Promoted, { { "ForecastKey", Int64.Type }, { "FiscalMonthKey", Int64.Type }, { "FiscalYear", Int64.Type }, { "Version", type text }, { "RegionKey", Int64.Type }, { "ChannelKey", Int64.Type }, { "ForecastAmount", Int64.Type } } ),
+					Cleaned = Table.ReplaceValue ( Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames ( Promoted ) ),
+					Typed = Table.TransformColumnTypes ( Cleaned, { { "ForecastKey", Int64.Type }, { "FiscalMonthKey", Int64.Type }, { "FiscalYear", Int64.Type }, { "Version", type text }, { "RegionKey", Int64.Type }, { "ChannelKey", Int64.Type }, { "ForecastAmount", Int64.Type } } ),
 					Selected = Table.SelectColumns ( Typed, { "ForecastKey", "FiscalMonthKey", "FiscalYear", "Version", "RegionKey", "ChannelKey", "ForecastAmount" } )
 				in
 					Selected

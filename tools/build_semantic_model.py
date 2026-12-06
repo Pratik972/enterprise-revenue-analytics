@@ -68,9 +68,10 @@ def m_expr(fname: str, cols) -> str:
     return "\n".join([
         f"{base}let",
         f'{body}Source = Csv.Document ( File.Contents ( DataFolder & "\\{fname}" ), '
-        f'[ Delimiter = ",", Columns = {len(cols)}, Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),',
+        f'[ Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),',
         f"{body}Promoted = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),",
-        f"{body}Typed = Table.TransformColumnTypes ( Promoted, {{ {types} }} ),",
+        f'{body}Cleaned = Table.ReplaceValue ( Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames ( Promoted ) ),',
+        f"{body}Typed = Table.TransformColumnTypes ( Cleaned, {{ {types} }} ),",
         f"{body}Selected = Table.SelectColumns ( Typed, {{ {projected} }} )",
         f"{base}in",
         f"{body}Selected",

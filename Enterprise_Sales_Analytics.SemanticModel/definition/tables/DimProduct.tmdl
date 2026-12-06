@@ -114,9 +114,10 @@ table DimProduct
 		mode: import
 		source =
 				let
-					Source = Csv.Document ( File.Contents ( DataFolder & "\DimProduct.csv" ), [ Delimiter = ",", Columns = 15, Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),
+					Source = Csv.Document ( File.Contents ( DataFolder & "\DimProduct.csv" ), [ Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),
 					Promoted = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),
-					Typed = Table.TransformColumnTypes ( Promoted, { { "ProductKey", Int64.Type }, { "SKU", type text }, { "ProductName", type text }, { "Category", type text }, { "SubCategory", type text }, { "ProductFamily", type text }, { "LifecycleStage", type text }, { "ABCClass", type text }, { "ListPrice", Int64.Type }, { "StandardCost", Int64.Type }, { "LaunchDate", type date }, { "IsActive", Int64.Type }, { "StrategicFlag", Int64.Type }, { "LifetimeRevenue", Int64.Type }, { "LifetimeGrossProfit", Int64.Type } } ),
+					Cleaned = Table.ReplaceValue ( Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames ( Promoted ) ),
+					Typed = Table.TransformColumnTypes ( Cleaned, { { "ProductKey", Int64.Type }, { "SKU", type text }, { "ProductName", type text }, { "Category", type text }, { "SubCategory", type text }, { "ProductFamily", type text }, { "LifecycleStage", type text }, { "ABCClass", type text }, { "ListPrice", Int64.Type }, { "StandardCost", Int64.Type }, { "LaunchDate", type date }, { "IsActive", Int64.Type }, { "StrategicFlag", Int64.Type }, { "LifetimeRevenue", Int64.Type }, { "LifetimeGrossProfit", Int64.Type } } ),
 					Selected = Table.SelectColumns ( Typed, { "ProductKey", "SKU", "ProductName", "Category", "SubCategory", "ProductFamily", "LifecycleStage", "ABCClass", "ListPrice", "StandardCost", "LaunchDate", "IsActive", "StrategicFlag", "LifetimeRevenue", "LifetimeGrossProfit" } )
 				in
 					Selected

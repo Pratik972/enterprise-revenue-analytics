@@ -77,9 +77,10 @@ table FactOrders
 		mode: import
 		source =
 				let
-					Source = Csv.Document ( File.Contents ( DataFolder & "\FactOrders.csv" ), [ Delimiter = ",", Columns = 10, Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),
+					Source = Csv.Document ( File.Contents ( DataFolder & "\FactOrders.csv" ), [ Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),
 					Promoted = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),
-					Typed = Table.TransformColumnTypes ( Promoted, { { "OrderKey", Int64.Type }, { "OrderNumber", type text }, { "CreatedDateKey", Int64.Type }, { "ClosedDateKey", Int64.Type }, { "CustomerKey", Int64.Type }, { "SalespersonKey", Int64.Type }, { "RegionKey", Int64.Type }, { "ChannelKey", Int64.Type }, { "Amount", Int64.Type }, { "FiscalYear", Int64.Type } } ),
+					Cleaned = Table.ReplaceValue ( Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames ( Promoted ) ),
+					Typed = Table.TransformColumnTypes ( Cleaned, { { "OrderKey", Int64.Type }, { "OrderNumber", type text }, { "CreatedDateKey", Int64.Type }, { "ClosedDateKey", Int64.Type }, { "CustomerKey", Int64.Type }, { "SalespersonKey", Int64.Type }, { "RegionKey", Int64.Type }, { "ChannelKey", Int64.Type }, { "Amount", Int64.Type }, { "FiscalYear", Int64.Type } } ),
 					Selected = Table.SelectColumns ( Typed, { "OrderKey", "OrderNumber", "CreatedDateKey", "ClosedDateKey", "CustomerKey", "SalespersonKey", "RegionKey", "ChannelKey", "Amount", "FiscalYear" } )
 				in
 					Selected

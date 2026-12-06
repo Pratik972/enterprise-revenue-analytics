@@ -143,9 +143,10 @@ table FactOpportunity
 		mode: import
 		source =
 				let
-					Source = Csv.Document ( File.Contents ( DataFolder & "\FactOpportunity.csv" ), [ Delimiter = ",", Columns = 19, Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),
+					Source = Csv.Document ( File.Contents ( DataFolder & "\FactOpportunity.csv" ), [ Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),
 					Promoted = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),
-					Typed = Table.TransformColumnTypes ( Promoted, { { "OpportunityKey", Int64.Type }, { "OpportunityNumber", type text }, { "CreatedDateKey", Int64.Type }, { "ClosedDateKey", Int64.Type }, { "ExpectedCloseDateKey", Int64.Type }, { "CustomerKey", Int64.Type }, { "SalespersonKey", Int64.Type }, { "RegionKey", Int64.Type }, { "ChannelKey", Int64.Type }, { "ProductKey", Int64.Type }, { "Stage", type text }, { "StageOrder", Int64.Type }, { "Status", type text }, { "Amount", Int64.Type }, { "Probability", type number }, { "CycleDays", Int64.Type }, { "LossReason", type text }, { "ForecastCategory", type text }, { "FiscalYear", Int64.Type } } ),
+					Cleaned = Table.ReplaceValue ( Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames ( Promoted ) ),
+					Typed = Table.TransformColumnTypes ( Cleaned, { { "OpportunityKey", Int64.Type }, { "OpportunityNumber", type text }, { "CreatedDateKey", Int64.Type }, { "ClosedDateKey", Int64.Type }, { "ExpectedCloseDateKey", Int64.Type }, { "CustomerKey", Int64.Type }, { "SalespersonKey", Int64.Type }, { "RegionKey", Int64.Type }, { "ChannelKey", Int64.Type }, { "ProductKey", Int64.Type }, { "Stage", type text }, { "StageOrder", Int64.Type }, { "Status", type text }, { "Amount", Int64.Type }, { "Probability", type number }, { "CycleDays", Int64.Type }, { "LossReason", type text }, { "ForecastCategory", type text }, { "FiscalYear", Int64.Type } } ),
 					Selected = Table.SelectColumns ( Typed, { "OpportunityKey", "OpportunityNumber", "CreatedDateKey", "ClosedDateKey", "ExpectedCloseDateKey", "CustomerKey", "SalespersonKey", "RegionKey", "ChannelKey", "ProductKey", "Stage", "StageOrder", "Status", "Amount", "Probability", "CycleDays", "LossReason", "ForecastCategory", "FiscalYear" } )
 				in
 					Selected

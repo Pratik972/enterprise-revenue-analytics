@@ -389,8 +389,17 @@ def check_csv_columns():
         if missing:
             fail("csv", f"{name}.csv is missing modelled columns: {sorted(missing)}")
             bad += 1
+        tmdl_path = os.path.join(MODEL_DIR, "definition", "tables", f"{name}.tmdl")
+        if os.path.exists(tmdl_path):
+            tmdl = open(tmdl_path, encoding="utf-8").read()
+            if re.search(r"Columns\s*=\s*\d+", tmdl):
+                fail("csv", f"{name}.tmdl pins a fixed Csv.Document field count, which truncates the extract")
+                bad += 1
+            if "Replacer.ReplaceValue" not in tmdl:
+                fail("csv", f"{name}.tmdl does not blank-to-null before typing non-nullable columns")
+                bad += 1
     if not bad:
-        ok("csv", f"all modelled columns exist in their source extracts")
+        ok("csv", "every extract matches its partition: all columns present, no fixed field count, blanks nulled")
 
 
 # ---------------------------------------------------------------------------

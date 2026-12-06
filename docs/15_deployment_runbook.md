@@ -34,7 +34,7 @@ PASS  project entry files use the correct Fabric schema families and resolve to 
 PASS  24 TMDL files use /// descriptions and no unsupported properties
 PASS  220 report field references resolve to the semantic model
 PASS  99 measures pass delimiter and reference checks
-PASS  all modelled columns exist in their source extracts
+PASS  every extract matches its partition: all columns present, no fixed field count, blanks nulled
 PASS  32 relationships: single-direction, star-shaped, no ambiguity
 PASS  32 foreign keys verified: zero orphan rows
 PASS  revenue reconciles: $549,756,717 across FY2023-FY2027 YTD (0.0000% drift)

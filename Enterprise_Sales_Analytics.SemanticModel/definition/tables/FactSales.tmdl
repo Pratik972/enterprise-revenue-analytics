@@ -149,9 +149,10 @@ table FactSales
 		mode: import
 		source =
 				let
-					Source = Csv.Document ( File.Contents ( DataFolder & "\FactSales.csv" ), [ Delimiter = ",", Columns = 20, Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),
+					Source = Csv.Document ( File.Contents ( DataFolder & "\FactSales.csv" ), [ Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),
 					Promoted = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),
-					Typed = Table.TransformColumnTypes ( Promoted, { { "SalesLineKey", Int64.Type }, { "OrderKey", Int64.Type }, { "OrderNumber", type text }, { "OrderDateKey", Int64.Type }, { "CustomerKey", Int64.Type }, { "ProductKey", Int64.Type }, { "SalespersonKey", Int64.Type }, { "RegionKey", Int64.Type }, { "ChannelKey", Int64.Type }, { "PromotionKey", Int64.Type }, { "Quantity", Int64.Type }, { "UnitListPrice", Int64.Type }, { "GrossListAmount", Int64.Type }, { "DiscountAmount", Int64.Type }, { "NetRevenue", Int64.Type }, { "ProductCost", Int64.Type }, { "FreightCost", Int64.Type }, { "PromoInvestment", Int64.Type }, { "DealType", type text }, { "FiscalYear", Int64.Type } } ),
+					Cleaned = Table.ReplaceValue ( Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames ( Promoted ) ),
+					Typed = Table.TransformColumnTypes ( Cleaned, { { "SalesLineKey", Int64.Type }, { "OrderKey", Int64.Type }, { "OrderNumber", type text }, { "OrderDateKey", Int64.Type }, { "CustomerKey", Int64.Type }, { "ProductKey", Int64.Type }, { "SalespersonKey", Int64.Type }, { "RegionKey", Int64.Type }, { "ChannelKey", Int64.Type }, { "PromotionKey", Int64.Type }, { "Quantity", Int64.Type }, { "UnitListPrice", Int64.Type }, { "GrossListAmount", Int64.Type }, { "DiscountAmount", Int64.Type }, { "NetRevenue", Int64.Type }, { "ProductCost", Int64.Type }, { "FreightCost", Int64.Type }, { "PromoInvestment", Int64.Type }, { "DealType", type text }, { "FiscalYear", Int64.Type } } ),
 					Selected = Table.SelectColumns ( Typed, { "SalesLineKey", "OrderKey", "OrderNumber", "OrderDateKey", "CustomerKey", "ProductKey", "SalespersonKey", "RegionKey", "ChannelKey", "PromotionKey", "Quantity", "UnitListPrice", "GrossListAmount", "DiscountAmount", "NetRevenue", "ProductCost", "FreightCost", "PromoInvestment", "DealType", "FiscalYear" } )
 				in
 					Selected

@@ -82,9 +82,10 @@ table FactCustomerActivity
 		mode: import
 		source =
 				let
-					Source = Csv.Document ( File.Contents ( DataFolder & "\FactCustomerActivity.csv" ), [ Delimiter = ",", Columns = 10, Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),
+					Source = Csv.Document ( File.Contents ( DataFolder & "\FactCustomerActivity.csv" ), [ Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),
 					Promoted = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),
-					Typed = Table.TransformColumnTypes ( Promoted, { { "ActivityKey", Int64.Type }, { "MonthDateKey", Int64.Type }, { "CustomerKey", Int64.Type }, { "WebSessions", Int64.Type }, { "SupportTickets", Int64.Type }, { "AvgResolutionHours", type number }, { "CSATScore", type number }, { "DaysSinceLastOrder", Int64.Type }, { "IsChurnEvent", Int64.Type }, { "FiscalYear", Int64.Type } } ),
+					Cleaned = Table.ReplaceValue ( Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames ( Promoted ) ),
+					Typed = Table.TransformColumnTypes ( Cleaned, { { "ActivityKey", Int64.Type }, { "MonthDateKey", Int64.Type }, { "CustomerKey", Int64.Type }, { "WebSessions", Int64.Type }, { "SupportTickets", Int64.Type }, { "AvgResolutionHours", type number }, { "CSATScore", type number }, { "DaysSinceLastOrder", Int64.Type }, { "IsChurnEvent", Int64.Type }, { "FiscalYear", Int64.Type } } ),
 					Selected = Table.SelectColumns ( Typed, { "ActivityKey", "MonthDateKey", "CustomerKey", "WebSessions", "SupportTickets", "AvgResolutionHours", "CSATScore", "DaysSinceLastOrder", "IsChurnEvent", "FiscalYear" } )
 				in
 					Selected

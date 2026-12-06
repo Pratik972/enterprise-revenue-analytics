@@ -82,9 +82,10 @@ table DimSalesperson
 		mode: import
 		source =
 				let
-					Source = Csv.Document ( File.Contents ( DataFolder & "\DimSalesperson.csv" ), [ Delimiter = ",", Columns = 11, Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),
+					Source = Csv.Document ( File.Contents ( DataFolder & "\DimSalesperson.csv" ), [ Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv ] ),
 					Promoted = Table.PromoteHeaders ( Source, [ PromoteAllScalars = true ] ),
-					Typed = Table.TransformColumnTypes ( Promoted, { { "SalespersonKey", Int64.Type }, { "EmployeeID", type text }, { "SalespersonName", type text }, { "Role", type text }, { "ManagerName", type text }, { "HomeTerritory", type text }, { "Region", type text }, { "HireDate", type date }, { "AnnualQuota", Int64.Type }, { "UPN", type text }, { "IsActive", Int64.Type } } ),
+					Cleaned = Table.ReplaceValue ( Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames ( Promoted ) ),
+					Typed = Table.TransformColumnTypes ( Cleaned, { { "SalespersonKey", Int64.Type }, { "EmployeeID", type text }, { "SalespersonName", type text }, { "Role", type text }, { "ManagerName", type text }, { "HomeTerritory", type text }, { "Region", type text }, { "HireDate", type date }, { "AnnualQuota", Int64.Type }, { "UPN", type text }, { "IsActive", Int64.Type } } ),
 					Selected = Table.SelectColumns ( Typed, { "SalespersonKey", "EmployeeID", "SalespersonName", "Role", "ManagerName", "HomeTerritory", "Region", "HireDate", "AnnualQuota", "UPN", "IsActive" } )
 				in
 					Selected
