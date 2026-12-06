@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-Release gate for the platform. Runs eight checks and exits non-zero on failure.
+Release gate for the platform. Runs nine checks and exits non-zero on failure.
 
   1  JSON syntax on every PBIP artefact
   2  PBIR files validate against the official Microsoft JSON schemas
+  2b .pbip / definition.pbir / definition.pbism use Desktop-accepted schema families
   3  every report field reference resolves to a model column or measure
   4  DAX static checks: balanced delimiters, no unknown table/column/measure references
   5  every modelled column exists in its source CSV
@@ -167,6 +168,79 @@ def check_schemas():
             fail("schema", f"{os.path.relpath(path, ROOT)} :: {exc}")
     if validated and not any(f.startswith("[schema]") for f in failures):
         ok("schema", f"{validated} PBIR files validate against Microsoft's schemas")
+
+
+# ---------------------------------------------------------------------------
+# 2b: PBIP entry files. Desktop refuses the whole project when a schema family
+#     or required key is wrong, so the gate enforces the exact patterns.
+# ---------------------------------------------------------------------------
+PBIP_SCHEMA = re.compile(
+    r"^https://developer\.microsoft\.com/json-schemas/fabric/pbip/pbipProperties/1\.\d+\.\d+/schema\.json$")
+PBIR_SCHEMA = re.compile(
+    r"^https://developer\.microsoft\.com/json-schemas/fabric/item/report/definitionProperties/\d+\.\d+\.\d+/schema\.json$")
+PBISM_SCHEMA = re.compile(
+    r"^https://developer\.microsoft\.com/json-schemas/fabric/item/semanticModel/definitionProperties/\d+\.\d+\.\d+/schema\.json$")
+
+
+def check_project_entry():
+    pbip_path = os.path.join(ROOT, "Enterprise_Sales_Analytics.pbip")
+    if not os.path.exists(pbip_path):
+        fail("pbip", "Enterprise_Sales_Analytics.pbip is missing")
+        return
+    pbip = json.load(open(pbip_path, encoding="utf-8"))
+
+    schema = pbip.get("$schema", "")
+    if not PBIP_SCHEMA.match(schema):
+        fail("pbip", f".pbip $schema is not a pbipProperties/1.x.y URL: {schema!r}")
+    if pbip.get("version") != "1.0":
+        fail("pbip", f".pbip version must be '1.0', got {pbip.get('version')!r}")
+
+    reports = [a["report"]["path"] for a in pbip.get("artifacts", []) if "report" in a]
+    if len(reports) != 1:
+        fail("pbip", f".pbip must declare exactly one report artifact, found {len(reports)}")
+    for rel in reports:
+        report_dir = os.path.join(ROOT, rel)
+        if not os.path.isdir(report_dir):
+            fail("pbip", f".pbip report path does not exist: {rel}")
+            continue
+
+        pbir_path = os.path.join(report_dir, "definition.pbir")
+        if not os.path.exists(pbir_path):
+            fail("pbip", f"{rel}/definition.pbir is missing")
+            continue
+        pbir = json.load(open(pbir_path, encoding="utf-8"))
+        if not PBIR_SCHEMA.match(pbir.get("$schema", "")):
+            fail("pbip", f"definition.pbir $schema is not a definitionProperties URL: {pbir.get('$schema')!r}")
+
+        by_path = (pbir.get("datasetReference") or {}).get("byPath", {}).get("path")
+        if not by_path:
+            fail("bpip", "definition.pbir needs datasetReference.byPath so Desktop opens the model in edit mode")
+            continue
+        model_dir = os.path.normpath(os.path.join(report_dir, by_path))
+        if not os.path.isdir(model_dir):
+            fail("pbip", f"definition.pbir byPath does not resolve to a folder: {by_path}")
+            continue
+
+        pbism_path = os.path.join(model_dir, "definition.pbism")
+        if not os.path.exists(pbism_path):
+            fail("pbip", f"{os.path.basename(model_dir)}/definition.pbism is missing")
+            continue
+        pbism = json.load(open(pbism_path, encoding="utf-8"))
+        if not PBISM_SCHEMA.match(pbism.get("$schema", "")):
+            fail("pbip", f"definition.pbism $schema is not a definitionProperties URL: {pbism.get('$schema')!r}")
+        try:
+            major = int(str(pbism.get("version", "0")).split(".")[0])
+        except ValueError:
+            major = 0
+        if major < 4:
+            fail("pbip", f"definition.pbism version {pbism.get('version')!r} cannot hold a TMDL definition (needs 4.0+)")
+        if not os.path.isdir(os.path.join(model_dir, "definition")):
+            fail("pbip", "semantic model has no definition/ folder for its TMDL")
+        if not os.path.isdir(os.path.join(report_dir, "definition", "pages")):
+            fail("pbip", "report has no definition/pages/ folder")
+
+    if not any(f.startswith("[pbip]") for f in failures):
+        ok("pbip", "project entry files use the correct Fabric schema families and resolve to the model")
 
 
 # ---------------------------------------------------------------------------
@@ -384,6 +458,7 @@ def main():
     print("Enterprise Revenue & Sales Analytics Platform - release gate\n")
     check_json_syntax()
     check_schemas()
+    check_project_entry()
     check_report_references()
     check_dax()
     check_csv_columns()

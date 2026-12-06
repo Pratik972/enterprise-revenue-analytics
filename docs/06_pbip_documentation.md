@@ -94,12 +94,29 @@ that every field reference resolves to a real model object.
 ```
 PASS  186 PBIP JSON files parse cleanly
 PASS  183 PBIR files validate against Microsoft's schemas
+PASS  project entry files use the correct Fabric schema families and resolve to the model
 PASS  220 report field references resolve to the semantic model
 ```
 
 Schema validation catches the class of error that otherwise only appears as
 "Power BI cannot open this file": a misnamed property, a `legend` on a container
 instead of a visual, an invalid enum.
+
+The three project entry files use three *different* schema families, and Desktop
+rejects the project at the shredder stage - before it reads a single TMDL file - when
+one is wrong:
+
+| File | Schema family |
+|---|---|
+| `*.pbip` | `fabric/pbip/pbipProperties/1.0.0/schema.json` |
+| `definition.pbir` | `fabric/item/report/definitionProperties/2.0.0/schema.json` |
+| `definition.pbism` | `fabric/item/semanticModel/definitionProperties/1.0.0/schema.json` |
+
+The gate therefore asserts each entry file's `$schema` against those patterns, that the
+`.pbip` declares exactly one report artifact, that its path exists, and that the report's
+`datasetReference.byPath` resolves to a folder containing `definition.pbism` and the
+`definition/` TMDL directory. Schema-only validation of `definition/` is not enough:
+every PBIR file can be perfect while the shortcut file that opens them is malformed.
 
 ## 6. Known PBIP constraints
 
