@@ -77,10 +77,24 @@ def m_expr(fname: str, cols) -> str:
     ])
 
 
+def doc_comment(text, indent="\t", width=100):
+    """TMDL descriptions are /// doc comments immediately above the declaration."""
+    prefix = indent + "/// "
+    lines, current = [], ""
+    for word in text.split():
+        candidate = (current + " " + word).strip()
+        if current and len(prefix) + len(candidate) > width:
+            lines.append(prefix + current)
+            current = word
+        else:
+            current = candidate
+    lines.append(prefix + current)
+    return lines
+
+
 def build_table(name, description, columns):
-    out = [f"table {q(name)}", f"\tlineageTag: {tag('table', name)}"]
-    if description:
-        out.append(f"\tdescription: {json.dumps(description)}")
+    out = doc_comment(description, indent="") if description else []
+    out += [f"table {q(name)}", f"\tlineageTag: {tag('table', name)}"]
     if name == "DimDate":
         out.append("\tdataCategory: Time")
 
@@ -109,11 +123,12 @@ def build_table(name, description, columns):
 
 
 def build_measure_table(name, description, measures):
-    out = [f"table {q(name)}", f"\tlineageTag: {tag('table', name)}"]
-    if description:
-        out.append(f"\tdescription: {json.dumps(description)}")
+    out = doc_comment(description, indent="") if description else []
+    out += [f"table {q(name)}", f"\tlineageTag: {tag('table', name)}"]
     for ms in measures:
         out.append("")
+        if ms["desc"]:
+            out += doc_comment(ms["desc"])
         expr = ms["expr"]
         if "\n" in expr:
             out.append(f"\tmeasure '{ms['name']}' =")
@@ -124,8 +139,6 @@ def build_measure_table(name, description, measures):
         out.append(f"\t\tformatString: {fmt_string(ms['fmt'])}")
         out.append(f"\t\tdisplayFolder: {ms['folder']}")
         out.append(f"\t\tlineageTag: {tag('measure', ms['name'])}")
-        if ms["desc"]:
-            out.append(f"\t\tdescription: {json.dumps(ms['desc'])}")
 
     out += ["", "\tcolumn _Placeholder", "\t\tdataType: int64", "\t\tisHidden",
             "\t\tformatString: 0", f"\t\tlineageTag: {tag('column', name, '_Placeholder')}",
@@ -133,7 +146,6 @@ def build_measure_table(name, description, measures):
             "", f"\tpartition {q(name)} = calculated", "\t\tmode: import",
             "\t\tsource =", '\t\t\t\tROW ( "_Placeholder", 1 )']
     return "\n".join(out) + "\n"
-
 
 def main():
     for d in (DEF_DIR, TABLES_DIR, ROLES_DIR):
@@ -181,8 +193,8 @@ def main():
         write(os.path.join(TABLES_DIR, f"{name}.tmdl"), build_measure_table(name, desc, ms))
 
     for name, spec in CALC_TABLES.items():
-        lines = [f"table {q(name)}", f"\tlineageTag: {tag('table', name)}",
-                 f"\tdescription: {json.dumps(spec['description'])}"]
+        lines = doc_comment(spec["description"], indent="") + [
+            f"table {q(name)}", f"\tlineageTag: {tag('table', name)}"]
         for (col, ctype, source) in spec["columns"]:
             lines += ["", f"\tcolumn {q(col)}", f"\t\tdataType: {TMDL_TYPE[ctype]}",
                       f"\t\tlineageTag: {tag('column', name, col)}",
@@ -198,7 +210,11 @@ def main():
             lines.append("")
         write(os.path.join(ROLES_DIR, f"{role}.tmdl"), "\n".join(lines))
 
-    write(os.path.join(MODEL_DIR, "definition.pbism"), json.dumps({"version": "4.0", "settings": {}}, indent=2) + "\n")
+    write(os.path.join(MODEL_DIR, "definition.pbism"), json.dumps({
+        "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/semanticModel/definitionProperties/1.0.0/schema.json",
+        "version": "4.2",
+        "settings": {},
+    }, indent=2) + "\n")
     write(os.path.join(MODEL_DIR, ".platform"), json.dumps({
         "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
         "metadata": {"type": "SemanticModel", "displayName": "Enterprise_Sales_Analytics"},

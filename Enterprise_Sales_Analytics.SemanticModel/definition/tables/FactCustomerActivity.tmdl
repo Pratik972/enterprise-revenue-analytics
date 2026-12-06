@@ -1,6 +1,6 @@
+/// Monthly customer engagement, service quality and churn events.
 table FactCustomerActivity
 	lineageTag: bad09b54-8da5-5276-953d-14d62dc0c53f
-	description: "Monthly customer engagement, service quality and churn events."
 
 	column ActivityKey
 		dataType: int64

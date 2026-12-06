@@ -95,6 +95,7 @@ that every field reference resolves to a real model object.
 PASS  186 PBIP JSON files parse cleanly
 PASS  183 PBIR files validate against Microsoft's schemas
 PASS  project entry files use the correct Fabric schema families and resolve to the model
+PASS  24 TMDL files use /// descriptions and no unsupported properties
 PASS  220 report field references resolve to the semantic model
 ```
 
@@ -117,6 +118,22 @@ The gate therefore asserts each entry file's `$schema` against those patterns, t
 `datasetReference.byPath` resolves to a folder containing `definition.pbism` and the
 `definition/` TMDL directory. Schema-only validation of `definition/` is not enough:
 every PBIR file can be perfect while the shortcut file that opens them is malformed.
+
+TMDL has no `description` property. Descriptions are first-class `///` doc comments that sit
+immediately above the declaration they document, at the same indentation, with no blank line
+between them and no indentation at the document root:
+
+```tmdl
+/// Route to market (direct / indirect).
+table DimChannel
+
+    /// Net revenue after discounts, order-line grain.
+    measure 'Total Revenue' = SUM ( FactSales[NetRevenue] )
+```
+
+Writing `description: "..."` parses as an unknown keyword and Desktop refuses the model with
+`TMDL Format Error - UnknownKeyword`. The gate rejects that property and checks that every
+`///` block is followed immediately by a declaration at matching indentation.
 
 ## 6. Known PBIP constraints
 

@@ -1,54 +1,56 @@
+/// Dedicated business measure table (no data columns).
 table 'Sales Measures'
 	lineageTag: 93e9df78-3af2-5e24-abae-6bc0bbf6cd85
-	description: "Dedicated business measure table (no data columns)."
 
+	/// Net revenue after discounts, order-line grain. Vectorised SUM - the base of every ratio.
 	measure 'Total Revenue' = SUM ( FactSales[NetRevenue] )
 		formatString: $#,0
 		displayFolder: 00 Executive KPIs
 		lineageTag: 8a7574ee-6459-5352-bbc1-c03cd64364f6
-		description: "Net revenue after discounts, order-line grain. Vectorised SUM - the base of every ratio."
 
+	/// Net revenue less product cost of goods sold.
 	measure 'Gross Profit' = [Total Revenue] - [COGS]
 		formatString: $#,0
 		displayFolder: 00 Executive KPIs
 		lineageTag: e12783ee-1749-538d-b4d3-3339680041c7
-		description: "Net revenue less product cost of goods sold."
 
+	/// Ratio of sums, never an average of row-level margins.
 	measure 'Gross Margin %' = DIVIDE ( [Gross Profit], [Total Revenue] )
 		formatString: 0.0%
 		displayFolder: 00 Executive KPIs
 		lineageTag: bcce10fd-c335-5eab-a106-931390cd4d43
-		description: "Ratio of sums, never an average of row-level margins."
 
+	/// Gross profit less allocated operating expense (documented 28% of revenue assumption).
 	measure 'Net Profit' = [Gross Profit] - [Operating Expense Allocation]
 		formatString: $#,0
 		displayFolder: 00 Executive KPIs
 		lineageTag: 17b7c0ae-f0ad-5964-ae34-cfd34a367d2e
-		description: "Gross profit less allocated operating expense (documented 28% of revenue assumption)."
 
 	measure 'Net Margin %' = DIVIDE ( [Net Profit], [Total Revenue] )
 		formatString: 0.0%
 		displayFolder: 00 Executive KPIs
 		lineageTag: 2e29fbea-a78f-5686-988c-393e21f72559
 
+	/// Planning allocation for S&M, R&D and G&A at 28% of revenue. Replace with GL actuals when
+	/// available.
 	measure 'Operating Expense Allocation' = [Total Revenue] * 0.28
 		formatString: $#,0
 		displayFolder: 00 Executive KPIs
 		lineageTag: 0a6a4516-fa51-59da-a9b3-e499f17040f9
-		description: "Planning allocation for S&M, R&D and G&A at 28% of revenue. Replace with GL actuals when available."
 
+	/// Same-period-last-year comparison on the fiscal calendar.
 	measure 'Revenue YoY %' = DIVIDE ( [Total Revenue] - [Revenue LY], [Revenue LY] )
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: 00 Executive KPIs
 		lineageTag: 65bae9e5-26aa-5c3d-81d5-bee1c8b816a2
-		description: "Same-period-last-year comparison on the fiscal calendar."
 
+	/// Actual versus the committed plan at the same grain.
 	measure 'Revenue vs Plan %' = DIVIDE ( [Total Revenue] - [Plan Amount], [Plan Amount] )
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: 00 Executive KPIs
 		lineageTag: bc7f5938-8eef-5345-8aa1-6b68ede6235e
-		description: "Actual versus the committed plan at the same grain."
 
+	/// Composite 0-100 health index: growth 30%, margin 30%, retention 25%, forecast 15%.
 	measure 'Executive Health Score' =
 			VAR GrowthScore = MIN ( 100, MAX ( 0, 50 + [Revenue YoY %] * 250 ) )
 			VAR MarginScore = MIN ( 100, MAX ( 0, 50 + ( [Gross Margin %] - 0.40 ) * 400 ) )
@@ -59,8 +61,8 @@ table 'Sales Measures'
 		formatString: 0
 		displayFolder: 00 Executive KPIs
 		lineageTag: 2bbd4d54-8055-5eca-a819-80a26d8155b0
-		description: "Composite 0-100 health index: growth 30%, margin 30%, retention 25%, forecast 15%."
 
+	/// Dynamic executive narrative used in the page-1 brief and page-8 decision centre.
 	measure 'Executive Narrative' =
 			VAR Rev = [Total Revenue]
 			VAR YoY = [Revenue YoY %]
@@ -76,13 +78,13 @@ table 'Sales Measures'
 		formatString: @
 		displayFolder: 00 Executive KPIs
 		lineageTag: c898c8ed-b80b-5470-8a89-6351e826bf92
-		description: "Dynamic executive narrative used in the page-1 brief and page-8 decision centre."
 
 	measure 'Revenue per Salesperson' = DIVIDE ( [Total Revenue], CALCULATE ( DISTINCTCOUNT ( DimSalesperson[SalespersonKey] ), FactSales ) )
 		formatString: $#,0
 		displayFolder: 00 Executive KPIs
 		lineageTag: fc999475-ad7f-548f-a9ec-8273cad455f1
 
+	/// Dynamic page title driven by the slicer context.
 	measure 'Page Title' =
 			VAR FilteredRegion = SELECTEDVALUE ( DimRegion[Region], "All Regions" )
 			VAR FilteredYear = SELECTEDVALUE ( DimDate[FiscalYearLabel], "All Years" )
@@ -90,13 +92,12 @@ table 'Sales Measures'
 		formatString: @
 		displayFolder: 00 Executive KPIs
 		lineageTag: 9890f736-a81e-558f-bd7e-23cbc87654f9
-		description: "Dynamic page title driven by the slicer context."
 
+	/// Standard product cost, escalated by the FY cost curve.
 	measure 'COGS' = SUM ( FactSales[ProductCost] )
 		formatString: $#,0
 		displayFolder: 01 Revenue
 		lineageTag: 46f2995d-5d01-517c-af04-0088ffc15a0e
-		description: "Standard product cost, escalated by the FY cost curve."
 
 	measure 'Order Count' = DISTINCTCOUNT ( FactSales[OrderNumber] )
 		formatString: #,0
@@ -128,11 +129,11 @@ table 'Sales Measures'
 		displayFolder: 01 Revenue
 		lineageTag: c401d1ce-9961-55b4-b5c0-60a5f3459637
 
+	/// Fiscal-year-to-date because DimDate is marked as the date table with a February year start.
 	measure 'Revenue YTD' = CALCULATE ( [Total Revenue], DATESYTD ( DimDate[Date] ) )
 		formatString: $#,0
 		displayFolder: 01 Revenue
 		lineageTag: fd19fbfb-9806-5011-96a9-8a35256fb232
-		description: "Fiscal-year-to-date because DimDate is marked as the date table with a February year start."
 
 	measure 'Revenue LY' = CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
 		formatString: $#,0
@@ -154,11 +155,11 @@ table 'Sales Measures'
 		displayFolder: 01 Revenue
 		lineageTag: fbba80a5-6053-5181-8677-9e94f5e9fdc6
 
+	/// Gross-to-net leakage: the single largest driver of the margin decline.
 	measure 'Discount %' = DIVIDE ( [Discount Amount], SUM ( FactSales[GrossListAmount] ) )
 		formatString: 0.0%
 		displayFolder: 01 Revenue
 		lineageTag: e88e2d48-e181-53e0-bb42-4c086aa04a15
-		description: "Gross-to-net leakage: the single largest driver of the margin decline."
 
 	measure 'Gross List Value' = SUM ( FactSales[GrossListAmount] )
 		formatString: $#,0
@@ -206,6 +207,7 @@ table 'Sales Measures'
 		displayFolder: 02 Growth
 		lineageTag: fb2d5170-7677-5383-a206-95f5ceb21866
 
+	/// Three-year compound annual growth at the selected grain.
 	measure 'Revenue CAGR 3Y' =
 			VAR EndRevenue = [Total Revenue]
 			VAR StartDate = DATE ( YEAR ( MAX ( DimDate[Date] ) ) - 3, MONTH ( MAX ( DimDate[Date] ) ), 1 )
@@ -214,31 +216,30 @@ table 'Sales Measures'
 		formatString: 0.0%
 		displayFolder: 02 Growth
 		lineageTag: 04e8dc9d-3b46-52d7-b251-a662125ca4f6
-		description: "Three-year compound annual growth at the selected grain."
 
+	/// Share of total YoY growth delivered by the selected region - the 'who drove growth' question.
 	measure 'Growth Contribution' = DIVIDE ( [Total Revenue] - [Revenue LY], CALCULATE ( [Total Revenue] - [Revenue LY], ALL ( DimRegion ) ) )
 		formatString: 0.0%
 		displayFolder: 02 Growth
 		lineageTag: 13c66e65-8ee0-56c1-aa5d-896bb415b74c
-		description: "Share of total YoY growth delivered by the selected region - the 'who drove growth' question."
 
+	/// Growth bought per point of extra discount. Below 1.0 means discount is destroying value.
 	measure 'Revenue Growth per Discount Point' = DIVIDE ( [Revenue YoY %], CALCULATE ( [Discount %] ) - CALCULATE ( [Discount %], SAMEPERIODLASTYEAR ( DimDate[Date] ) ) )
 		formatString: 0.0
 		displayFolder: 02 Growth
 		lineageTag: 0676e239-001d-5366-80e2-c8bd783c67b2
-		description: "Growth bought per point of extra discount. Below 1.0 means discount is destroying value."
 
+	/// Category share of revenue at the current filter context.
 	measure 'Revenue Mix Shift' = DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], ALL ( DimProduct[Category] ) ) )
 		formatString: 0.0%
 		displayFolder: 02 Growth
 		lineageTag: dae3f97c-71ce-5228-aaeb-65556a1702f7
-		description: "Category share of revenue at the current filter context."
 
+	/// Gross profit after freight and promotion investment.
 	measure 'Contribution Margin' = [Total Revenue] - [COGS] - SUM ( FactSales[FreightCost] ) - SUM ( FactSales[PromoInvestment] )
 		formatString: $#,0
 		displayFolder: 03 Profitability
 		lineageTag: eea3d0d1-a5b3-5413-a797-1ab2d58c1b2e
-		description: "Gross profit after freight and promotion investment."
 
 	measure 'Contribution Margin %' = DIVIDE ( [Contribution Margin], [Total Revenue] )
 		formatString: 0.0%
@@ -255,27 +256,28 @@ table 'Sales Measures'
 		displayFolder: 03 Profitability
 		lineageTag: e8ac5809-4d12-56b2-b1b4-f09f54e4608f
 
+	/// Contribution margin generated per dollar of promotion spend.
 	measure 'Promotion ROI' = DIVIDE ( [Contribution Margin], [Promotion Investment] )
 		formatString: 0.0x
 		displayFolder: 03 Profitability
 		lineageTag: 7948f586-78f0-53b7-a395-b391f43438c9
-		description: "Contribution margin generated per dollar of promotion spend."
 
+	/// Basis-point change against the FY2023 baseline margin - the compression ruler used in the
+	/// executive pages.
 	measure 'Margin Bps vs FY2023' =
 			VAR Baseline = CALCULATE ( [Gross Margin %], ALL ( DimDate ), DimDate[FiscalYear] = 2023 )
 			RETURN ( [Gross Margin %] - Baseline ) * 10000
 		formatString: +0;-0;0
 		displayFolder: 03 Profitability
 		lineageTag: 5714496d-98fc-56f1-9eb9-9f72706107bf
-		description: "Basis-point change against the FY2023 baseline margin - the compression ruler used in the executive pages."
 
+	/// Basis points of margin surrendered to discounting versus if every line had sold at list.
 	measure 'Margin Impact of Discount' =
 			VAR GrossMarginPct = DIVIDE ( [Gross Profit] + [Discount Amount], [Gross List Value] )
 			RETURN ( [Gross Margin %] - GrossMarginPct ) * 10000
 		formatString: +0;-0;0
 		displayFolder: 03 Profitability
 		lineageTag: ceb5ef05-6329-5a61-a5f3-8b6bcbe7dbe5
-		description: "Basis points of margin surrendered to discounting versus if every line had sold at list."
 
 	measure 'Profit per Order' = DIVIDE ( [Gross Profit], [Order Count] )
 		formatString: $#,0
@@ -292,17 +294,17 @@ table 'Sales Measures'
 		displayFolder: 03 Profitability
 		lineageTag: ad583a8f-8fb0-518f-8564-98280aaeaae0
 
+	/// Margin delivered against the target margin for the selected segment.
 	measure 'Margin vs Segment Target' = [Gross Margin %] - AVERAGE ( DimSegment[TargetMarginPct] )
 		formatString: +0.0%;-0.0%
 		displayFolder: 03 Profitability
 		lineageTag: 9366c533-1ae0-5600-b73b-f49ee27ccd0b
-		description: "Margin delivered against the target margin for the selected segment."
 
+	/// Customers with revenue in the current filter context.
 	measure 'Active Customers' = DISTINCTCOUNT ( FactSales[CustomerKey] )
 		formatString: #,0
 		displayFolder: 04 Customers
 		lineageTag: 1f1a2cc1-14a0-5257-aef2-f913e29ac2fa
-		description: "Customers with revenue in the current filter context."
 
 	measure 'New Customers' = CALCULATE ( DISTINCTCOUNT ( FactSales[CustomerKey] ), FactSales[DealType] = "New" )
 		formatString: #,0
@@ -314,6 +316,7 @@ table 'Sales Measures'
 		displayFolder: 04 Customers
 		lineageTag: da83e671-d371-5e45-bafe-79358a418daa
 
+	/// Logo retention: customers buying in the period who also bought in the same period last year.
 	measure 'Customer Retention Rate' =
 			VAR PriorCustomers = CALCULATETABLE ( VALUES ( FactSales[CustomerKey] ), SAMEPERIODLASTYEAR ( DimDate[Date] ) )
 			VAR CurrentCustomers = VALUES ( FactSales[CustomerKey] )
@@ -322,7 +325,6 @@ table 'Sales Measures'
 		formatString: 0.0%
 		displayFolder: 04 Customers
 		lineageTag: be5e747b-d68e-56e2-a980-22ce85dae3a8
-		description: "Logo retention: customers buying in the period who also bought in the same period last year."
 
 	measure 'Customer Churn Rate' = 1 - [Customer Retention Rate]
 		formatString: 0.0%
@@ -341,28 +343,29 @@ table 'Sales Measures'
 		displayFolder: 04 Customers
 		lineageTag: 6d55814b-3133-54eb-907b-0e7378c60720
 
+	/// Three-year CLV at current revenue intensity and margin. Horizon is a documented assumption; the
+	/// refresh-time modelled CLV sits on DimCustomer[CLVForecast].
 	measure 'Customer Lifetime Value' = [Revenue per Customer] * [Gross Margin %] * 3
 		formatString: $#,0
 		displayFolder: 04 Customers
 		lineageTag: 0fe63d18-8100-5a98-9e30-a657907eeee3
-		description: "Three-year CLV at current revenue intensity and margin. Horizon is a documented assumption; the refresh-time modelled CLV sits on DimCustomer[CLVForecast]."
 
 	measure 'Avg Customer Tenure (Years)' = DIVIDE ( AVERAGE ( DimCustomer[SnapshotTenureMonths] ), 12 )
 		formatString: 0.0
 		displayFolder: 04 Customers
 		lineageTag: 229cff26-2b6b-57a8-98c3-a70880676a2e
 
+	/// Open accounts scored Critical/High by the churn model.
 	measure 'Customers at Risk' = CALCULATE ( DISTINCTCOUNT ( DimCustomer[CustomerKey] ), DimCustomer[ChurnRiskBand] IN { "Critical", "High" } )
 		formatString: #,0
 		displayFolder: 04 Customers
 		lineageTag: b6cc9873-dd2d-54e3-acef-e9df2e70b517
-		description: "Open accounts scored Critical/High by the churn model."
 
+	/// Revenue currently attached to Critical/High churn-risk accounts.
 	measure 'Revenue at Risk' = CALCULATE ( [Total Revenue], DimCustomer[ChurnRiskBand] IN { "Critical", "High" } )
 		formatString: $#,0
 		displayFolder: 04 Customers
 		lineageTag: 3fa16996-5cb3-5e4c-a0e8-3dc6bda152e2
-		description: "Revenue currently attached to Critical/High churn-risk accounts."
 
 	measure 'At Risk Revenue Share' = DIVIDE ( [Revenue at Risk], [Total Revenue] )
 		formatString: 0.0%
@@ -374,6 +377,8 @@ table 'Sales Measures'
 		displayFolder: 04 Customers
 		lineageTag: 388007be-af14-5d62-a871-bc7506c006ec
 
+	/// Pareto concentration test - above 55% means the book is dangerously dependent on a few
+	/// accounts.
 	measure 'Revenue from Top 20% Customers' =
 			VAR TotalRev = [Total Revenue]
 			VAR CustomerRevenue = ADDCOLUMNS ( VALUES ( DimCustomer[CustomerKey] ), "@Rev", [Total Revenue] )
@@ -383,13 +388,12 @@ table 'Sales Measures'
 		formatString: 0.0%
 		displayFolder: 04 Customers
 		lineageTag: 333c2108-728f-564e-a679-e62e778bd034
-		description: "Pareto concentration test - above 55% means the book is dangerously dependent on a few accounts."
 
+	/// Refresh-time modelled lifetime value across the open book.
 	measure 'CLV Total Book' = SUMX ( DimCustomer, DimCustomer[CLVForecast] )
 		formatString: $#,0
 		displayFolder: 04 Customers
 		lineageTag: 931da210-f653-51c4-af87-08e68bccea90
-		description: "Refresh-time modelled lifetime value across the open book."
 
 	measure 'Average CSAT' = AVERAGE ( FactCustomerActivity[CSATScore] )
 		formatString: 0.00
@@ -421,6 +425,8 @@ table 'Sales Measures'
 		displayFolder: 05 Forecasting
 		lineageTag: 61abe98f-ba86-56bd-8963-9b4dd3e4bb18
 
+	/// WAPE-based accuracy at the forecast-owner grain (territory x fiscal month), volume weighted so
+	/// small territories cannot distort the score.
 	measure 'Forecast Accuracy %' =
 			VAR Detail =
 			    SUMMARIZE (
@@ -437,8 +443,8 @@ table 'Sales Measures'
 		formatString: 0.0%
 		displayFolder: 05 Forecasting
 		lineageTag: 017023ef-df4c-5bb6-97f8-2d2ef91553b2
-		description: "WAPE-based accuracy at the forecast-owner grain (territory x fiscal month), volume weighted so small territories cannot distort the score."
 
+	/// Positive = systematic over-forecast (optimism), negative = under-forecast (conservatism).
 	measure 'Forecast Bias %' =
 			VAR Detail =
 			    SUMMARIZE (
@@ -453,35 +459,34 @@ table 'Sales Measures'
 		formatString: +0.0%;-0.0%
 		displayFolder: 05 Forecasting
 		lineageTag: 3c67e0c4-0fab-5c55-b2b1-de5c86a09a4d
-		description: "Positive = systematic over-forecast (optimism), negative = under-forecast (conservatism)."
 
 	measure 'Plan Attainment %' = DIVIDE ( [Total Revenue], [Plan Amount] )
 		formatString: 0.0%
 		displayFolder: 05 Forecasting
 		lineageTag: 57e2b832-1a49-5dc8-ba53-ff371697fbc5
 
+	/// Open pipeline against the plan for the same period. 3.0x+ is healthy on a quarterly view.
 	measure 'Forecast Coverage Ratio' = DIVIDE ( [Pipeline Value], [Plan Amount] )
 		formatString: 0.0x
 		displayFolder: 05 Forecasting
 		lineageTag: f858921f-c2c4-5d55-9bf8-c5d3c96e8c45
-		description: "Open pipeline against the plan for the same period. 3.0x+ is healthy on a quarterly view."
 
+	/// Dollars of pipeline missing to reach 3x coverage on the filtered plan.
 	measure 'Pipeline Coverage Gap' = [Pipeline Value] - [Plan Amount] * 3
 		formatString: $#,0
 		displayFolder: 05 Forecasting
 		lineageTag: 66384d8c-560a-582f-93cd-25f8df516642
-		description: "Dollars of pipeline missing to reach 3x coverage on the filtered plan."
 
 	measure 'Pipeline Value' = CALCULATE ( SUM ( FactOpportunity[Amount] ), FactOpportunity[Status] = "Open" )
 		formatString: $#,0
 		displayFolder: 06 Sales
 		lineageTag: 1e0d1513-a033-5c08-9bd9-462a68cfc120
 
+	/// Probability-weighted open pipeline.
 	measure 'Weighted Pipeline' = CALCULATE ( SUMX ( FactOpportunity, FactOpportunity[Amount] * FactOpportunity[Probability] ), FactOpportunity[Status] = "Open" )
 		formatString: $#,0
 		displayFolder: 06 Sales
 		lineageTag: 3e847828-02c4-504d-8916-5e386c8be0a6
-		description: "Probability-weighted open pipeline."
 
 	measure 'Won Opportunities' = CALCULATE ( COUNTROWS ( FactOpportunity ), FactOpportunity[Status] = "Won" )
 		formatString: #,0
@@ -498,40 +503,41 @@ table 'Sales Measures'
 		displayFolder: 06 Sales
 		lineageTag: c135bd14-9bf5-57e4-95e8-ee9657f71818
 
+	/// Closed-won over all closed deals. Open pipeline is excluded by design.
 	measure 'Win Rate' = DIVIDE ( [Won Opportunities], [Won Opportunities] + [Lost Opportunities] )
 		formatString: 0.0%
 		displayFolder: 06 Sales
 		lineageTag: d6ff2093-40c2-5937-b5d8-96512bffd8f7
-		description: "Closed-won over all closed deals. Open pipeline is excluded by design."
 
 	measure 'Loss Rate' = DIVIDE ( [Lost Opportunities], [Won Opportunities] + [Lost Opportunities] )
 		formatString: 0.0%
 		displayFolder: 06 Sales
 		lineageTag: e655a2f2-25cc-5289-91c9-af484e499355
 
+	/// Won over every opportunity created - the funnel end-to-end conversion.
 	measure 'Conversion Rate' = DIVIDE ( [Won Opportunities], COUNTROWS ( FactOpportunity ) )
 		formatString: 0.0%
 		displayFolder: 06 Sales
 		lineageTag: 76536e74-60d5-559d-aee5-cf1d3f06b4d0
-		description: "Won over every opportunity created - the funnel end-to-end conversion."
 
+	/// Average days from creation to close on won deals.
 	measure 'Average Cycle Days' = CALCULATE ( AVERAGE ( FactOpportunity[CycleDays] ), FactOpportunity[Status] = "Won" )
 		formatString: 0
 		displayFolder: 06 Sales
 		lineageTag: 40a9990b-fcd4-5543-b446-0f67081349ea
-		description: "Average days from creation to close on won deals."
 
+	/// Revenue per day of pipeline in motion: (weighted pipeline x win rate) / cycle time.
 	measure 'Sales Velocity' = DIVIDE ( [Weighted Pipeline] * [Win Rate], [Average Cycle Days] )
 		formatString: $#,0
 		displayFolder: 06 Sales
 		lineageTag: 31db7324-d75f-5227-ba2d-1f46aba411e7
-		description: "Revenue per day of pipeline in motion: (weighted pipeline x win rate) / cycle time."
 
 	measure 'Deals per Salesperson' = DIVIDE ( [Order Count], CALCULATE ( DISTINCTCOUNT ( DimSalesperson[SalespersonKey] ), FactSales ) )
 		formatString: 0.0
 		displayFolder: 06 Sales
 		lineageTag: b08e3987-3c94-503b-91d3-7a036bdcc590
 
+	/// Revenue against pro-rated annual quota for the fiscal months in context.
 	measure 'Quota Attainment %' =
 			VAR QuotaTotal = SUMX ( VALUES ( DimSalesperson[SalespersonKey] ), CALCULATE ( MAX ( DimSalesperson[AnnualQuota] ) ) )
 			VAR YearProgress = DIVIDE ( DISTINCTCOUNT ( DimDate[FiscalMonthNumber] ), 12 )
@@ -539,7 +545,6 @@ table 'Sales Measures'
 		formatString: 0.0%
 		displayFolder: 06 Sales
 		lineageTag: d06ba935-673e-5678-9246-8d21753ae068
-		description: "Revenue against pro-rated annual quota for the fiscal months in context."
 
 	measure 'Quota Gap' =
 			VAR QuotaTotal = SUMX ( VALUES ( DimSalesperson[SalespersonKey] ), CALCULATE ( MAX ( DimSalesperson[AnnualQuota] ) ) )
@@ -549,12 +554,14 @@ table 'Sales Measures'
 		displayFolder: 06 Sales
 		lineageTag: e5a37dd5-f9b3-55a5-b989-3acef2bfb7d9
 
+	/// Open deals still sitting in early stage with low probability.
 	measure 'Deals at Risk' = CALCULATE ( COUNTROWS ( FactOpportunity ), FactOpportunity[Status] = "Open", FactOpportunity[Probability] < 0.35 )
 		formatString: #,0
 		displayFolder: 06 Sales
 		lineageTag: 24ebcf57-285d-5fae-9504-aac09e22ec77
-		description: "Open deals still sitting in early stage with low probability."
 
+	/// Dynamic measure behind the metric selector. All six options share one currency format, which is
+	/// why rate metrics are kept on separate cards instead of the switcher.
 	measure 'Selected Metric' =
 			VAR Choice = SELECTEDVALUE ( 'Metric Selection'[Metric], "Revenue" )
 			RETURN
@@ -570,7 +577,6 @@ table 'Sales Measures'
 		formatString: $#,0
 		displayFolder: 00 Executive KPIs
 		lineageTag: 95fe3cb7-7fce-564b-89b5-f71916a77057
-		description: "Dynamic measure behind the metric selector. All six options share one currency format, which is why rate metrics are kept on separate cards instead of the switcher."
 
 	column _Placeholder
 		dataType: int64

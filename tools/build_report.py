@@ -647,8 +647,14 @@ def page_json(pg):
 
 
 def main():
+    write(os.path.join(ROOT, "Enterprise_Sales_Analytics.pbip"), {
+        "$schema": "https://developer.microsoft.com/json-schemas/fabric/pbip/pbipProperties/1.0.0/schema.json",
+        "version": "1.0",
+        "artifacts": [{"report": {"path": "Enterprise_Sales_Analytics.Report"}}],
+        "settings": {"enableAutoRecovery": True},
+    })
     write(os.path.join(REPORT_DIR, "definition.pbir"), {
-        "$schema": f"https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/1.0.0/schema.json",
+        "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/2.0.0/schema.json",
         "version": "4.0",
         "datasetReference": {"byPath": {"path": "../Enterprise_Sales_Analytics.SemanticModel"}},
     })

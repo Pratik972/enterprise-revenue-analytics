@@ -1,6 +1,6 @@
+/// Route to market (direct / indirect).
 table DimChannel
 	lineageTag: b997f657-f6a7-5bae-92aa-2e7ec0b410c0
-	description: "Route to market (direct / indirect)."
 
 	column ChannelKey
 		dataType: int64

@@ -1,6 +1,6 @@
+/// Booked order header grain (one row per won order).
 table FactOrders
 	lineageTag: 8aade849-69e6-5423-ad5f-4235fbd49489
-	description: "Booked order header grain (one row per won order)."
 
 	column OrderKey
 		dataType: int64

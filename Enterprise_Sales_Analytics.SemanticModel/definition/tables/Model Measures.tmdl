@@ -1,6 +1,6 @@
+/// Data-quality, integrity and model-performance measures.
 table 'Model Measures'
 	lineageTag: e69fa2b6-7026-5c98-8b93-93d4cbd0b3c5
-	description: "Data-quality, integrity and model-performance measures."
 
 	measure 'Sales Line Count' = COUNTROWS ( FactSales )
 		formatString: #,0
@@ -22,11 +22,11 @@ table 'Model Measures'
 		displayFolder: 08 Performance
 		lineageTag: baf946da-f72b-520e-b636-caa1a36d3524
 
+	/// Sales lines whose customer key does not resolve - must be zero before publishing.
 	measure 'Orphan Sales Lines' = CALCULATE ( COUNTROWS ( FactSales ), ISBLANK ( RELATED ( DimCustomer[CustomerKey] ) ) )
 		formatString: #,0
 		displayFolder: 07 Data Quality
 		lineageTag: 04253b3a-8daa-51cc-97d7-17affb363ea3
-		description: "Sales lines whose customer key does not resolve - must be zero before publishing."
 
 	measure 'Orphan Product Lines' = CALCULATE ( COUNTROWS ( FactSales ), ISBLANK ( RELATED ( DimProduct[ProductKey] ) ) )
 		formatString: #,0
@@ -43,6 +43,7 @@ table 'Model Measures'
 		displayFolder: 07 Data Quality
 		lineageTag: 3c5f72a1-7bf6-50db-b586-be1f807530de
 
+	/// Share of fact rows that pass referential and completeness tests. 100% is the release gate.
 	measure 'Data Quality Score' =
 			VAR Orphans = [Orphan Sales Lines] + [Orphan Product Lines]
 			VAR TotalLines = MAX ( [Sales Line Count], 1 )
@@ -51,7 +52,6 @@ table 'Model Measures'
 		formatString: 0.0%
 		displayFolder: 07 Data Quality
 		lineageTag: 41baee19-971d-5bd7-a723-b47a38e40d49
-		description: "Share of fact rows that pass referential and completeness tests. 100% is the release gate."
 
 	measure 'Missing Cost Lines' = CALCULATE ( COUNTROWS ( FactSales ), FactSales[ProductCost] <= 0 )
 		formatString: #,0

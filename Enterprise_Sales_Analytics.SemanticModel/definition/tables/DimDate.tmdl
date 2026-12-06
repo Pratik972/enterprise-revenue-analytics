@@ -1,6 +1,6 @@
+/// Conformed fiscal + calendar date dimension. Fiscal year starts 1 February.
 table DimDate
 	lineageTag: ea608ab5-db7a-5583-b9b3-c88feb51569a
-	description: "Conformed fiscal + calendar date dimension. Fiscal year starts 1 February."
 	dataCategory: Time
 
 	column DateKey

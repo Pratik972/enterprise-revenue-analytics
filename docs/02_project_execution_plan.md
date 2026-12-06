@@ -65,7 +65,7 @@ block. *Met.*
 
 ### Phase 6 - Hardening (weeks 9-10)
 
-- 9-check release gate, quality review across five reviewer personas, documentation.
+- 10-check release gate, quality review across five reviewer personas, documentation.
 
 ---
 

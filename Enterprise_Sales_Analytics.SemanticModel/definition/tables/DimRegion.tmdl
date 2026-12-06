@@ -1,6 +1,6 @@
+/// Sales territory and geography hierarchy (Region > Territory > Country).
 table DimRegion
 	lineageTag: c9481390-6d4f-5c05-b119-cb838adf1054
-	description: "Sales territory and geography hierarchy (Region > Territory > Country)."
 
 	column RegionKey
 		dataType: int64

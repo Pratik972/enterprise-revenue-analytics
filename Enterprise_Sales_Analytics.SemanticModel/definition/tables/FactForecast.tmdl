@@ -1,6 +1,6 @@
+/// Budget and latest-estimate commitments at territory x channel x fiscal month.
 table FactForecast
 	lineageTag: fe663989-b044-56ee-bf0c-a85b85f69825
-	description: "Budget and latest-estimate commitments at territory x channel x fiscal month."
 
 	column ForecastKey
 		dataType: int64

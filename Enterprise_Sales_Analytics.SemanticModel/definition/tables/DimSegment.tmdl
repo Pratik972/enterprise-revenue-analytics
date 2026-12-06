@@ -1,6 +1,6 @@
+/// Customer segment with strategic tier and target margin.
 table DimSegment
 	lineageTag: 332c372c-4572-50fe-a274-62347c8ed1a4
-	description: "Customer segment with strategic tier and target margin."
 
 	column SegmentKey
 		dataType: int64

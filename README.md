@@ -68,7 +68,7 @@ flowchart LR
   measure tables, every key hidden, marked date table.
 - **Report:** PBIR, 1280×720, persistent navigation rail, five synced slicer groups.
 - **Governance:** metadata-as-code (one spec generates the model and the report)
-  plus a 9-check release gate that runs in 20 seconds, offline.
+  plus a 10-check release gate that runs in 20 seconds, offline.
 
 ---
 
@@ -149,7 +149,7 @@ python tools/build_semantic_model.py
 python tools/build_report.py
 
 # 3. Prove it
-./.venv/Scripts/python.exe tools/validate_project.py     # 9 checks, 0 warnings
+./.venv/Scripts/python.exe tools/validate_project.py     # 10 checks, 0 warnings
 
 # 4. Open the deliverable
 #    Enterprise_Sales_Analytics.pbip  →  Power BI Desktop ≥ 2.120

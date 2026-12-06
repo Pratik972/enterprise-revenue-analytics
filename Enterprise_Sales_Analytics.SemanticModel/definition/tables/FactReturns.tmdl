@@ -1,6 +1,6 @@
+/// Returned revenue by credit-note line (no fact-to-fact joins).
 table FactReturns
 	lineageTag: 3948dd74-4126-55fc-8534-806e2bc33410
-	description: "Returned revenue by credit-note line (no fact-to-fact joins)."
 
 	column ReturnKey
 		dataType: int64

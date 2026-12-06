@@ -1,6 +1,6 @@
+/// Pre-order pipeline grain: stage, probability, outcome and cycle time.
 table FactOpportunity
 	lineageTag: b4ef2018-ca6c-5d71-83a1-275771bbca67
-	description: "Pre-order pipeline grain: stage, probability, outcome and cycle time."
 
 	column OpportunityKey
 		dataType: int64

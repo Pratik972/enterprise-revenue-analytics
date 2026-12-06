@@ -31,6 +31,7 @@ Expected output:
 PASS  186 PBIP JSON files parse cleanly
 PASS  183 PBIR files validate against Microsoft's schemas
 PASS  project entry files use the correct Fabric schema families and resolve to the model
+PASS  24 TMDL files use /// descriptions and no unsupported properties
 PASS  220 report field references resolve to the semantic model
 PASS  99 measures pass delimiter and reference checks
 PASS  all modelled columns exist in their source extracts
@@ -38,11 +39,12 @@ PASS  32 relationships: single-direction, star-shaped, no ambiguity
 PASS  32 foreign keys verified: zero orphan rows
 PASS  revenue reconciles: $549,756,717 across FY2023-FY2027 YTD (0.0000% drift)
 
-GATE PASSED: 9 checks, 0 warning(s)
+GATE PASSED: 10 checks, 0 warning(s)
 ```
 
 If any line is not PASS, stop. A schema failure means the report will not open; a
 project-entry failure means Desktop will refuse the `.pbip` before it reads the model; a
+TMDL failure means the model parser rejects one keyword; a
 reference failure means a visual is broken; a reconciliation failure means a
 number is wrong.
 
@@ -131,7 +133,7 @@ no model edit is required.
 ```
 Date:            2026-12-06
 Change:          Added margin-bridge waterfall to page 1; corrected FY2027 bias figures
-Gate:            9/9 PASS, 0 warnings
+Gate:            10/10 PASS, 0 warnings
 Test sign-off:   [name], RLS verified for 3 roles
 Prod deploy:     [timestamp], refresh verified
 Rollback point:  release/2026-11-29

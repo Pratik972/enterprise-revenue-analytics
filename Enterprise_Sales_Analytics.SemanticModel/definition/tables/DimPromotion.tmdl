@@ -1,6 +1,6 @@
+/// Promotion and discount programme catalogue.
 table DimPromotion
 	lineageTag: 7428784e-66cf-5f48-ade1-144869460d8f
-	description: "Promotion and discount programme catalogue."
 
 	column PromotionKey
 		dataType: int64

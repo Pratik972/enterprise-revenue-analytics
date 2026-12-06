@@ -1,6 +1,6 @@
+/// Quota-carrying sellers with role, manager and home territory.
 table DimSalesperson
 	lineageTag: 4bb23894-5024-56f2-9ad3-cb7bebee062b
-	description: "Quota-carrying sellers with role, manager and home territory."
 
 	column SalespersonKey
 		dataType: int64

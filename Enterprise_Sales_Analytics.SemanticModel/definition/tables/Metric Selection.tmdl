@@ -1,6 +1,6 @@
+/// Disconnected metric selector: drives dynamic measure switching without field parameters.
 table 'Metric Selection'
 	lineageTag: 435e5540-6487-5c57-b41e-56ddc6ce8254
-	description: "Disconnected metric selector: drives dynamic measure switching without field parameters."
 
 	column Metric
 		dataType: string

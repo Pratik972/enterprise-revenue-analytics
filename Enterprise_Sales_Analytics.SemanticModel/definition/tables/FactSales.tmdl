@@ -1,6 +1,6 @@
+/// Sales order line grain: revenue, discount, cost and promotion investment.
 table FactSales
 	lineageTag: f1f0aa96-ca0d-546d-9be8-af0a8a6ed2de
-	description: "Sales order line grain: revenue, discount, cost and promotion investment."
 
 	column SalesLineKey
 		dataType: int64

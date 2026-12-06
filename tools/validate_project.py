@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
-Release gate for the platform. Runs nine checks and exits non-zero on failure.
+Release gate for the platform. Runs ten checks and exits non-zero on failure.
 
   1  JSON syntax on every PBIP artefact
   2  PBIR files validate against the official Microsoft JSON schemas
   2b .pbip / definition.pbir / definition.pbism use Desktop-accepted schema families
+  2c TMDL uses /// descriptions and no unsupported properties
   3  every report field reference resolves to a model column or measure
   4  DAX static checks: balanced delimiters, no unknown table/column/measure references
   5  every modelled column exists in its source CSV
@@ -244,6 +245,42 @@ def check_project_entry():
 
 
 # ---------------------------------------------------------------------------
+# 2c: TMDL constraints Desktop enforces at parse time
+# ---------------------------------------------------------------------------
+DESC_PROP = re.compile(r"^(	+)description\s*:")
+DESC_LINE = re.compile(r"^(	*)/// ")
+
+
+def check_tmdl():
+    """TMDL has no description property: descriptions are /// doc comments that sit
+    immediately above their declaration, at the same indentation."""
+    files = sorted(glob.glob(os.path.join(MODEL_DIR, "definition", "**", "*.tmdl"), recursive=True))
+    if not files:
+        fail("tmdl", "no TMDL files found in the semantic model definition")
+        return
+    problems = 0
+    for path in files:
+        rel = os.path.relpath(path, ROOT)
+        lines = open(path, encoding="utf-8").read().splitlines()
+        for i, line in enumerate(lines):
+            if DESC_PROP.match(line):
+                fail("tmdl", f"{rel}:{i + 1}: 'description' is not a TMDL property - use /// above the object")
+                problems += 1
+            m = DESC_LINE.match(line)
+            if not m:
+                continue
+            nxt = lines[i + 1] if i + 1 < len(lines) else ""
+            if not nxt.strip():
+                fail("tmdl", f"{rel}:{i + 1}: /// description must be followed immediately by its declaration")
+                problems += 1
+            elif not nxt.lstrip().startswith("///") and re.match(r"^(	*)", nxt).group(1) != m.group(1):
+                fail("tmdl", f"{rel}:{i + 1}: /// description indentation must match its declaration")
+                problems += 1
+    if not problems:
+        ok("tmdl", f"{len(files)} TMDL files use /// descriptions and no unsupported properties")
+
+
+# ---------------------------------------------------------------------------
 # 3: report references resolve to the model
 # ---------------------------------------------------------------------------
 def check_report_references():
@@ -459,6 +496,7 @@ def main():
     check_json_syntax()
     check_schemas()
     check_project_entry()
+    check_tmdl()
     check_report_references()
     check_dax()
     check_csv_columns()

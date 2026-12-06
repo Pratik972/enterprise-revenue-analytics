@@ -1,6 +1,6 @@
+/// Product catalogue (SKU grain) with category hierarchy and ABC class.
 table DimProduct
 	lineageTag: 10a366ef-cd94-54dd-bf15-b7a8cf21eb46
-	description: "Product catalogue (SKU grain) with category hierarchy and ABC class."
 
 	column ProductKey
 		dataType: int64

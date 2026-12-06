@@ -1,6 +1,6 @@
+/// Customer master with refresh-time RFM, CLV and churn-risk snapshots.
 table DimCustomer
 	lineageTag: bcf0fc3b-83c0-5c43-b884-99dec77289ea
-	description: "Customer master with refresh-time RFM, CLV and churn-risk snapshots."
 
 	column CustomerKey
 		dataType: int64
