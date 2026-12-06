@@ -1,17 +1,17 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
   "pageOrder": [
-    "p01_executive_overview",
-    "p02_revenue_intelligence",
-    "p03_customer_intelligence",
-    "p04_product_intelligence",
-    "p05_regional_performance",
-    "p06_sales_funnel",
-    "p07_forecast",
-    "p08_decision_center",
-    "p09_customer_detail",
-    "p10_tt_region",
-    "p11_tt_product"
+    "68bdf3d00325376b635b",
+    "42f2328b991d3f5e5120",
+    "10be5e8fc540de418d78",
+    "1c49cf570aba6e89878d",
+    "e6ebba21b8b29caeb5e8",
+    "a6a61ba8f162a4c55f09",
+    "03ce63fb1727f8635bc3",
+    "4d18a00af2e18bd6668f",
+    "6d0b46e9f4a5110f8fc5",
+    "ad582afee2870cd62f3e",
+    "aed2fb1c9367f5057d4f"
   ],
-  "activePageName": "p01_executive_overview"
+  "activePageName": "68bdf3d00325376b635b"
 }

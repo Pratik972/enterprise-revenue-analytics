@@ -34,7 +34,7 @@ from model_spec import TABLES, MEASURE_TABLES, CALC_TABLES, MEASURES, RELATIONSH
 MODEL_DIR = os.path.join(ROOT, "Enterprise_Sales_Analytics.SemanticModel")
 REPORT_DIR = os.path.join(ROOT, "Enterprise_Sales_Analytics.Report")
 DATA_DIR = os.path.join(ROOT, "data")
-SCHEMA_DIR = os.path.join(ROOT, "tools", "pbir_schemas", "definition")
+SCHEMA_DIR = os.path.join(ROOT, "tools", "pbir_schemas_v2")
 FACTS = os.path.join(ROOT, "docs", "generated", "data_facts.json")
 
 failures, warnings_list, checks = [], [], []
@@ -71,12 +71,6 @@ for t in MEASURE_TABLES:
 # ---------------------------------------------------------------------------
 # 1 + 2: JSON syntax and schema validation
 # ---------------------------------------------------------------------------
-SCHEMA_FOR = {  # directory -> schema file
-    "pages/pages.json": "pagesMetadata/1.0.0/schema.json",
-    "report.json": "report/1.0.0/schema.json",
-}
-
-
 def json_files():
     out = []
     for base in (MODEL_DIR, REPORT_DIR):
@@ -101,29 +95,20 @@ def check_json_syntax():
         ok("json", f"{len(json_files())} PBIP JSON files parse cleanly")
 
 
-def load_schema(rel):
-    return json.load(open(os.path.join(SCHEMA_DIR, rel), encoding="utf-8"))
+SCHEMA_BASE = "https://developer.microsoft.com/json-schemas/"
 
 
 def build_schema_store():
-    """Load every official schema locally and index it by file URI and canonical URL so
-    reference resolution never touches the network."""
-    canonical = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition"
+    """Index every vendored schema by canonical URL so $ref resolution never touches
+    the network."""
     store = {}
-    for dirpath, _dirs, files in os.walk(SCHEMA_DIR):
-        for fname in files:
-            if fname != "schema.json":
-                continue
-            path = os.path.join(dirpath, fname)
-            try:
-                doc = json.load(open(path, encoding="utf-8"))
-            except Exception:  # noqa: BLE001
-                continue
-            store["file:///" + path.replace("\\", "/")] = doc
-            rel = os.path.relpath(path, SCHEMA_DIR).replace("\\", "/").replace("/schema.json", "")
-            store[f"{canonical}/{rel}/schema.json"] = doc
-            if "$id" in doc:
-                store[doc["$id"]] = doc
+    for path in glob.glob(os.path.join(SCHEMA_DIR, "**", "schema*.json"), recursive=True):
+        rel = os.path.relpath(path, SCHEMA_DIR).replace("\\", "/")
+        try:
+            doc = json.load(open(path, encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        store[SCHEMA_BASE + rel] = doc
     return store
 
 
@@ -136,26 +121,32 @@ def check_schemas():
         return
 
     store = build_schema_store()
-    targets = []
-    for path in glob.glob(os.path.join(REPORT_DIR, "definition", "**", "*.json"), recursive=True):
-        rel = os.path.relpath(path, os.path.join(REPORT_DIR, "definition"))
-        if rel.startswith("pages" + os.sep + "pages.json"):
-            schema = "pagesMetadata/1.0.0/schema.json"
-        elif rel == "report.json":
-            schema = "report/1.0.0/schema.json"
-        elif rel.endswith("page.json"):
-            schema = "page/1.0.0/schema.json"
-        elif rel.endswith("visual.json"):
-            schema = "visualContainer/1.0.0/schema.json"
+    report_def = os.path.join(REPORT_DIR, "definition")
+    targets = [(os.path.join(REPORT_DIR, "definition.pbir"),
+                "fabric/item/report/definitionProperties/2.0.0/schema.json")]
+    for path in glob.glob(os.path.join(report_def, "**", "*.json"), recursive=True):
+        rel = os.path.relpath(path, report_def).replace(os.sep, "/")
+        if rel == "report.json":
+            schema = "fabric/item/report/definition/report/3.3.0/schema.json"
+        elif rel == "version.json":
+            schema = "fabric/item/report/definition/versionMetadata/1.0.0/schema.json"
+        elif rel == "pages/pages.json":
+            schema = "fabric/item/report/definition/pagesMetadata/1.1.0/schema.json"
+        elif rel.endswith("/page.json"):
+            schema = "fabric/item/report/definition/page/2.1.0/schema.json"
+        elif rel.endswith("/visual.json"):
+            schema = "fabric/item/report/definition/visualContainer/2.7.0/schema.json"
         else:
             continue
         targets.append((path, schema))
 
     validated = 0
     for path, schema_rel in targets:
-        schema_path = os.path.join(SCHEMA_DIR, schema_rel)
-        schema = json.load(open(schema_path, encoding="utf-8"))
-        base = "file:///" + schema_path.replace("\\", "/")
+        schema = store.get(SCHEMA_BASE + schema_rel)
+        if schema is None:
+            fail("schema", f"missing vendored schema {schema_rel}")
+            continue
+        base = SCHEMA_BASE + schema_rel
         resolver = RefResolver(base_uri=base, referrer=schema, store=store,
                                handlers={"http": lambda url: store[url], "https": lambda url: store[url]})
         instance = json.load(open(path, encoding="utf-8"))
@@ -168,7 +159,7 @@ def check_schemas():
         except Exception as exc:  # noqa: BLE001
             fail("schema", f"{os.path.relpath(path, ROOT)} :: {exc}")
     if validated and not any(f.startswith("[schema]") for f in failures):
-        ok("schema", f"{validated} PBIR files validate against Microsoft's schemas")
+        ok("schema", f"{validated} PBIR files validate against the enhanced-format schemas")
 
 
 # ---------------------------------------------------------------------------

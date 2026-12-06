@@ -34,7 +34,7 @@ resolved by not creating it.
 
 170 visuals and 99 measures were produced by a generator. A single rename produced
 four broken visuals in the first run and the report would not open. Hand-checking
-183 files is not a control.
+185 files is not a control.
 
 **Practice:** the release gate is the definition of done. It validates schemas,
 field references, relationship shape, DAX structure, key integrity and revenue

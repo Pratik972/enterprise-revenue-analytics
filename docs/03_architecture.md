@@ -78,7 +78,7 @@ flowchart LR
 | Warehouse | Staging tables | Star schema, FKs enforced logically | 32 FK checks, 0 orphans |
 | Semantic model | Warehouse tables | Star schema, single-direction relationships | 32 relationship checks |
 | Report | Semantic model | Page/visual JSON referencing model objects | 220 field references resolve |
-| Publish | Report + model | `.pbip` openable in Desktop, deployable via Fabric CICD | 186 JSON parse + 183 schema validations |
+| Publish | Report + model | `.pbip` openable in Desktop, deployable via Fabric CICD | 186 JSON parse + 185 schema validations |
 
 ## 4. Technology stack
 

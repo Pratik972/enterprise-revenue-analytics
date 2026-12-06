@@ -77,7 +77,7 @@ flowchart LR
 ```
 Enterprise_Sales_Analytics.pbip          ← open this in Power BI Desktop
 ├── Enterprise_Sales_Analytics.SemanticModel/   TMDL: 16 tables, 32 relationships, 3 roles
-├── Enterprise_Sales_Analytics.Report/          PBIR: 11 pages, 170 visuals, 183 files
+├── Enterprise_Sales_Analytics.Report/          PBIR: 11 pages, 170 visuals, 185 files
 ├── data/                                       15 CSV extracts (deterministic, seed 20261206)
 ├── sql/
 │   ├── 01_ddl/                                 schema, keys, indexes
@@ -117,7 +117,7 @@ financial value.
 
 ```
 PASS  186 PBIP JSON files parse cleanly
-PASS  183 PBIR files validate against Microsoft's schemas
+PASS  185 PBIR files validate against the enhanced-format schemas
 PASS  220 report field references resolve to the semantic model
 PASS  99 measures pass delimiter and reference checks
 PASS  every extract matches its partition: all columns present, no fixed field count, blanks nulled

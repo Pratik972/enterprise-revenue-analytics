@@ -10,8 +10,10 @@ Layout system (1920 x 1080 canvas):
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
+import shutil
 import sys
 import uuid
 
@@ -25,6 +27,23 @@ PAGES_DIR = os.path.join(DEF, "pages")
 
 NS = uuid.UUID("b7c9e2a4-5d31-4f60-8c2a-9e4d1f7b3c55")
 SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition"
+# Enhanced PBIR file-format versions. 1.0.0 report definitions are not
+# materialised by current Desktop: the exploration loads with no pages.
+REPORT_SCHEMA_VERSION = "3.3.0"
+PAGE_SCHEMA_VERSION = "2.1.0"
+VISUAL_SCHEMA_VERSION = "2.7.0"
+PAGES_SCHEMA_VERSION = "1.1.0"
+REPORT_DEFINITION_VERSION = "2.0.0"
+
+
+def page_id(logical_name):
+    """Desktop keys pages by a 20-char lowercase hex name; friendly names load as
+    an empty report."""
+    return hashlib.sha1(("page:" + logical_name).encode("utf-8")).hexdigest()[:20]
+
+
+def visual_id(page, vtype, title, x, y):
+    return hashlib.sha1(f"visual:{page}:{vtype}:{title}:{x}:{y}".encode("utf-8")).hexdigest()[:20]
 
 NAVY = "#0B2545"
 INK = "#111827"
@@ -131,14 +150,14 @@ def visual(page, vtype, x, y, w, h, title=None, roles=None, objects=None, contai
     body["visualContainerObjects"] = vc
     if sync:
         body["syncGroup"] = {"groupName": sync, "fieldChanges": True, "filterChanges": True}
-    return {"$schema": f"{SCHEMA}/visualContainer/1.0.0/schema.json", "name": name,
+    return {"$schema": f"{SCHEMA}/visualContainer/{VISUAL_SCHEMA_VERSION}/schema.json", "name": name,
             "position": {"x": x, "y": y, "z": z, "width": w, "height": h,
                          "tabOrder": tab if tab is not None else 0},
             "visual": body}
 
 
 def card(page, x, y, w, h, label, field, accent=INK, subtitle=None):
-    v = visual(page, "card", x, y, w, h, title=label, roles={"Values": [field]}, title_size=11)
+    v = visual(page, "cardVisual", x, y, w, h, title=label, roles={"Data": [field]}, title_size=11)
     v["visual"]["objects"] = {
         "labels": [{"properties": {"fontSize": d(26 if h >= 120 else 20), "color": solid(accent),
                                    "bold": lit(True)}}],
@@ -617,8 +636,8 @@ def write(path, obj):
 
 def page_json(pg):
     doc = {
-        "$schema": f"{SCHEMA}/page/1.0.0/schema.json",
-        "name": pg["name"],
+        "$schema": f"{SCHEMA}/page/{PAGE_SCHEMA_VERSION}/schema.json",
+        "name": page_id(pg["name"]),
         "displayName": pg["display"],
         "displayOption": "FitToPage",
         "height": pg["height"],
@@ -647,6 +666,8 @@ def page_json(pg):
 
 
 def main():
+    # page folders use generated ids, so stale folders must not survive a rebuild
+    shutil.rmtree(PAGES_DIR, ignore_errors=True)
     write(os.path.join(ROOT, "Enterprise_Sales_Analytics.pbip"), {
         "$schema": "https://developer.microsoft.com/json-schemas/fabric/pbip/pbipProperties/1.0.0/schema.json",
         "version": "1.0",
@@ -663,24 +684,27 @@ def main():
         "metadata": {"type": "Report", "displayName": "Enterprise_Sales_Analytics"},
         "config": {"version": "2.0", "logicalId": uid("platform", "report")},
     })
-    write(os.path.join(DEF, "version.json"), {"version": "1.0.0"})
+    write(os.path.join(DEF, "version.json"), {
+        "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/versionMetadata/1.0.0/schema.json",
+        "version": REPORT_DEFINITION_VERSION,
+    })
     write(os.path.join(DEF, "report.json"), {
-        "$schema": f"{SCHEMA}/report/1.0.0/schema.json",
+        "$schema": f"{SCHEMA}/report/{REPORT_SCHEMA_VERSION}/schema.json",
         "themeCollection": {},
-        "layoutOptimization": "None",
         "settings": {"useStylableVisualContainerHeader": True, "defaultDrillFilterOtherVisuals": True},
     })
     write(os.path.join(DEF, "pages", "pages.json"), {
-        "$schema": f"{SCHEMA}/pagesMetadata/1.0.0/schema.json",
-        "pageOrder": [pg["name"] for pg in PAGES],
-        "activePageName": "p01_executive_overview",
+        "$schema": f"{SCHEMA}/pagesMetadata/{PAGES_SCHEMA_VERSION}/schema.json",
+        "pageOrder": [page_id(pg["name"]) for pg in PAGES],
+        "activePageName": page_id("p01_executive_overview"),
     })
     total = 0
     for pg in PAGES:
-        write(os.path.join(PAGES_DIR, pg["name"], "page.json"), page_json(pg))
+        folder = page_id(pg["name"])
+        write(os.path.join(PAGES_DIR, folder, "page.json"), page_json(pg))
         for i, vis in enumerate(pg["visuals"]):
             vis["position"]["tabOrder"] = i + 1
-            write(os.path.join(PAGES_DIR, pg["name"], "visuals", vis["name"], "visual.json"), vis)
+            write(os.path.join(PAGES_DIR, folder, "visuals", vis["name"], "visual.json"), vis)
             total += 1
     print(f"Wrote {len(PAGES)} pages and {total} visuals to {REPORT_DIR}")
 

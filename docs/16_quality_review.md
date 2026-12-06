@@ -75,7 +75,7 @@ debt with a 3-day estimate.
 | # | Finding | Severity | Action |
 |---|---|---|---|
 | 4.1 | A broken theme reference stops the report from opening | Critical | `themeCollection: {}` shipped; theme applied at deploy |
-| 4.2 | Hand-written PBIR could fail schema validation | Critical | 183 files validated against Microsoft's official schemas, offline |
+| 4.2 | Hand-written PBIR could fail schema validation | Critical | 185 files validated against the current official schemas, offline |
 | 4.3 | Renaming a measure would break visuals silently | Critical | Metadata-as-code + 220 field-reference checks in the gate |
 | 4.4 | Auto Date/Time would add six hidden tables | Medium | Disabled; explicit marked date table |
 | 4.5 | No environment or promotion story | High | `powerbi/deployment/` with 3 environments, `fabric-cicd`, `deploy.ps1`, runbook |

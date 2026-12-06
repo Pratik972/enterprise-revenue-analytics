@@ -29,7 +29,7 @@ Expected output:
 
 ```
 PASS  186 PBIP JSON files parse cleanly
-PASS  183 PBIR files validate against Microsoft's schemas
+PASS  185 PBIR files validate against the enhanced-format schemas
 PASS  project entry files use the correct Fabric schema families and resolve to the model
 PASS  24 TMDL files use /// descriptions and no unsupported properties
 PASS  220 report field references resolve to the semantic model

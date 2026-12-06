@@ -36,7 +36,7 @@ Enterprise_Sales_Analytics.pbip
                 └── visuals/<visualName>/visual.json
 ```
 
-**186 JSON files** in total (183 PBIR + 3 model/platform descriptors), plus 16
+**186 JSON files** in total (185 PBIR + 3 model/platform descriptors), plus 16
 TMDL files.
 
 ## 2. Opening the project
@@ -57,6 +57,7 @@ ends the git history of the semantic layer.
 | File | Controls | Safe to hand-edit |
 |---|---|---|
 | `definition.pbir` | Report ↔ model binding, schema version | Rarely |
+| `version.json` | Report definition content version (`2.0.0`) | No |
 | `report.json` | Theme collection, report settings, filter pane defaults | Yes (theme, settings) |
 | `pages/pages.json` | Page order, active page, page size | Yes |
 | `pages/<p>/page.json` | Page name, display name, visibility, filters, background | Yes |
@@ -88,12 +89,12 @@ ends the git history of the semantic layer.
 ## 5. Schema validation
 
 `tools/validate_project.py` validates every PBIR file against the official
-Microsoft JSON schemas (vendored offline in `tools/pbir_schemas/`), then checks
+the current Microsoft JSON schemas (vendored offline in `tools/pbir_schemas_v2/`), then checks
 that every field reference resolves to a real model object.
 
 ```
 PASS  186 PBIP JSON files parse cleanly
-PASS  183 PBIR files validate against Microsoft's schemas
+PASS  185 PBIR files validate against the enhanced-format schemas
 PASS  project entry files use the correct Fabric schema families and resolve to the model
 PASS  24 TMDL files use /// descriptions and no unsupported properties
 PASS  220 report field references resolve to the semantic model
@@ -118,6 +119,23 @@ The gate therefore asserts each entry file's `$schema` against those patterns, t
 `datasetReference.byPath` resolves to a folder containing `definition.pbism` and the
 `definition/` TMDL directory. Schema-only validation of `definition/` is not enough:
 every PBIR file can be perfect while the shortcut file that opens them is malformed.
+
+The report files must use the **enhanced PBIR** format that current Desktop
+materialises. A 1.0.0 definition validates against the old schema but opens as a
+report with no pages, so the generators pin current versions:
+
+| File | `$schema` version |
+|---|---|
+| `report.json` | `report/3.3.0` |
+| `version.json` (content) | `2.0.0` |
+| `pages/pages.json` | `pagesMetadata/1.1.0` |
+| `page.json` | `page/2.1.0` |
+| `visual.json` | `visualContainer/2.7.0` |
+
+Page and visual folder names are 20 lowercase hex characters derived from the
+logical name, matching Desktop's own convention; friendly names such as
+`p01_executive_overview` are schema-valid but do not materialise. KPI cards use
+`cardVisual` with the `Data` role, not the legacy `card` + `Values`.
 
 TMDL has no `description` property. Descriptions are first-class `///` doc comments that sit
 immediately above the declaration they document, at the same indentation, with no blank line
