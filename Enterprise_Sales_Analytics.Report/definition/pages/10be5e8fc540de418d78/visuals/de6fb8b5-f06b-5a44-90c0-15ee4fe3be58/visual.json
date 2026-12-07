@@ -28,7 +28,8 @@
               },
               "queryRef": "DimDate.FiscalYearLabel",
               "nativeQueryRef": "Fiscal Year",
-              "displayName": "Fiscal Year"
+              "displayName": "Fiscal Year",
+              "active": true
             }
           ]
         }
@@ -163,20 +164,13 @@
       "filterChanges": true
     },
     "objects": {
-      "general": [
+      "data": [
         {
           "properties": {
-            "orientation": {
+            "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'vertical'"
-                }
-              }
-            },
-            "rows": {
-              "expr": {
-                "Literal": {
-                  "Value": "4D"
+                  "Value": "'Dropdown'"
                 }
               }
             }
@@ -196,6 +190,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

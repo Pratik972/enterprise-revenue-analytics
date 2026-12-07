@@ -149,7 +149,7 @@ python tools/build_semantic_model.py
 python tools/build_report.py
 
 # 3. Prove it
-./.venv/Scripts/python.exe tools/validate_project.py     # 10 checks, 0 warnings
+./.venv/Scripts/python.exe tools/validate_project.py     # 11 checks, 0 warnings
 
 # 4. Open the deliverable
 #    Enterprise_Sales_Analytics.pbip  →  Power BI Desktop ≥ 2.120

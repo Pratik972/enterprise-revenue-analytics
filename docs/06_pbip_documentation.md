@@ -98,11 +98,31 @@ PASS  185 PBIR files validate against the enhanced-format schemas
 PASS  project entry files use the correct Fabric schema families and resolve to the model
 PASS  24 TMDL files use /// descriptions and no unsupported properties
 PASS  220 report field references resolve to the semantic model
+PASS  41 slicers bind an active Values field with a dropdown or list mode
 ```
 
 Schema validation catches the class of error that otherwise only appears as
 "Power BI cannot open this file": a misnamed property, a `legend` on a container
 instead of a visual, an invalid enum.
+
+### 5.1 Rules the schema cannot catch
+
+A file can be schema-valid and still render nothing, so the gate also enforces the
+render-layer rules that produce a silent failure:
+
+| Rule | What happens without it |
+|---|---|
+| Page directory names are 20-character lowercase hex | Friendly names load as a report with no pages |
+| A `cardVisual` takes its measure in the `Data` role | The card frame draws with no number |
+| A slicer's `Values` projection carries `active: true` | The slicer frame, title, border and background draw, and its item list is empty - no error, no placeholder |
+| A slicer's display mode lives in `objects.data.mode` (`'Basic'` list, `'Dropdown'`) | Setting it under `objects.general` is dropped and the slicer stays a vertical list |
+| Only `filter` is written to a slicer's `objects.general` | That block carries the preselected values and nothing else; any other property is silently discarded |
+| A `tableEx` projection carries no `active` | Desktop renders only the first column and drops the rest |
+
+The slicer case is the one that reads as a broken deliverable rather than a bug:
+five correctly positioned, correctly titled, correctly bordered white boxes in the
+filter rail. It was found on the canvas, not by a validator, which is why check 3b
+now binds the rule to the build.
 
 The three project entry files use three *different* schema families, and Desktop
 rejects the project at the shredder stage - before it reads a single TMDL file - when

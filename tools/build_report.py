@@ -202,12 +202,22 @@ def matrix(page, x, y, w, h, title, rows, columns=None, values=None):
     return visual(page, "pivotTable", x, y, w, h, title=title, roles=roles)
 
 
-def slicer(page, x, y, w, h, title, field, sync):
+def slicer(page, x, y, w, h, title, field, sync, mode="Basic"):
+    """Slicer binding, matching what Desktop serialises.
+
+    A slicer that does not carry an active Values projection still renders its
+    container, title and border, so the failure is not an error message: the
+    filter rail just shows empty white boxes. The display mode belongs to
+    objects.data ("Basic" list or "Dropdown"); slicer.objects.general only
+    holds preselected values and drops any formatting written there.
+    """
     v = visual(page, "slicer", x, y, w, h, title=title, roles={"Values": [field]}, sync=sync, title_size=10)
+    v["visual"]["query"]["queryState"]["Values"]["projections"][0]["active"] = True
     v["visual"]["objects"] = {
-        "general": [{"properties": {"orientation": lit("vertical"), "rows": lit(4)}}],
+        "data": [{"properties": {"mode": lit(mode)}}],
         "header": [{"properties": {"show": lit(False)}}],
     }
+    v["visual"]["drillFilterOtherVisuals"] = True
     return v
 
 
@@ -223,7 +233,7 @@ def add_page(name, display, visuals, hidden=False, tooltip=False, drill=None, wi
 
 
 def rail(page):
-    out = [slicer(page, 16, 108, 240, 84, "Fiscal Year", col("DimDate", "FiscalYearLabel", "Fiscal Year"), "s_fy"),
+    out = [slicer(page, 16, 108, 240, 84, "Fiscal Year", col("DimDate", "FiscalYearLabel", "Fiscal Year"), "s_fy", mode="Dropdown"),
            slicer(page, 16, 200, 240, 108, "Region", col("DimRegion", "Region"), "s_region"),
            slicer(page, 16, 316, 240, 96, "Channel", col("DimChannel", "Channel"), "s_channel"),
            slicer(page, 16, 420, 240, 96, "Segment", col("DimSegment", "Segment"), "s_segment"),
@@ -306,7 +316,7 @@ v += kpi_strip(p, [
     ("Growth vs Plan", measure("Sales Measures", "Revenue vs Plan %"), BAD),
 ])
 v += [
-    slicer(p, CONTENT_X, 244, 300, 72, "Metric selector", col("Metric Selection", "Metric", "Metric"), "s_metric"),
+    slicer(p, CONTENT_X, 244, 300, 72, "Metric selector", col("Metric Selection", "Metric", "Metric"), "s_metric", mode="Dropdown"),
     chart(p, "areaChart", CONTENT_X, 328, 1000, 300, "Revenue by fiscal quarter (switchable metric)",
           col("DimDate", "FiscalQuarterLabel", "Fiscal Quarter"), [measure("Sales Measures", "Selected Metric")],
           legend=False),

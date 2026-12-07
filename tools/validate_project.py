@@ -315,6 +315,49 @@ def check_report_references():
 
 
 # ---------------------------------------------------------------------------
+# 3b: slicers are actually bound
+# ---------------------------------------------------------------------------
+SLICER_GENERAL_ALLOWED = {"filter"}
+
+
+def check_slicer_bindings():
+    """A slicer is invisible when its field is not bound as the active Values
+    projection: Desktop draws the container, title and border and nothing else,
+    with no error to read. Guarded here because the report is generated."""
+    bad = 0
+    count = 0
+    for path in glob.glob(os.path.join(REPORT_DIR, "definition", "pages", "**", "visual.json"), recursive=True):
+        doc = json.load(open(path, encoding="utf-8"))
+        visual = doc.get("visual", {})
+        if visual.get("visualType") != "slicer":
+            continue
+        count += 1
+        rel = os.path.relpath(path, ROOT)
+        projections = (visual.get("query", {}).get("queryState", {})
+                       .get("Values", {}).get("projections", []))
+        if len(projections) != 1:
+            fail("slicer", f"{rel}: expected exactly 1 Values projection, found {len(projections)}")
+            bad += 1
+        elif projections[0].get("active") is not True:
+            fail("slicer", f"{rel}: Values projection is missing active:true, so the slicer renders empty")
+            bad += 1
+        objects = visual.get("objects", {})
+        mode = (objects.get("data", [{}])[0].get("properties", {}).get("mode"))
+        if not mode:
+            fail("slicer", f"{rel}: objects.data mode missing; display mode must be set there")
+            bad += 1
+        general = objects.get("general", [])
+        props = set(general[0].get("properties", {})) if general else set()
+        extra = props - SLICER_GENERAL_ALLOWED
+        if extra:
+            fail("slicer", f"{rel}: objects.general carries {sorted(extra)}; a slicer's general block "
+                           f"only holds preselected values, so formatting there is dropped")
+            bad += 1
+    if not bad:
+        ok("slicer", f"{count} slicers bind an active Values field with a dropdown or list mode")
+
+
+# ---------------------------------------------------------------------------
 # 4: DAX static checks
 # ---------------------------------------------------------------------------
 DAX_REF = re.compile(r"\[([^\[\]]+)\]")
@@ -498,6 +541,7 @@ def main():
     check_project_entry()
     check_tmdl()
     check_report_references()
+    check_slicer_bindings()
     check_dax()
     check_csv_columns()
     check_relationships()

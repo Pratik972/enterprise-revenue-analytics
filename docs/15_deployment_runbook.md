@@ -39,7 +39,7 @@ PASS  32 relationships: single-direction, star-shaped, no ambiguity
 PASS  32 foreign keys verified: zero orphan rows
 PASS  revenue reconciles: $549,756,717 across FY2023-FY2027 YTD (0.0000% drift)
 
-GATE PASSED: 10 checks, 0 warning(s)
+GATE PASSED: 11 checks, 0 warning(s)
 ```
 
 If any line is not PASS, stop. A schema failure means the report will not open; a

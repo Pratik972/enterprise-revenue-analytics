@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimChannel.Channel",
-              "nativeQueryRef": "Channel"
+              "nativeQueryRef": "Channel",
+              "active": true
             }
           ]
         }
@@ -162,20 +163,13 @@
       "filterChanges": true
     },
     "objects": {
-      "general": [
+      "data": [
         {
           "properties": {
-            "orientation": {
+            "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'vertical'"
-                }
-              }
-            },
-            "rows": {
-              "expr": {
-                "Literal": {
-                  "Value": "4D"
+                  "Value": "'Basic'"
                 }
               }
             }
@@ -195,6 +189,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }
