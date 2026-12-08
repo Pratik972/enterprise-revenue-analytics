@@ -1,0 +1,38 @@
+name: Release gate
+
+# Rebuilds the dataset, model and report from source, then runs the same gate that
+# guards local changes. If the report and the model can drift, this job turns red.
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Rebuild and validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Regenerate the dataset
+        run: python scripts/generate_data.py
+
+      - name: Rebuild the semantic model and report
+        run: |
+          python tools/build_semantic_model.py
+          python tools/build_report.py
+
+      - name: Release gate (11 checks)
+        run: python tools/validate_project.py

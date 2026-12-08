@@ -1,0 +1,3 @@
+# The build and the release gate run on the standard library plus one package:
+# jsonschema validates every PBIR file against Microsoft's official schemas.
+jsonschema>=4.20

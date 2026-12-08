@@ -81,9 +81,9 @@ debt with a 3-day estimate.
 | 4.5 | No environment or promotion story | High | `powerbi/deployment/` with 3 environments, `fabric-cicd`, `deploy.ps1`, runbook |
 | 4.6 | RLS untested | High | Three roles defined with dynamic mapping; impersonation test table in the runbook |
 
-**Residual weakness:** the report was never opened in Desktop, so render-level
-issues (text overflow, overlapping visuals) are unproven. Stated in the README and
-lessons learned; the design spec keeps visual counts low to bound the risk.
+**Residual weakness:** the report was render-verified in Power BI Desktop 2.160
+(visuals populate and the slicer rail binds), but bookmark, mobile-layout and
+expression-driven formatting behaviours remain unexercised on all 11 pages.
 
 ---
 

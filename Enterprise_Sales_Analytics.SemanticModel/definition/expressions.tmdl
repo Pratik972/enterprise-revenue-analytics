@@ -1,4 +1,4 @@
-expression DataFolder = "C:\Projects\Enterprise Sales Analytics Platform\data"
+expression DataFolder = "C:\\Projects\\Enterprise Sales Analytics Platform\\data"
 	lineageTag: 744edcb6-0f86-5e5a-a8a2-1dda7eff0337
 	annotation PBI_ResultType = Text
 

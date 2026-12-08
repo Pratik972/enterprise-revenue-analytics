@@ -69,11 +69,11 @@ block. *Met.*
 
 ---
 
-## 2. Gap analysis - what would have made this look like a junior project
+## 2. Gap analysis - what would have made this read as a tutorial project
 
 Identified before build, with the mitigation actually implemented:
 
-| # | Gap | Why it reads as junior | Mitigation implemented |
+| # | Gap | Why it reads as a tutorial | Mitigation implemented |
 |---|---|---|---|
 | 1 | Snowflaked product hierarchy | Extra joins, slower, ambiguous filter paths | Flattened `DimProduct` with Category/SubCategory/Lifecycle as attributes |
 | 2 | Segment on the fact table | Two filter paths to the same fact → ambiguity | Segment lives only on `DimCustomer`; facts never repeat it |

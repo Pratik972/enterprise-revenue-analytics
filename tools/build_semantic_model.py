@@ -16,6 +16,7 @@ Design notes enforced by the generator:
 """
 from __future__ import annotations
 
+import argparse
 import os
 import sys
 import uuid
@@ -148,7 +149,19 @@ def build_measure_table(name, description, measures):
             "\t\tsource =", '\t\t\t\tROW ( "_Placeholder", 1 )']
     return "\n".join(out) + "\n"
 
+def m_escape(path):
+    """TMDL string literals escape backslashes; keep Windows paths intact."""
+    return os.path.abspath(path).replace("\\", "\\\\").replace('"', '""')
+
+
 def main():
+    ap = argparse.ArgumentParser(
+        description="Build the PBIP semantic model (TMDL) from tools/model_spec.py.")
+    ap.add_argument("--data-folder",
+                    default=os.environ.get("PBIP_DATA_FOLDER", os.path.join(ROOT, "data")),
+                    help="folder holding the CSV extracts (default: <repo>/data)")
+    args = ap.parse_args()
+
     for d in (DEF_DIR, TABLES_DIR, ROLES_DIR):
         os.makedirs(d, exist_ok=True)
 
@@ -168,7 +181,9 @@ def main():
     ]) + "\n")
 
     write(os.path.join(DEF_DIR, "expressions.tmdl"), "\n".join([
-        'expression DataFolder = "C:\\Projects\\Enterprise Sales Analytics Platform\\data"',
+        # Defaults to this checkout's data/ folder, so a fresh clone or
+        # a CI run refreshes without editing the model; --data-folder overrides.
+        f'expression DataFolder = "{m_escape(args.data_folder)}"',
         "\tlineageTag: " + tag("expression", "DataFolder"),
         "\tannotation PBI_ResultType = Text",
         "",

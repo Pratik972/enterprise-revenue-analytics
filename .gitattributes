@@ -1,0 +1,14 @@
+# Authored source
+*.py    text
+*.sql   text
+*.md    text
+
+# Generated from tools/model_spec.py - excluded from language statistics so the
+# repository's breakdown reflects authored work (Python, SQL, DAX, M), not schema JSON.
+Enterprise_Sales_Analytics.Report/**       linguist-generated=true
+Enterprise_Sales_Analytics.SemanticModel/** linguist-generated=true
+data/*.csv                                 linguist-generated=true
+docs/generated/data_facts.json             linguist-generated=true
+
+# Vendored Microsoft PBIR schemas - not my code
+tools/pbir_schemas_v2/**                   linguist-vendored=true
