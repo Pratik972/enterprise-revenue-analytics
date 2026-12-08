@@ -25,9 +25,13 @@ git clone https://github.com/Pratik972/enterprise-revenue-analytics.git
 cd enterprise-revenue-analytics
 ```
 
-Double-click **`Enterprise_Sales_Analytics.pbip`** in Power BI Desktop (≥ 2.120), then
-select the November 2026 data extracts from `data/` when prompted and refresh. The
-model is Import mode, so the first open pulls the 15 CSVs (~14 MB compressed).
+Double-click **`Enterprise_Sales_Analytics.pbip`** in Power BI Desktop (≥ 2.120) and
+press **Refresh**. The model is Import mode and reads the 15 CSVs from `data/`, so the
+first refresh takes a few seconds and needs no gateway.
+
+> Cloned somewhere other than the path the model was built in? It stores a
+> `DataFolder` path. Repoint it once with
+> `python tools/build_semantic_model.py --data-folder "$(pwd)/data"`, then reopen the `.pbip`.
 
 ---
 
